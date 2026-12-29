@@ -1,5 +1,5 @@
 /* TĨNH TU: tính theo giờ thật, kể cả khi đã tắt game */
-const IDLE=[20,8,3,1], tier=l=>l<13?0:l<16?1:l<19?2:3;const TOP=22;
+const IDLE=[20,8,3,1], tier=l=>l<13?0:l<16?1:l<19?2:3;const TOP=32;
 const irate=()=>IDLE[tier(S.l)]*ROOT[S.r][2]*(P().sp||1);
 const dur=h=>h<1?Math.ceil(h*60)+' phút':h<48?Math.ceil(h)+' giờ':Math.ceil(h/24)+' ngày';
 function idle(){if(!S||S.bot)return;const now=Date.now(),h=Math.max(0,(now-(S.t||S.at||now))/36e5);S.t=now;if(S.l>=TOP||S.x>=need())return;const g=Math.min(need()-S.x,h*irate());S.x+=g;if(h>1/12&&g>=1)log('🧘 Tĩnh tu '+dur(h)+', tu vi tăng '+(g|0)+'.')}
@@ -45,7 +45,7 @@ const nav=(txt,dest,active=false)=>btn(txt,"home('"+dest+"')",false,active?'sele
 const toggle=v=>"view=view=='"+v+"'?'':'"+v+"'"
 function journey(){
  const q=Q[S.q]
- if(!q)return quest()
+ if(!q)return skyPanel()+quest()
  const route=['dong','dong','dong','dong','dong','cam','dong','hai','dong','hu','dong','dong','dong'][S.q]
  const ready=q[2]()
  let line=quest()
@@ -57,24 +57,25 @@ function journey(){
 function hud(){
  const xp=S.l>=TOP?'Đã viên mãn':Math.floor(S.x)+' / '+need()
  return `<section class="paper hud"><div class="spread"><h2>${esc(S.name)}</h2><b>${realm()}</b></div>
- <small>${ROOT[S.r][0]}　·　${PER[S.p][0]}　·　${Math.floor(16+S.m/12)}/${life()} tuổi</small>
+ <small>${ROOT[S.r][0]}　·　${PER[S.p][0]}　·　${Math.floor(16+S.m/12)}${S.l<25?'/'+life():''} tuổi ${S.sky?' · '+skyTime():''}</small>
  <div class="bars"><div>Tu vi <b>${xp}</b><progress aria-label="Tu vi" max="${need()}" value="${S.l>=TOP?need():S.x}"></progress></div>
  <div>Khí huyết <b>${Math.floor(S.hp)} / ${hpMax()}</b><progress aria-label="Khí huyết" class="hp" max="${hpMax()}" value="${S.hp}"></progress></div></div>
  <div class="spread"><span class="coin">◈ ${money(S.stone)}</span><span>Đan độc ${S.tox}　·　Công ${force()}</span></div>
- <small>${S.l>=TOP?'Hóa Thần • Vượt thử thách Tàn đồ':S.x>=need()?'Đã đầy tu vi • '+(unready()||'Về Động phủ để đột phá'):'Tĩnh tu +'+irate().toFixed(1)+'/giờ · khoảng '+dur((need()-S.x)/irate())+' nữa đầy'}</small></section>`
+ <small>${S.l>=TOP?'Đã đến Bắc Hàn Tiên Vực':S.l>=22?'Bản đồ · '+skyStatus():S.x>=need()?'Đã đầy tu vi • '+(unready()||'Về Động phủ để đột phá'):'Tĩnh tu +'+irate().toFixed(1)+'/giờ · khoảng '+dur((need()-S.x)/irate())+' nữa đầy'}</small></section>`
 }
 function fightUI(){
  const key=intent(),pow=enemyPower()*(stance()===1?1.1:1),v=F.focus||0
  const hint=key==='break'?'Phá thủ xuyên thế đỡ. Hãy tấn công, dùng phù hoặc kiếm quyết.':key==='heavy'&&!F.blocked?'Thủ ngay để phản kích và tích 2 kiếm ý.':key==='open'?'Đòn gây sát thương được nhân 1,5.':key==='venom'?'Nếu không thủ, nhận thêm 5 đan độc.':'Đánh thường tích 1 kiếm ý. Không thể thủ hai lượt liền.'
  return `<section class="paper duel"><div class="spread"><small>${F.elite?'TÀN ĐỒ · '+TRAIL[part()][1]:F.boss?'QUYẾT CHIẾN · GIAI ĐOẠN '+phase()+'/2':'GIAO TRANH'}</small><small>Lượt ${(F.turn||0)+1}</small></div>
  <div class="spread"><h2>${F.n}</h2><b>${F.hp} / ${F.max}</b></div><progress class="hp" aria-label="Máu địch" max="${F.max}" value="${F.hp}"></progress>
+ ${F.sky&&skyTraits[F.n]?"<p class=\"lore\">"+(F.sundered?"Đã phá phòng ngự.":skyTraits[F.n])+"</p>":""}
  <div class="intent ${key}">${art('move-'+key,MOVES[key][0])}<b>${MOVES[key][0]} · ${Math.floor(pow*.9)}–${Math.floor(pow*1.1)} sát thương</b><br>${hint}</div>
  <p class="spread"><span class="qi">${'◆'.repeat(v)+'◇'.repeat(3-v)}　Kiếm ý</span><small>${PATHS[stance()][0]}</small></p>
  <div class="actions">${btn('Tấn công','fight(\'a\')',0,'g')+btn('Kiếm quyết ×2,45',"fight('s')",v<3,v===3?'g':'')+btn(F.blocked?'Thủ · nghỉ 1 lượt':key==='heavy'?'Thủ & phản kích':'Thủ & điều tức',"fight('g')",F.blocked,key==='heavy'?'selected':'')+btn('Lôi Tiêu Phù ×'+S.i.phu,"fight('p')",!S.i.phu)+btn('Dưỡng Tinh ×'+have('dt'),"fight('d')",!usable('dt'))+btn('Độn tẩu '+(S.si?'100':'75')+'%',"fight('f')")}</div>
  <small>Thủ còn ${2-(F.heals||0)} lần hồi máu. Phù gây gấp 3 công. Hồi máu mất một lượt. Bại trận mất ${F.elite?15:50}% linh thạch và 2 năm.</small></section>`
 }
 function trailUI(){
- const t=TRAIL[part()],p=PLACE[t[0]],ready=readyTrail(),req=S.q===0?'Hoàn thành chương 1':cycle()&&S.l<TOP?'Vòng kế tiếp mở tại Hóa Thần':'Cần '+realm(p[3])
+ const t=TRAIL[part()],p=PLACE[t[0]],ready=readyTrail(),req=S.q===0?'Hoàn thành chương 1':cycle()&&S.l<22?'Vòng kế tiếp mở tại Hóa Thần':'Cần '+realm(p[3])
  const chest=S.chests?`<div class="intent"><b>Hộp cơ duyên ×${S.chests}</b> · Chọn một món mỗi hộp<div>${btn('1 giọt lục dịch','treasure(0)',S.lu>2)+btn('2 Lôi Tiêu Phù','treasure(1)')+btn(S.l>=13?'1 nội đan':'2 Tụ Khí Đan','treasure(2)')}</div></div>`:''
  return `<small>TÀN ĐỒ VÂN KHÊ　/　VÒNG ${1+cycle()}</small><div class="seals">${TRAIL.map((a,i)=>'<div class="'+(i<part()?'done':part()==i?'current':'')+'">'+art('seal-'+a[0],a[6])+a[6]+'</div>').join('')}</div>
  ${chest}<h2>${t[1]}</h2><small>${p[0]} · ${p[4]} · 3 tháng</small><p>${t[2]}</p>
@@ -102,7 +103,7 @@ function oven(){
 }
 function house(){
  const m=MAJ[S.l]
- return '<div class="spread"><h3>Động phủ</h3><small>Đan độc '+S.tox+' / 100</small></div><div class="actions">'+btn('Bế quan 6 tháng','sit()')+btn('Bế quan tới đầy · ≤3 năm','retreat()',S.l>=TOP||S.x>=need())+btn('Uống Tụ Khí ×'+S.i.tk,'eat()',!usable('tk'))+btn(S.l>=TOP?'Đã viên mãn':'Đột phá '+chance()+'%','safeUp()',S.x<need()||S.l>=TOP||!!unready(),'g')+'</div><small>Bế quan nửa năm hồi đầy máu, giảm 5 đan độc. Thất bại mất '+(m?'26 năm, +25 độc':'2 năm')+'. </small>'+(m?'<div class="intent">'+REC[m[0]][0]+' ×'+S.i[m[0]]+' · '+(unready()||(S.i[m[0]]?'Tự dùng 1 viên khi phá quan.':'Thiếu đan, chỉ 1% thành công.'))+'</div>':'')+farm()+oven()
+ return '<div class="spread"><h3>Động phủ</h3><small>Đan độc '+S.tox+' / 100</small></div><div class="actions">'+btn('Bế quan 6 tháng','sit()')+btn('Bế quan tới đầy · ≤3 năm','retreat()',S.l>=TOP||S.x>=need())+btn('Uống Tụ Khí ×'+S.i.tk,'eat()',!usable('tk'))+btn(S.l>=TOP?'Đã viên mãn':'Đột phá '+chance()+'%','safeUp()',S.x<need()||S.l>=TOP||!!unready(),'g')+'</div><small>Bế quan nửa năm hồi đầy máu, giảm 5 đan độc. Thất bại mất '+(S.l>=22?'10 năm, +15 độc':m?'26 năm, +25 độc':'2 năm')+'. </small>'+(S.l>=22?'<div>'+nav('Linh Giới · '+skyStatus(),'map')+'</div>':'')+(m?'<div class="intent">'+REC[m[0]][0]+' ×'+S.i[m[0]]+' · '+(unready()||(S.i[m[0]]?'Tự dùng 1 viên khi phá quan.':'Thiếu đan, chỉ 1% thành công.'))+'</div>':'')+farm()+oven()
 }
 function expedition(){
  const p=PLACE[tab]

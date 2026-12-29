@@ -3,14 +3,16 @@ function step(){
  const c=PER[S.p||0][3],hr=S.hp/hpMax()
  const hunt=k=>{tab=k;return go()}
  if(F){
-  if(hr<(F.boss?.2:c.f)&&!F.elite&&F.hp>force()*(F.focus===3?2.45:.9)&&!S.i.phu)return fight('f')
+  if(!F.sky&&hr<(F.boss?.2:c.f)&&!F.elite&&F.hp>force()*(F.focus===3?2.45:.9)&&!S.i.phu)return fight('f')
   if(intent()==='heavy'&&!F.blocked)return fight('g')
   if(F.focus>=3)return fight('s')
+  if(F.sky&&F.n==='Mã Lương'&&F.shifted&&!F.sundered)return fight('a')
   if(S.i.phu&&(F.boss||c.p>2))return fight('p')
   return fight('a')
  }
  if(E>=5)return choose(S.p===7?1:0)
  if(E!=null)return choose(E>=2?1:Math.min(c.e,EV[E][1].length-1))
+ if(skyOpen()&&S.l<TOP&&(busy||S.sky?.mode||skyDue()))return skyAuto()
  const q=Q[S.q]
  if(q&&!q[4]&&q[2]())return claim()
  if(!q&&S.b?.done>=S.b?.k){bounty();quest();return}
@@ -32,7 +34,7 @@ function step(){
   return stopForGarden()
  }
  if(S.q===1&&!S.c.drop){const j=S.plot.findIndex(Boolean);if(j>=0)return S.lu>=1?drop(j):sit();if(S.stone<5)return hunt('son');return plant(0)}
- if(S.x>=need()&&S.l<TOP){
+ if(S.x>=need()&&S.l<22){
   const m=MAJ[S.l]
   if(!m)return chance()>=Math.min(c.m,70)?up():sit()
   if(S.i[m[0]]){

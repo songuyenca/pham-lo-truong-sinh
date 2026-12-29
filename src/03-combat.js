@@ -16,6 +16,11 @@ const patterns=[
  ['normal','venom','open','heavy','normal','heavy']
 ]
 function intent(){
+ if(F.sky){
+  const seq=patterns[(F.pattern+S.sky.i+(F.shifted?1:0))%4]
+  const j=(F.turn||0)-(F.shifted||0)
+  return (F.shifted?['break',...seq,'open']:seq)[j%(F.shifted?8:6)]
+ }
  if(F.boss){
   const i=F.pattern||0
   if(F.shifted)return ['break',...patterns[(i+1)%4],'break','open'][(F.turn-F.shifted)%9]
@@ -23,8 +28,8 @@ function intent(){
  }
  let seq=BEHAVIOR[F.n]||['normal'];return seq[(F.turn||0)%seq.length]}
 const stance=()=>S.path||0
-const force=()=>Math.max(1,atk()*(1+.1*(S.relic||0))*(stance()==1?1.1:1)|0)
-const enemyPower=()=>F.a*(F.shifted?1.15:1)*MOVES[intent()][1]*(S.khien?.75:1)
+const force=()=>Math.max(1,atk()*(F?.sky?1+.05*S.sky.edge:1)*(1+.1*(S.relic||0))*(stance()==1?1.1:1)|0)
+const enemyPower=()=>F.a*(F.sky&&F.n==='Nguyên Sát'&&S.tox>30?1.25:1)*(F.sky?1-Math.min(.3,S.sky.ward*.03):1)*(F.shifted?1.15:1)*MOVES[intent()][1]*(S.khien?.75:1)
 function fight(k){
  if(!F||!['a','s','p','g','f','d'].includes(k))return
  const block=k==='g',move=intent(),parry=block&&move==='heavy'
@@ -41,15 +46,17 @@ function fight(k){
  if(k==='s'){F.focus=0;d=force()*2.45;sign='Kiếm khí bộc phát! '}
  if(block){bonus=parry?2:1;if((F.heals||0)<2&&move!=='break')heal=Math.min(hpMax()-S.hp,Math.ceil(hpMax()*(stance()==2?.12:.07)));if(heal)F.heals=(F.heals||0)+1;if(parry){S.counters=(S.counters||0)+1;d=force()*(.85+colony()*.4);sign=colony()?'Phản kích cùng Phệ Kim Trùng! ':'Phản kích! '}}
  if(move==='open'&&d){d*=1.5;sign+='Đánh trúng sơ hở! '}
- d=Math.floor(d);F.hp-=d;F.focus=Math.min(3,F.focus+bonus);S.hp+=heal
+ d=Math.floor(skyDamage(k,move,d,parry));F.hp-=d;F.focus=Math.min(3,F.focus+bonus);S.hp+=heal
  if(F.hp<=0){
   const fallen=F
   log(sign+'Kết liễu '+fallen.n+' (−'+d+').')
-  if(fallen.elite)finishTrial()
+  if(fallen.sky)skyPass()
+  else if(fallen.elite)finishTrial()
   else if(fallen.boss){questDone();if(S.q===10){S.lo=1;log('Đoạt được Thiên Diệp Lộ!')}}
   else win(fallen.lured)
   F=null;return
  }
+ skyResponse(k,move)
  const hit=Math.floor(enemyPower()*(.9+R(.2))*(block?move==='break'?2.1:(parry?.1:.25):1)*(stance()===1?1.1:1))
  S.hp-=hit
  if(move==='venom'&&!block){S.tox=Math.min(100,S.tox+5);sign+='Trúng độc +5. '}
@@ -58,6 +65,7 @@ function fight(k){
  log(sign+'Gây '+d+' • nhận '+hit+(heal?' • hồi '+heal:'')+' máu.')
  if(S.hp<=0){
   const loss=Math.ceil(S.stone*(F.elite?.15:.5))
+  if(F.sky)tab='map'
   S.hp=1;S.stone-=loss;F=null;if(!busy)auto=0
   log('Trọng thương! Mất '+loss+' linh thạch. Dưỡng thương 2 năm.');time(24)
  }

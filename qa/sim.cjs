@@ -21,8 +21,8 @@ for(let r of [0,5]){
  let died={},won=0
  for(let i=0;i<N;i++){
   S=fresh('A',r,i%12,[]);S.hp=hpMax();F=E=null;tab='map';auto=1;busy=0
-  for(let j=0;S&&S.l<TOP&&j<4000;j++){step();if(S)startFight();auto=1}
-  if(S?.l===TOP)won++
+  for(let j=0;S&&S.l<22&&j<4000;j++){step();if(S)startFight();auto=1}
+  if(S?.l===22)won++
   else{let l=S?'timeout'+S.q:DB.A.l;died[l]=(died[l]||0)+1}
  }
  console.log(r,won,N,died)

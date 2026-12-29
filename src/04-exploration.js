@@ -19,7 +19,7 @@ const PATHS=[['Bình Tâm','Không thay đổi công thủ.'],['Kiếm Phong','C
 const marks=()=>S.marks||0,part=()=>marks()%4,cycle=()=>Math.floor(marks()/4)
 const unlocked=p=>p<2||marks()>=p-1
 function setPath(p){if(!F&&E==null&&unlocked(p)){S.path=p;log('Đổi sang '+PATHS[p][0]+'.')}}
-function readyTrail(){return !F&&E==null&&S.q>0&&S.l>=PLACE[TRAIL[part()][0]][3]&&(!cycle()||S.l>=TOP)}
+function readyTrail(){return !F&&E==null&&S.q>0&&S.l>=PLACE[TRAIL[part()][0]][3]&&(!cycle()||S.l>=22)}
 function offerTrail(){return [S.lu>=1,S.i.tk>0,S.i.phu>0,S.stone>=300][part()]}
 function trial(calm){
  if(!readyTrail()||auto||calm&&!offerTrail())return

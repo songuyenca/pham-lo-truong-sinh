@@ -1,9 +1,9 @@
 /* TU LUYỆN, DƯỢC VIÊN, ĐAN */
 function sit(){S.c.sit++;S.x=Math.min(need(),S.x+50*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
 const MAJ={12:['tc',35],15:['ht',30],18:['ka',25],21:['htd',20]};
-const unready=()=>!MAJ[S.l]?'':S.hp<hpMax()*.9?'Máu phải từ 90%':S.tox>30?'Đan độc phải từ 30 trở xuống':'';
-function chance(){const m=MAJ[S.l];if(m)return S.i[m[0]]?Math.max(5,Math.min(90,m[1]+S.r*4+(S.fail||0)*7-Math.ceil(S.tox*.65))):1;return Math.max(10,96-S.tox*.85)|0}
-function up(){if(S.l>=TOP||S.x<need())return;if(unready())return log(unready()+' mới được đột phá đại cảnh giới.');const c=chance(),m=MAJ[S.l];if(m&&S.i[m[0]])S.i[m[0]]--;
+const unready=()=>S.l>=22&&!skyGate()?'Theo chính tuyến tại Bản đồ':S.l===24&&missingRoots().length?'Chưa hợp nhất ngũ hành':S.l<22&&!MAJ[S.l]?'':S.hp<hpMax()*.9?'Máu phải từ 90%':S.tox>30?'Đan độc phải từ 30 trở xuống':'';
+function chance(){if(S.l>=22)return skyGate()?skyChance():0;const m=MAJ[S.l];if(m)return S.i[m[0]]?Math.max(5,Math.min(90,m[1]+S.r*4+(S.fail||0)*7-Math.ceil(S.tox*.65))):1;return Math.max(10,96-S.tox*.85)|0}
+function up(){if(S.l>=22)return skyBreak();if(S.l>=TOP||S.x<need())return;if(unready())return log(unready()+' mới được đột phá đại cảnh giới.');const c=chance(),m=MAJ[S.l];if(m&&S.i[m[0]])S.i[m[0]]--;
  if(R(100)<c){S.l++;S.awake=OPEN[S.l]&&!busy?1:0;S.x=0;S.fail=0;S.hp=hpMax();E=null;log('⚡ Đột phá! Ngươi đã là '+realm()+'.');if(!busy)document.body.insertAdjacentHTML('beforeend','<div class="flash" style="position:fixed;inset:0;background:radial-gradient(circle,#ffeabb63,transparent);pointer-events:none" onanimationend="this.remove()"></div>')}
  else{S.x*=m?.4:.8;S.hp=hpMax()*.3|0;if(m){if(c>1)S.fail=(S.fail||0)+1;S.tox=Math.min(100,S.tox+25);log(c>1?'Phá quan thất bại. Tích lũy thêm 7 điểm phần trăm khi dùng đan, tối đa 90%.':'Không có đan, cơ hội chỉ 1%. Không tích lũy trợ lực.')}else log('Đột phá thất bại, kinh mạch tổn thương.');time(m?312:24)}}
 function plant(j,nm){if(j<0||j>=3||S.plot[j]||(nm&&!S.seed.includes(nm)))return;if(nm){S.seed.splice(S.seed.indexOf(nm),1)}else{if(S.stone<5)return;S.stone-=5}S.plot[j]={n:nm||'Linh thảo',age:1};log('Đã gieo '+S.plot[j].n+' ở ô '+(j+1)+'.')}
@@ -79,8 +79,11 @@ const OPEN={
  7:'Huyết Sắc Cấm Địa đã mở. Sưu tầm ba mầm chủ dược.',
  13:'Vượt biển tới Loạn Tinh Hải. Thử mở rạn san hô để nuôi Phệ Kim Trùng.',
  16:'Cửa Hư Thiên Điện đã mở. Chuẩn bị phù và kiếm ý trước khi vào.',
- 19:'Nguyên Anh thành hình. Dành tám nội đan cho lần phá quan cuối.',
- 22:'Hóa Thần viên mãn. Thu đủ bốn ấn để bắt đầu vòng Tàn đồ mới.'
+ 19:'Nguyên Anh thành hình. Dành tám nội đan cho lần phá quan Hóa Thần.',
+ 22:'Lĩnh thưởng chương 13 tại Bản đồ, rồi chọn Vượt giới.',
+ 25:'Linh khí duy trì thọ nguyên. Mỗi 3.000 năm phải vượt đại thiên kiếp.',
+ 28:'Húc Nhật Phong hiện linh vân. Nhân tộc sắp phải đối mặt ma kiếp.',
+ 31:'Đã qua tâm ma. Hãy cùng Bảo Hoa trở lại Ma Giới.'
 }
 function ascension(){
  if(!S.awake||!OPEN[S.l]||F||E!=null||view)return ''

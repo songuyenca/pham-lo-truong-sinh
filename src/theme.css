@@ -77,3 +77,9 @@ nav button,.tools button{min-height:44px}
 .duel .intent img{width:38px;height:38px}
 .duel .intent:not(.break) img{clip-path:polygon(0 0,100% 0,100% 74%,74% 100%,0 100%)}
 .duel .intent.venom img{filter:brightness(1.35) drop-shadow(0 0 1px #e5afff)}
+.sky{background:radial-gradient(ellipse at 100% 0,#38635e75,transparent 65%),#0b2029;border:1px solid #a18c5e;border-radius:14px;margin:6px 0 18px;padding:14px;line-height:1.55}
+.sky h2{color:#ffdfa0;margin:8px 0 0}.sky p{margin:8px 0}.sky progress{width:100%;height:6px;accent-color:#f0c47b}.sky button{white-space:normal;min-height:44px;max-width:100%}
+.skchoice{border-block:1px solid #89c3a531;padding:8px 0;margin:10px 0}.skbook{font-size:14px;margin-top:10px}.skbook summary{cursor:pointer;color:#aadfcd;padding:6px 0}.skbook div{padding:5px;border-top:1px solid #eee1}
+.skyroute{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.skyroute span{text-align:center;color:#aac2c7;font-size:12px;padding:6px 0;border-radius:8px;background:#142f39}
+.skyroute b{display:block;color:inherit}.skyroute .here{background:#efd18f;color:#132931;font-weight:bold}.skyroute .past{color:#8ce0cb}

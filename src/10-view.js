@@ -11,13 +11,13 @@ function draw(){
  if(lock)view=''
  
  
- const here=tab==='map'?'Sơn hà':PLACE[tab][0]
+ const here=F?.sky?skyRow()[1]:tab==='map'?'Sơn hà':PLACE[tab][0]
  const mainNav=lock?'':'<nav>'+nav('Bản đồ','map',tab==='map'&&!view)+nav('Động phủ','dong',tab==='dong'&&!view)+nav('Phường thị','cho',tab==='cho'&&!view)+btn('Tàn đồ'+(S.chests?' • '+S.chests:''),toggle('trail'),false,view==='trail'?'selected':'')+btn('Hành trang',toggle('bag'),false,view==='bag'?'selected':'')+'</nav>'
  let content=''
  if(F)content=fightUI()
  else if(E!=null)content='<section class="paper"><small>CƠ DUYÊN · '+here+'</small><h3>'+EV[E][0]+'</h3>'+EV[E][1].map((c,j)=>btn(c[0],'choose('+j+')',j===0&&[!S.i.tk,false,S.lu<1,S.stone<30||S.favor,false][E])).join('')+'</section>'
  else if(view)content='<section class="paper">'+btn('Đóng ×',"view=''",0,'sub close')+({help:()=>GUIDE,now:levelHelp,top:board,journal:journalUI,trail:trailUI,bag:bag}[view]||levelHelp)()+'</section>'
- else content='<section class="paper">'+(tab==='map'?'<small>CHÍNH TUYẾN · '+Math.min(Q.length,S.q+1)+' / '+Q.length+'</small>'+journey()+'<hr><h3>Đường đi</h3>'+['son','cam','hai','hu'].map(k=>btn(PLACE[k][0]+(S.l<PLACE[k][3]?' · '+realm(PLACE[k][3]):''),"home('"+k+"')",S.l<PLACE[k][3])).join('')+'<hr>'+btn('Tàn đồ · '+TRAIL[part()][1]+' →',toggle('trail'),0,'selected'):(tab==='dong'?house():tab==='cho'?market():expedition()))+'</section>'
+ else content='<section class="paper">'+(tab==='map'?'<small>NHÂN GIỚI · '+Math.min(Q.length,S.q+1)+' / '+Q.length+'</small>'+journey()+'<hr><h3>Đường đi</h3>'+['son','cam','hai','hu'].map(k=>btn(PLACE[k][0]+(S.l<PLACE[k][3]?' · '+realm(PLACE[k][3]):''),"home('"+k+"')",S.l<PLACE[k][3])).join('')+'<hr>'+btn('Tàn đồ · '+TRAIL[part()][1]+' →',toggle('trail'),0,'selected'):(tab==='dong'?house():tab==='cho'?market():expedition()))+'</section>'
  side.innerHTML='<div class="sideinfo"><span>'+here+'</span><span>'+PATHS[stance()][0]+'　·　'+marks()+' ấn</span></div><div class="desklog">'+historyUI()+'</div>'
  const tools=btn(auto?'Dừng Auto':'Auto tu luyện',"setAuto()",Boolean(F?.elite),auto?'g':'')+(lock?'':btn('Chỉ dẫn',toggle('now'))+btn('Đạo ký '+Object.keys(S.earned).length+'/'+JOURNAL.length,toggle('journal'))+btn('Tu Tiên Bảng',toggle('top'))+btn('Hướng dẫn',toggle('help')))
  a.innerHTML=hud()+mainNav+ascension()+objective()+'<div class="notice" role="status">'+esc(S.log[0]||'')+'</div>'+(auto?'<div class="running">'+btn('Dừng Auto','auto=0',0,'g')+' Mỗi 4 giây một thao tác. Xem bảng vẫn chạy. Hành động thủ công sẽ dừng Auto.</div>':'')+content+'<div class="tools">'+tools+'</div><div class="automation"><label><input type="checkbox" onchange="S.pauseMajor=this.checked;save()" '+(S.pauseMajor?'checked':'')+'> Auto dừng trước khi phá đại cảnh giới</label></div><div class="moblog">'+historyUI()+'</div><footer>'+btn('Xuất bản lưu','backupGame()')+btn('Đăng xuất','logout()')+'</footer>'

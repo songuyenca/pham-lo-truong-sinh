@@ -9,7 +9,7 @@ const JOURNAL=[
  ['Kim giáp','Nuôi Phệ Kim Trùng đến bậc 3.',()=>colony()>=3,'Phản kích nay được cộng 120% chỉ số công.'],
  ['Tàn đồ quy nhất','Thu đủ bốn ấn đầu tiên.',()=>marks()>=4,'Khởi đầu mỗi trận với một điểm kiếm ý.'],
  ['Rèn kiếm','Sở hữu Thanh Trúc kiếm và Canh Tinh.',()=>S.sword&&S.canh,'Trong nguyên tác, Canh Tinh gắn với quá trình gia cường phi kiếm để bày Đại Canh Kiếm Trận.'],
- ['Phiêu du','Hoàn thành cả 13 chương.',()=>S.q>=13,'Thử vòng Tàn đồ kế tiếp và các nhiệm vụ tông môn.']
+ ['Phiêu du','Hoàn thành 13 chương Nhân Giới.',()=>S.q>=13,'Đến Bản đồ, chọn Vượt giới để tiếp tục.']
 ]
 function chronicle(){
  S.earned??={}
@@ -23,6 +23,7 @@ function journalUI(){
  }).join('')
 }
 function advice(){
+ if(S.l>=22&&S.l<TOP)return skyStatus()
  if(S.l>=TOP)return 'Viên mãn • Thử Tàn đồ hoặc nhận nhiệm vụ tông môn.'
  if(S.q===0)return 'Bế quan 6 tháng rồi về Bản đồ nhận thưởng.'
  if(S.q===1)return 'Gieo linh thảo, sau đó nhỏ lục dịch vào cây.'
@@ -35,6 +36,7 @@ function advice(){
 function objective(){
  if(auto||F||E!=null||view||tab==='map')return ''
  const q=Q[S.q],ready=q&&q[2]()
+ if(!q&&S.l<TOP)return '<div class="ribbon">'+nav('Linh Giới · '+skyStatus(),'map')+'</div>'
  if(!q)return S.b?'<div class="ribbon">Tông môn · '+PLACE[S.b.p][0]+' · '+S.b.done+'/'+S.b.k+(S.b.done>=S.b.k?btn('Lĩnh thưởng','bounty()',false,'g'):'')+'</div>':''
  return '<div class="ribbon"><b>'+ (S.q+1)+' · '+q[0]+'</b>　'+(ready?(q[4]?btn('Về bản đồ quyết chiến',"home()"):btn('Lĩnh thưởng','claim()',false,'g')):'<small>'+advice()+'</small>')+'</div>'
 }

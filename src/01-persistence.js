@@ -20,7 +20,7 @@ function backupGame(){
  if(S)save()
  const entries=S?[S]:Object.values(DB)
  if(!entries.length)return
- const url=URL.createObjectURL(new Blob([JSON.stringify({game:'PLTS',v:30,entries})],{type:'application/json'}))
+ const url=URL.createObjectURL(new Blob([JSON.stringify({game:'PLTS',v:31,entries})],{type:'application/json'}))
  const link=document.createElement('a');link.href=url;link.download='PLTS-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 function unpackGame(raw){
@@ -65,13 +65,15 @@ function unpackGame(raw){
   if(o.b&&['son','cam','hai','hu'].includes(o.b.p)){t.b={p:o.b.p,...table(o.b,['done','k','r'])}}
   for(let [k,v] of Object.entries(o.got||{}))if(/^\d+/.test(k)&&k.length<55&&Number.isFinite(v))t.got[k]=v
   t.log=Array.isArray(o.log)?o.log.filter(x=>typeof x==='string').slice(0,7).map(x=>x.slice(0,260)):[]
+  skyLoad(t,o,check)
   const a=o.enc
   if(a&&['son','cam','hai','hu','dong'].includes(a.area)){
    if(a.fight&&Object.prototype.hasOwnProperty.call(MOB,a.fight.n)){
     const f=a.fight
-    if(f.boss&&!Q[t.q]?.[4])throw Error('Trận đấu không khớp')
+    if(f.sky?(!f.boss||f.elite||SKY[t.sky?.i]?.[6]!==f.n):f.boss&&!Q[t.q]?.[4])throw Error('Trận đấu không khớp')
     t.enc={area:a.area,fight:{n:f.n,...table(f,['hp','max','a','turn','focus']),blocked:!!f.blocked,elite:!!f.elite,calm:!!f.calm,boss:!!f.boss,lured:!!f.lured}}
     const battle=t.enc.fight
+    if(f.sky){battle.sky=1;battle.sundered=!!f.sundered;battle.pattern=0}
     check(battle.focus,3,true);check(battle.turn,1e9,true)
     battle.heals=Math.min(2,Math.floor(f.heals||0));check(battle.heals,2,true)
     if(Number.isInteger(f.pattern)&&f.pattern>=0&&f.pattern<4)battle.pattern=f.pattern
