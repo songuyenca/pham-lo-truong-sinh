@@ -77,7 +77,7 @@ function skyRest(){
  const s=S.sky
  if(!s||F||E!=null||S.l>=TOP)return
  const gain=Math.ceil(need()*.23*Math.sqrt(ROOT[S.r][2])*(P().sp||1)*boost())
- S.hp=hpMax();S.tox=Math.max(0,S.tox-15);S.x=Math.min(need(),S.x+gain)
+ S.training=(S.training||0)+12*(S.l<25?3:S.l<28?20:S.l<31?40:80);S.hp=hpMax();S.tox=Math.max(0,S.tox-15);S.x=Math.min(need(),S.x+gain)
  log('Vận công · hồi đầy khí huyết, thanh lọc tối đa 15 độc.')
  time(12*(S.l<25?3:S.l<28?20:S.l<31?40:80))
 }
@@ -120,7 +120,7 @@ function skyAct(k=0){
  if(mode==='gate')return skyBreak()
  if(mode==='battle'){
   tab=({ 'Sa Trùng Thú':'son','Băng Sát Yêu Vương':'cam','Minh Lôi Thú':'hai','Ma thú Ma Kim':'cam','Nguyên Sát':'son','Tu La Thù':'cam','Cổ Thụ Tổ Linh':'son','Mã Lương':'hai' })[p]||'hu';if(!busy)view=''
-  const hp=Math.round((10+S.l*5)*(7+s.i*.24)),a=Math.round((60+S.l*25)*(.14+s.i*.001))
+  const hp=Math.round(stagePower(S.l)[0]*(7+s.i*.24)),a=Math.round(stagePower(S.l)[1]*(.14+s.i*.001))
   F={n:p,sky:1,boss:1,pattern:I(4),hp,max:hp,a,focus:Math.min(3,(marks()>=4?1:0)+(S.nextFocus||0))}
   S.nextFocus=0;return
  }
@@ -172,7 +172,7 @@ for(const [idx,r] of SKY.entries())if(r[5]==='battle'){
 const skyArc=i=>['Vượt giới','Phi Linh tộc','Lôi Minh đại lục','Nhân ma đại chiến','Ma Giới','Đại Thừa','Trảm tiên','Phi thăng'][[5,11,18,23,29,36,39,42].findIndex(n=>i<n)]||'Tiên Giới'
 function skyBook(){
  const i=S.sky?.i||0
- return '<details class="skbook"><summary>Hành trình và bảo vật · '+i+'/'+SKY.length+'</summary>'+SKY.map((r,j)=>'<div><small>'+r[0]+'</small> '+(j<i?'◆ ':j===i?'▶ ':'◇ ')+r[1]+(j<i?' · '+r[4]:'')+'</div>').join('')+'</details>'
+ return '<details data-panel="sky" class="skbook"><summary>Hành trình và bảo vật · '+i+'/'+SKY.length+'</summary>'+SKY.map((r,j)=>'<div><small>'+r[0]+'</small> '+(j<i?'◆ ':j===i?'▶ ':'◇ ')+r[1]+(j<i?' · '+r[4]:'')+'</div>').join('')+'</details>'
 }
 function skyPanel(){
  if(!skyOpen())return ''

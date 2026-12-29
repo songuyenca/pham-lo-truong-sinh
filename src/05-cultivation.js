@@ -1,11 +1,11 @@
 /* TU LUYỆN, DƯỢC VIÊN, ĐAN */
-function sit(){S.c.sit++;S.x=Math.min(need(),S.x+50*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
+function sit(){S.c.sit++;S.training=(S.training||0)+6*boost();S.x=Math.min(need(),S.x+50*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
 const MAJ={12:['tc',35],15:['ht',30],18:['ka',25],21:['htd',20]};
 const unready=()=>S.l>=22&&!skyGate()?'Theo chính tuyến tại Bản đồ':S.l===24&&missingRoots().length?'Chưa hợp nhất ngũ hành':S.l<22&&!MAJ[S.l]?'':S.hp<hpMax()*.9?'Máu phải từ 90%':S.tox>30?'Đan độc phải từ 30 trở xuống':'';
-function chance(){if(S.l>=22)return skyGate()?skyChance():0;const m=MAJ[S.l];if(m)return S.i[m[0]]?Math.max(5,Math.min(90,m[1]+S.r*4+(S.fail||0)*7-Math.ceil(S.tox*.65))):1;return Math.max(10,96-S.tox*.85)|0}
-function up(){if(S.l>=22)return skyBreak();if(S.l>=TOP||S.x<need())return;if(unready())return log(unready()+' mới được đột phá đại cảnh giới.');const c=chance(),m=MAJ[S.l];if(m&&S.i[m[0]])S.i[m[0]]--;
- if(R(100)<c){S.l++;S.awake=OPEN[S.l]&&!busy?1:0;S.x=0;S.fail=0;S.hp=hpMax();E=null;log('⚡ Đột phá! Ngươi đã là '+realm()+'.');if(!busy)document.body.insertAdjacentHTML('beforeend','<div class="flash" style="position:fixed;inset:0;background:radial-gradient(circle,#ffeabb63,transparent);pointer-events:none" onanimationend="this.remove()"></div>')}
- else{S.x*=m?.4:.8;S.hp=hpMax()*.3|0;if(m){if(c>1)S.fail=(S.fail||0)+1;S.tox=Math.min(100,S.tox+25);log(c>1?'Phá quan thất bại. Tích lũy thêm 7 điểm phần trăm khi dùng đan, tối đa 90%.':'Không có đan, cơ hội chỉ 1%. Không tích lũy trợ lực.')}else log('Đột phá thất bại, kinh mạch tổn thương.');time(m?312:24)}}
+function chance(){if(S.l>=22)return skyGate()?skyChance():0;const m=MAJ[S.l];if(m)return S.i[m[0]]?Math.max(5,Math.min(90,m[1]+S.r*3+insight()+inherited()+(S.fail||0)*7-Math.ceil(S.tox*.65))):1;return Math.max(10,96-S.tox*.85)|0}
+function up(){if(S.l>=22)return skyBreak();if(S.l>=TOP||S.x<need())return;if(unready())return log(unready()+' mới được đột phá đại cảnh giới.');const c=chance(),m=MAJ[S.l];if(m&&S.i[m[0]])S.i[m[0]]--;const [a,h]=rawStats(S.l);
+ if(R(100)<c){S.l++;S.awake=OPEN[S.l]&&!busy?1:0;S.x=0;S.fail=0;S.hp=hpMax();E=null;log('⚡ Đột phá! Ngươi đã là '+realm()+' · Công +'+(atk()-a)+' · Máu +'+(hpMax()-h));if(!busy)document.body.insertAdjacentHTML('beforeend','<div class="flash" style="position:fixed;inset:0;background:radial-gradient(circle,#ffeabb63,transparent);pointer-events:none" onanimationend="this.remove()"></div>')}
+ else{S.x*=m?.4:.8;S.hp=hpMax()*.3|0;if(m){if(c>1)S.fail=(S.fail||0)+1;S.tox=Math.min(100,S.tox+25);log(c>1?'Phá quan thất bại. Tích lũy thêm 7 điểm phần trăm khi dùng đan, tối đa 90%.':'Không có đan, cơ hội chỉ 1%. Không tích lũy trợ lực.')}else log('Đột phá thất bại, kinh mạch tổn thương.');time(12*penalty())}}
 function plant(j,nm){if(j<0||j>=3||S.plot[j]||(nm&&!S.seed.includes(nm)))return;if(nm){S.seed.splice(S.seed.indexOf(nm),1)}else{if(S.stone<5)return;S.stone-=5}S.plot[j]={n:nm||'Linh thảo',age:1};log('Đã gieo '+S.plot[j].n+' ở ô '+(j+1)+'.')}
 function drop(j){if(!S.plot[j]||S.lu<1)return;S.lu--;S.plot[j].age+=100;S.c.drop++;log('Lục dịch • '+S.plot[j].n+' đạt '+Math.floor(S.plot[j].age)+' năm.')}
 const MAIN=['Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả'],ripe=(nm,a)=>S.plot.findIndex(p=>p&&p.n==nm&&p.age>=a);
@@ -16,7 +16,7 @@ ka:['Cửu Khúc Linh Sâm Đan',()=>S.ma&&S.lo&&ripe('Cửu Khúc Linh Sâm',10
 htd:['Hóa Thần Đan',()=>S.c.core>=8&&ripe('Cửu Khúc Linh Sâm',1500)>=0,()=>{S.c.core-=8;S.plot[ripe('Cửu Khúc Linh Sâm',1500)]=null},.5]};
 function brewRate(k){
  const exp=S.master?.[k]||0
- return Math.min(1,REC[k][3]+(P().br||0)+Math.min(.15,exp*.025)+(stance()===3?.08:0)+(S.pity?.[k]||0)*.1)
+ return Math.min(1,REC[k][3]+(P().br||0)+Math.min(.15,exp*.025)+(way(2)?.10:0)+(stance()===3?.08:0)+(S.pity?.[k]||0)*.1)
 }
 function brew(k){
  const r=REC[k]
@@ -50,31 +50,43 @@ function retreat(){
  if(S)log('Xuất quan sau '+(i*6)+' tháng. Tu vi '+Math.floor(S.x)+' / '+need()+'.')
 }
 function safeUp(){
- if(MAJ[S.l]&&chance()>1&&16+S.m/12+26>=life()&&!confirm('Phá quan thất bại sẽ hết thọ nguyên. Vẫn tiếp tục?'))return
- if(MAJ[S.l]&&chance()===1&&!confirm('Chưa có '+REC[MAJ[S.l][0]][0]+'. Chỉ 1% thành công, thất bại mất 26 năm và không cộng trợ lực. Vẫn thử?'))return
+ if(MAJ[S.l]&&chance()>1&&16+S.m/12+penalty()>=life()&&!confirm('Phá quan thất bại sẽ hết thọ nguyên. Vẫn tiếp tục?'))return
+ if(MAJ[S.l]&&chance()===1&&!confirm('Chưa có '+REC[MAJ[S.l][0]][0]+'. Chỉ 1% thành công, thất bại mất '+penalty()+' năm và không cộng trợ lực. Vẫn thử?'))return
  up()
 }
 
-function eat(){if(!S.i.tk||S.x>=need()||S.l>=TOP)return;S.i.tk--;S.x=Math.min(need(),S.x+need()*.3*boost());S.tox=Math.min(100,S.tox+12);log('Dùng Tụ Khí Đan. Đan độc tích lại.')}
+function eat(){if(!S.i.tk||S.x>=need()||S.l>=TOP)return;S.i.tk--;S.doses=(S.doses||0)+1;S.x=Math.min(need(),S.x+need()*.3*boost());S.tox=Math.min(100,S.tox+12);log('Dùng Tụ Khí Đan. Đan độc tích lại.')}
 /* LINH CĂN */
 function gen(){let v=R(100),r=0;while((v-=ROOT[r][1])>=0&&r<5)r++;const k=ROOT[r][4];return{r,e:r==4?[DI[I(3)]]:[...EL].sort(()=>R(1)-.5).slice(0,k)}}
-// v30 stored one unnamed roll. Leave it untouched and start per-name drafts.
-const draftKey=()=>DBKEY+'.roll.'+who
-const drafts=new Map()
+// One budget across all character names in this browser profile and origin.
+const rollKey=DBKEY+'.deviceRoll32'
+let deviceDraft=null
 function resumeRoll(){
- let d=drafts.get(draftKey())
- try{const saved=JSON.parse(localStorage.getItem(draftKey()));if(saved?.n>(d?.n||0))d=saved}catch{}
- n=d?.n||0;roll=d?.roll||null
+ try{
+  let saved=JSON.parse(localStorage.getItem(rollKey))
+  if(!saved&&!deviceDraft){
+   let count=0,last=null
+   for(let j=0;j<localStorage.length;j++){
+    const key=localStorage.key(j)
+    if(!key?.startsWith(DBKEY+'.roll.'))continue
+    const d=JSON.parse(localStorage.getItem(key))
+    if(d?.roll?.e&&Number.isInteger(d.n)){count+=d.n;last=d.roll}
+   }
+   if(last){saved={n:Math.min(5,count),roll:last};localStorage.setItem(rollKey,JSON.stringify(saved))}
+  }
+  if(saved?.roll&&Array.isArray(saved.roll.e)&&ROOT[saved.roll.r]&&Number.isInteger(saved.n)&&saved.n>=(deviceDraft?.n||0))deviceDraft=saved
+ }catch{}
+ n=Math.min(5,deviceDraft?.n||0);roll=deviceDraft?.roll||null
 }
 function reroll(){
  if(!who)return
  resumeRoll()
- if(n>=5)return
- n++;roll=gen()
- drafts.set(draftKey(),{roll,n})
- try{localStorage.setItem(draftKey(),JSON.stringify({roll,n}))}catch{}
- draw()}
-function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;drafts.delete(draftKey());try{localStorage.removeItem(draftKey())}catch{}view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;S.hp=hpMax();draw()}
+ if(n>=5){draw();return}
+ n++;roll=gen();deviceDraft={roll,n}
+ try{localStorage.setItem(rollKey,JSON.stringify(deviceDraft))}catch{}
+ draw()
+}
+function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;S.hp=hpMax();draw()}
 const OPEN={
  7:'Huyết Sắc Cấm Địa đã mở. Sưu tầm ba mầm chủ dược.',
  13:'Vượt biển tới Loạn Tinh Hải. Thử mở rạn san hô để nuôi Phệ Kim Trùng.',

@@ -3,11 +3,11 @@ function step(){
  const c=PER[S.p||0][3],hr=S.hp/hpMax()
  const hunt=k=>{tab=k;return go()}
  if(F){
-  if(!F.sky&&hr<(F.boss?.2:c.f)&&!F.elite&&F.hp>force()*(F.focus===3?2.45:.9)&&!S.i.phu)return fight('f')
+  if(!F.sky&&hr<(F.boss?.2:c.f)&&!F.elite&&F.hp>force()*(F.focus===3?swordRate():.9)&&!S.i.phu)return fight('f')
   if(intent()==='heavy'&&!F.blocked)return fight('g')
   if(F.focus>=3)return fight('s')
   if(F.sky&&F.n==='Mã Lương'&&F.shifted&&!F.sundered)return fight('a')
-  if(S.i.phu&&(F.boss||c.p>2))return fight('p')
+  if((S.i.phu||freeSeal())&&(F.boss||c.p>2))return fight('p')
   return fight('a')
  }
  if(E>=5)return choose(S.p===7?1:0)

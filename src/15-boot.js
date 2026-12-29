@@ -1,2 +1,13 @@
-setInterval(()=>{if(auto&&S&&!busy){if(16+S.m/12>=life()-4&&S.l<TOP&&S.warned!==life()){S.warned=life();auto=0;log('Auto tạm dừng. Còn tối đa 4 năm thọ. Bật lại để chấp nhận rủi ro.')}else step();draw()}},4000);
-draw();
+// At Hóa Thần a spirit retreat can advance three years at once.
+function autoWarning(){
+ const cap=life(),left=cap-16-S.m/12
+ if(!Number.isFinite(cap))return false
+ const risk=!F&&E==null&&S.x>=need()&&(MAJ[S.l]?penalty():skyGate()?10:0)
+ if(left<=4){if(S.warned===cap)return false;S.warned=cap}
+ else{if(left>risk||S.riskWarned===S.l)return false;S.riskWarned=S.l}
+ auto=0
+ log('Auto tạm dừng · còn '+Math.max(0,Math.ceil(left*12))+' tháng thọ. '+(left<=risk?'Phá quan thất bại có thể hết thọ. ':'')+'Bật lại để chấp nhận rủi ro.')
+ return true
+}
+setInterval(()=>{if(auto&&S&&!busy){if(!autoWarning())step();draw()}},4000)
+draw()

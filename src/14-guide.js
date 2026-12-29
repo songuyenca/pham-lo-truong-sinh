@@ -8,17 +8,17 @@ function levelHelp(){if(S.l>=22)return '<h3>'+realm()+'</h3>'+skyStatus()+'<p>V�
   if(S.l==21)s=t(S.c.core>=8,`Gom nội đan ở Loạn Tinh Hải (${S.c.core}/8).`)+t(has('Cửu Khúc Linh Sâm',1500),'Thúc Linh Sâm đủ 1500 năm.');
   h+=(pill?'':s)+t(pill,`Luyện ${REC[m[0]][0]} ở Lò đan.`)+t(S.hp>=hpMax()*.9,'Máu từ 90% (bế quan để hồi).')+t(S.tox<=30,`Đan độc từ 30 trở xuống (đang ${S.tox}).`)}
  return h+`<p>${S.l<TOP&&S.x>=need()&&!unready()?'👉':'Sau đó'} bấm <b>Đột phá</b> ở Động phủ. Tỉ lệ hiện tại: ${chance()}%.</p>`}
-const GUIDE=`<h3>Nhân quả · Vân Khê</h3>
-<p>Mỗi vùng có ba kỳ ngộ riêng. Chọn chính hay tà sẽ dẫn tới báo đáp hoặc báo oán vào lần thám hiểm kế tiếp tại đó. Auto chọn chính, riêng Tà Tâm chọn tà.</p>
+const GUIDE=`<h3>Đạo đồ · Vân Khê</h3>
+<p>Chọn đạo trong Hành trang. Mỗi kiếp chỉ chọn một lần. Khi chuyển sinh, đạo từng tu đến Trúc Cơ để lại truyền thừa. Xem phần tích lũy ngay dưới thanh máu. Tu Tiên Bảng cho phép kết giao hoặc tranh cơ duyên với đồng đạo.</p><p>Mỗi vùng có ba kỳ ngộ riêng. Chọn chính hay tà sẽ dẫn tới báo đáp hoặc báo oán vào lần thám hiểm kế tiếp tại đó. Auto chọn chính, riêng Tà Tâm chọn tà.</p>
 <p>Mở Hành trang để rèn pháp bảo bản mệnh bằng linh khoáng, nội đan và linh thạch. Ba bậc cộng tối đa 30% công.</p>
-<p>Đan độc kéo giảm xác suất phá quan. Ở Nhân Giới, thất bại tiểu cảnh mất 2 năm, đại cảnh mất 26 năm và tăng 25 độc. Thọ nguyên cạn sẽ kết thúc kiếp này.</p>
+<p>Đan độc kéo giảm xác suất phá quan. Ở Nhân Giới, thất bại tiểu cảnh mất 2 năm, phá Trúc Cơ mất 12 năm, Kết Đan 26 năm, Nguyên Anh 75 năm, Hóa Thần 155 năm và tăng 25 độc. Thọ nguyên cạn sẽ kết thúc kiếp này.</p>
 <p>Sau chương 1, mở Tàn đồ trên thanh điều hướng. Mỗi vùng có một ấn. Dùng tài nguyên để lấy lợi thế hoặc mạo hiểm lấy hai hộp. Sau bốn ấn, Hóa Thần có thể thử vòng sau khó hơn.</p>
 <p>Vào Hành trang để đổi thế. Đánh thường tích 1 kiếm ý, thủ đúng trọng kích phản công và tích 2. Đủ 3 thì dùng Kiếm quyết. Canh lượt sơ hở để gây thêm 50% sát thương. Độc châm có thể chặn bằng thủ.</p>
 <p>Nhấn Xuất bản lưu để tải tệp JSON. Ở màn hình đầu dùng Nạp bản lưu để chuyển thiết bị. Tên trùng sẽ được thêm số, không ghi đè. Bảng đối thủ máy tạo lại khi nhập. Lưu game chỉ nằm ở trình duyệt hiện tại.</p>
 <h3>Hướng dẫn từ A đến Z</h3>
 <p><b>Mục tiêu.</b> Hoàn thành 13 chương Nhân Giới, rồi chọn Vượt giới ở Bản đồ. 42 chặng Linh Giới dẫn đến chương 2446. Chỉ số, chi phí, cơ chế lựa chọn và trận đấu là quy ước của game.</p>
 <p><b>Màn hình.</b> Bản đồ để chọn nơi đến (ổ khóa là chưa đủ cảnh giới), thẻ nhân vật ghi tu vi, máu, tuổi, đan độc, linh thạch, bên dưới là nhiệm vụ và nhật ký.</p>
-<p><b>1. Tạo nhân vật.</b> Nhập tên, trắc linh căn tối đa 5 lần cho mỗi tên nhân vật, giữ kết quả lần cuối. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Tính cách được chia ngẫu nhiên, mỗi loại có thiên phú riêng.</p>
+<p><b>1. Tạo nhân vật.</b> Nhập tên, trắc linh căn tối đa 5 lần dùng chung cho mọi tên trong cùng trình duyệt và địa chỉ game, giữ kết quả lần cuối. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Tính cách được chia ngẫu nhiên, mỗi loại có thiên phú riêng.</p>
 <p><b>2. Năm đầu tiên.</b> Vào Động phủ, bế quan một lần, gieo linh thảo, nhỏ lục dịch một lần (đủ 100 năm), luyện Tụ Khí Đan. Về bản đồ lĩnh thưởng nhiệm vụ.</p>
 <p><b>3. Tu vi và đột phá.</b> Đầy thanh tu vi thì bấm Đột phá. Đan độc làm giảm tỉ lệ thành công, bế quan hoặc dùng Thanh Linh Tán để giải.</p>
 <p><b>4. Chiến đấu.</b> Tấn công, dùng Lôi Tiêu Phù (đòn gấp ba), Thủ hồi máu tối đa hai lần mỗi trận. Trùm dưới 55% máu chuyển giai đoạn, gặp Phá thủ hãy đánh, hoặc Độn tẩu. Thua trận thường hoặc trùm mất nửa linh thạch. Thua ở Tàn đồ mất 15%. Trước khi gặp trùm nên đầy máu và có vài lá phù.</p>

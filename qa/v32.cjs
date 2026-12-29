@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict')
+const {run,D,timers}=require('./engine.cjs')(process.argv[2])
+const ok=s=>assert(run(s),s)
+run("S=fresh('An',0,0,EL.slice());F=E=null;S.l=22;S.q=13;S.hp=hpMax();S.m=(life()-20)*12;auto=1")
+timers[4000]()
+ok('!auto&&S.m===(life()-20)*12')
+run("S=fresh('Bao',0,0,EL.slice());draw();parley(0,'share');S.npc[0].l=7;S.npc[0].m=120;recordRival(S.npc[0],6)")
+ok("S.i.phu===2&&S.npc[0].bond===1")
+run('S=unpackGame(JSON.stringify(S))[0]')
+ok('S.npc[0].sect&&S.npc[0].bond===1&&S.npc[0].events.length')
+run("S.l=13;S.way=2;DB[S.name]=S;S.dead=1;rebirth(S.name);pickWay(4);pickWay(3)")
+ok("way(4)&&freeSeal()&&inherited()===1&&S.legacy[0]===2")
+let section={dataset:{panel:'growth'},open:true}
+D.app.querySelectorAll=q=>q==='details[open]'?[section]:[section={dataset:{panel:'growth'},open:false}]
+run('draw()')
+assert(section.open)
+run('Math.random=()=>.99999')
+for(const [l,years] of [[12,12],[15,26],[18,75],[21,155]]){
+ run("S=fresh('Thi',0,0,EL.slice());S.l="+l+";S.hp=hpMax();S.x=need();S.i[MAJ[S.l][0]]=1;up()")
+ ok('S.fail===1&&S.m==='+years*12)
+}
+ok('stagePower(14)[0]>stagePower(13)[0]*1.13')
+run('S.x=need();S.m=(life()-116)*12;auto=1')
+ok('autoWarning()&&!auto')
+run('S.m=(life()-20)*12;auto=1')
+ok('autoWarning()&&!auto')
+console.log('v32 OK')

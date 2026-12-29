@@ -1,20 +1,20 @@
-# Phàm Lộ Trường Sinh v31
+# Phàm Lộ Trường Sinh v32
 
 Dùng Python 3.9+ và Node 20+. Thư mục art chứa các ảnh WebP đã nén, src chứa mã game và SVG. Tệp đầu ra đơn có thể mở trực tiếp bằng trình duyệt trên máy tính. Để dùng trên iPhone, đưa nội dung của dist lên một máy chủ web.
 
 ```sh
 python build.py
 python build.py dist
-node qa/verify.cjs Pham-Lo-Truong-Sinh-v31.html
-node qa/v30.cjs Pham-Lo-Truong-Sinh-v31.html
-node qa/reef.cjs Pham-Lo-Truong-Sinh-v31.html
-node qa/progression.cjs Pham-Lo-Truong-Sinh-v31.html
-node qa/sky.cjs Pham-Lo-Truong-Sinh-v31.html
-node qa/persistence.cjs Pham-Lo-Truong-Sinh-v31.html
-node qa/sim.cjs Pham-Lo-Truong-Sinh-v31.html 3000 23
+node qa/verify.cjs Pham-Lo-Truong-Sinh-v32.html
+node qa/v30.cjs Pham-Lo-Truong-Sinh-v32.html
+node qa/reef.cjs Pham-Lo-Truong-Sinh-v32.html
+node qa/progression.cjs Pham-Lo-Truong-Sinh-v32.html
+node qa/sky.cjs Pham-Lo-Truong-Sinh-v32.html
+node qa/persistence.cjs Pham-Lo-Truong-Sinh-v32.html
+node qa/sim.cjs Pham-Lo-Truong-Sinh-v32.html 3000 23
 ```
 
-Bộ kiểm thử trình duyệt tùy chọn dùng Playwright và Chromium. Có thể đặt CHROME_PATH nếu máy đã có Chromium. Chạy node qa/browser.cjs Pham-Lo-Truong-Sinh-v31.html trong môi trường thử nghiệm.
+Bộ kiểm thử trình duyệt tùy chọn dùng Playwright và Chromium. Có thể đặt CHROME_PATH nếu máy đã có Chromium. Chạy node qa/browser.cjs Pham-Lo-Truong-Sinh-v32.html trong môi trường thử nghiệm.
 
 ## Bản lưu
 

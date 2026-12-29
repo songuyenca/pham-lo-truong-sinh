@@ -5,7 +5,7 @@ const EV=[
 function go(){if(!PLACE[tab]?.[4]||S.l<PLACE[tab][3]||F||E!=null)return;time(3);if(!S)return;if(resolveFate())return;const p=PLACE[tab],r=R(1);
  if(tab=='cam'&&S.c.main<3&&(r<.35+luck()||(S.dry||0)>=4)){const nm=MAIN[S.c.main++];S.dry=0;S.seed.push(nm);return log('Đào được mầm '+nm+'! Hãy trồng ở dược viên.')}
  if(tab=='cam'&&S.c.main<3)S.dry=(S.dry||0)+1;
- if(r<.2){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
+ if(r<(way(5)?.30:.20)){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
  if(r<.4+luck()){const g=15+I(20);S.stone+=g;return log('Hái được linh vật, bán '+g+' linh thạch.')}
  const k=.8+R(.4);const enemy=[p[4],...SPECIES[tab]][I(3)];log('Chạm trán '+enemy+' tại '+p[0]+'.');F={n:enemy,hp:p[5]*k|0,max:p[5]*k|0,a:p[6]*k|0}}
 // Original optional campaign. Four chapters per cycle, preserving all main-story rewards.
@@ -26,7 +26,7 @@ function trial(calm){
  const j=part(),p=PLACE[TRAIL[j][0]]
  if(calm)[()=>S.lu--,()=>S.i.tk--,()=>S.i.phu--,()=>S.stone-=300][j]()
  tab=TRAIL[j][0];view='';time(3);if(!S)return
- const k=(calm?1:1.38)*(1+cycle()*.15),hp=Math.floor(Math.max(p[5],(10+S.l*5)*5)*k)
+ const k=(calm?1:1.38)*(1+cycle()*.15),hp=Math.floor(Math.max(p[5],stagePower(S.l)[0]*5)*k)
  F={n:p[4],elite:true,calm:!!calm,max:hp,hp,a:Math.floor(Math.max(p[6],hpMax()*.135)*k),focus:calm?3:(marks()>=4?1:0)}
  log(calm?'Chế ngự được trận nhãn. Kiếm ý đã đầy.':'Chấp nhận hiểm cảnh. Thắng sẽ được thêm chiến lợi phẩm.')
 }
@@ -54,7 +54,7 @@ EV.push(
   ['Tìm hiểu kiếm quyết',()=>{S.nextFocus=3;return 'Trận thường hoặc trận trùm tiếp theo khởi đầu với đầy kiếm ý.'}],
   ['Đổi lấy 1 Lôi Tiêu Phù',()=>{S.i.phu++;return 'Đã cất phù vào túi.'}]]]
 )
-function startFight(){if(!F||F.focus!=null)return;F.focus=S.nextFocus||(marks()>=4?1:0);S.nextFocus=0}
+function startFight(){if(!F)return;if(F.focus==null){F.focus=S.nextFocus||(marks()>=4?1:0);S.nextFocus=0}if(way(1)&&!F.primed){F.primed=true;F.focus=Math.min(3,F.focus+1)}}
 function seaLoot(){
  if(tab!=='hai')return
  S.sea=(S.sea||0)+1
@@ -63,9 +63,9 @@ function seaLoot(){
 }
 function rebirth(name){
  const old=DB[name]
- if(!confirm('Chuyển sinh sẽ thay thế kiếp cũ. Giữ các ấn Tàn đồ và cộng 50 linh thạch mỗi kiếp, tối đa 250. Nên xuất bản lưu trước.'))return
+ if(!confirm('Chuyển sinh sẽ thay thế kiếp cũ. Giữ truyền thừa từ Trúc Cơ, các ấn Tàn đồ và cộng 50 linh thạch mỗi kiếp, tối đa 250. Nên xuất bản lưu trước.'))return
  const g=gen();S=fresh(name,g.r,I(PER.length),g.e)
- S.g=old.g||'nam';S.rebirth=(old.rebirth||0)+1;S.marks=old.marks||0;S.stone+=Math.min(250,50*S.rebirth);S.hp=hpMax()
+ S.legacy=[...new Set([...(old.legacy||[]),...(old.way&&old.l>=13?[old.way]:[])])];S.g=old.g||'nam';S.rebirth=(old.rebirth||0)+1;S.marks=old.marks||0;S.stone+=Math.min(250,50*S.rebirth);S.hp=hpMax()
  auto=0;F=E=null;tab='map';view='';page='home';log('Kiếp thứ '+(S.rebirth+1)+'. Bình cũ vẫn còn trên tay.')
 }
 

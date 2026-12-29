@@ -13,7 +13,7 @@ function marine(k){
  if(k==='lure'&&a.stored){
   a.stored--;time(3);if(!S)return
   const p=PLACE.hai
-  F={n:p[4],a:65+7*(S.l-13),hp:420+65*(S.l-13),max:420+65*(S.l-13),lured:true}
+  F={n:p[4],a:Math.round(65*stagePower(S.l)[1]/stagePower(13)[1]),hp:Math.round(420*stagePower(S.l)[0]/stagePower(13)[0]),max:Math.round(420*stagePower(S.l)[0]/stagePower(13)[0]),lured:true}
   return log('Mùi hương kéo yêu thú lên mặt nước. Thắng trận nhận ít nhất 2 nội đan.')
  }
  if(k==='feed'&&a.brood<3&&a.stored>=a.brood+1&&S.c.core>=1&&a.catch){
@@ -37,5 +37,5 @@ function reefUI(){
  <p><small>Trận 3 tháng · địch mạnh hơn bình thường · thắng nhận 2 nội đan thay cho lượt rơi ngẫu nhiên.</small></p>
  <div class="intent"><b>${art("swarm","Phệ Kim Trùng")}Phệ Kim Trùng　${'◆'.repeat(a.brood)+'◇'.repeat(3-a.brood)}</b><br>
  ${!a.catch?'Thắng trận dẫn yêu đầu tiên để tìm trứng.':(a.brood?'Khi thủ đúng trọng kích, đàn trùng gây thêm '+a.brood*40+'% công.':'Đã có trứng. Ấp trứng trên rạn để nhận chủ.')+(a.brood<3?'<br>'+btn((a.brood?'Tiến giai':'Ấp trứng')+' · '+req+' lá + 1 nội đan',"marine('feed')",a.stored<req||S.c.core<1):'')}</div>
- <details><summary>Đọc Tàng thư · Chương 391</summary><p>Trong truyện, Nghê Thường Thảo mọc trên san hô, có 13 lá cuộn, khoảng hơn trăm năm mở một lá. Hương tỏa trong 6–7 ngày, có thể dẫn dụ yêu thú biển.</p><small>Trong game, giữ lá trong kho, đổi nội đan để nuôi trùng và hiệu ứng phản kích là quy ước cân bằng riêng.</small></details>`
+ <details data-panel="reef"><summary>Đọc Tàng thư · Chương 391</summary><p>Trong truyện, Nghê Thường Thảo mọc trên san hô, có 13 lá cuộn, khoảng hơn trăm năm mở một lá. Hương tỏa trong 6–7 ngày, có thể dẫn dụ yêu thú biển.</p><small>Trong game, giữ lá trong kho, đổi nội đan để nuôi trùng và hiệu ứng phản kích là quy ước cân bằng riêng.</small></details>`
 }

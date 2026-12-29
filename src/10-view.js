@@ -1,4 +1,5 @@
 function draw(){
+ const expanded=new Set([...($('app').querySelectorAll?.('details[open]')||[])].map(el=>el.dataset.panel))
  if(S){
   S.p??=I(PER.length);S.i.htd??=0;S.g??='nam';S.hp=Math.min(S.hp,hpMax());S.inv??={};S.got??={};S.firstPill??=S.c.brew>0
   startFight();rivals();idle();chronicle()
@@ -6,7 +7,7 @@ function draw(){
  scene();const a=$('app'),side=$('side')
  $('layout').className=!S?'guest':F?'combat':''
  if(!S){side.innerHTML='';view=view==='help'?'help':''}
- if(!S){if(!who){a.innerHTML=loginView();return}const r=roll&&ROOT[roll.r];a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${r?roll.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · Mỗi tên có 5 lượt riêng. Quay lại cùng tên sẽ giữ kết quả.</small><div>${btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?`${btn('Nhập đạo','begin()',0,'g')}`:''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
+ if(!S){if(!who){a.innerHTML=loginView();return}const r=roll&&ROOT[roll.r];a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${r?roll.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · 5 lượt dùng chung trên trình duyệt này. Đổi tên hoặc nhập đạo vẫn giữ kết quả cuối.</small><div>${btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?`${btn('Nhập đạo','begin()',0,'g')}`:''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
  let lock=!!F||E!=null
  if(lock)view=''
  
@@ -16,11 +17,12 @@ function draw(){
  let content=''
  if(F)content=fightUI()
  else if(E!=null)content='<section class="paper"><small>CƠ DUYÊN · '+here+'</small><h3>'+EV[E][0]+'</h3>'+EV[E][1].map((c,j)=>btn(c[0],'choose('+j+')',j===0&&[!S.i.tk,false,S.lu<1,S.stone<30||S.favor,false][E])).join('')+'</section>'
- else if(view)content='<section class="paper">'+btn('Đóng ×',"view=''",0,'sub close')+({help:()=>GUIDE,now:levelHelp,top:board,journal:journalUI,trail:trailUI,bag:bag}[view]||levelHelp)()+'</section>'
+ else if(view)content='<section class="paper">'+btn('Đóng ×',"view=''",0,'sub close')+({way:wayPanel,help:()=>GUIDE,now:levelHelp,top:board,journal:journalUI,trail:trailUI,bag:bag}[view]||levelHelp)()+'</section>'
  else content='<section class="paper">'+(tab==='map'?'<small>NHÂN GIỚI · '+Math.min(Q.length,S.q+1)+' / '+Q.length+'</small>'+journey()+'<hr><h3>Đường đi</h3>'+['son','cam','hai','hu'].map(k=>btn(PLACE[k][0]+(S.l<PLACE[k][3]?' · '+realm(PLACE[k][3]):''),"home('"+k+"')",S.l<PLACE[k][3])).join('')+'<hr>'+btn('Tàn đồ · '+TRAIL[part()][1]+' →',toggle('trail'),0,'selected'):(tab==='dong'?house():tab==='cho'?market():expedition()))+'</section>'
  side.innerHTML='<div class="sideinfo"><span>'+here+'</span><span>'+PATHS[stance()][0]+'　·　'+marks()+' ấn</span></div><div class="desklog">'+historyUI()+'</div>'
- const tools=btn(auto?'Dừng Auto':'Auto tu luyện',"setAuto()",Boolean(F?.elite),auto?'g':'')+(lock?'':btn('Chỉ dẫn',toggle('now'))+btn('Đạo ký '+Object.keys(S.earned).length+'/'+JOURNAL.length,toggle('journal'))+btn('Tu Tiên Bảng',toggle('top'))+btn('Hướng dẫn',toggle('help')))
+ const tools=btn(auto?'Dừng Auto':'Auto tu luyện',"setAuto()",Boolean(F?.elite),auto?'g':'')+(lock?'':btn(S.way?WAYS[S.way][0]:'Chọn đạo',toggle('way'))+btn('Chỉ dẫn',toggle('now'))+btn('Đạo ký '+Object.keys(S.earned).length+'/'+JOURNAL.length,toggle('journal'))+btn('Tu Tiên Bảng',toggle('top'))+btn('Hướng dẫn',toggle('help')))
  a.innerHTML=hud()+mainNav+ascension()+objective()+'<div class="notice" role="status">'+esc(S.log[0]||'')+'</div>'+(auto?'<div class="running">'+btn('Dừng Auto','auto=0',0,'g')+' Mỗi 4 giây một thao tác. Xem bảng vẫn chạy. Hành động thủ công sẽ dừng Auto.</div>':'')+content+'<div class="tools">'+tools+'</div><div class="automation"><label><input type="checkbox" onchange="S.pauseMajor=this.checked;save()" '+(S.pauseMajor?'checked':'')+'> Auto dừng trước khi phá đại cảnh giới</label></div><div class="moblog">'+historyUI()+'</div><footer>'+btn('Xuất bản lưu','backupGame()')+btn('Đăng xuất','logout()')+'</footer>'
+ for(const el of a.querySelectorAll?.('details')||[])if(el.dataset.panel&&expanded.has(el.dataset.panel))el.open=true
  save()
 }
 function historyUI(){return '<div class="history"><small>NHẬT KÝ HÀNH TRÌNH</small>'+S.log.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>'}

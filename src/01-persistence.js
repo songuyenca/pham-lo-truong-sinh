@@ -20,10 +20,10 @@ function backupGame(){
  if(S)save()
  const entries=S?[S]:Object.values(DB)
  if(!entries.length)return
- const url=URL.createObjectURL(new Blob([JSON.stringify({game:'PLTS',v:31,entries})],{type:'application/json'}))
+ const url=URL.createObjectURL(new Blob([JSON.stringify({game:'PLTS',v:32,entries})],{type:'application/json'}))
  const link=document.createElement('a');link.href=url;link.download='PLTS-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
-function unpackGame(raw){
+function unpackGame(raw,bot=false){
  const data=JSON.parse(raw,(k,v)=>{if(['__proto__','prototype','constructor'].includes(k))throw Error('Khóa không hợp lệ');return v})
  if(!data||typeof data!=='object')throw Error('Không đúng định dạng JSON')
  const list=data.game==='PLTS'&&Array.isArray(data.entries)?data.entries:typeof data.name==='string'?[data]:Object.values(data)
@@ -39,6 +39,9 @@ function unpackGame(raw){
   for(const k of ['l','x','m','hp','stone','tox','q','bn','lu','bonus','fail','marks','chests','sea','wins','dry','noCore','rebirth','warned','at','t']){
    if(o[k]!=null){check(o[k],k==='at'||k==='t'?1e14:1e10);t[k]=o[k]}
   }
+  for(const k of ['way','training','doses','visitAt']){check(o[k]??0,k==='way'?5:1e10,k==='way');t[k]=o[k]??0}
+  t.legacy=Array.isArray(o.legacy)?[...new Set(o.legacy.filter(k=>Number.isInteger(k)&&k>=1&&k<=5))]:[]
+  if(!bot&&Array.isArray(o.npc)&&o.npc.length===NAMES.length)t.npc=o.npc.map(readRival)
   check(t.lu,3.0001);check(t.marks||0,10000,true);check(t.chests||0,20000,true)
   t.g=o.g==='nu'?'nu':'nam';t.path=[0,1,2,3].includes(o.path)?o.path:0
   for(const k of ['sword','khien','canh','si','ma','lo','dead','favor','awake'])t[k]=o[k]?1:0
@@ -75,7 +78,8 @@ function unpackGame(raw){
     const battle=t.enc.fight
     if(f.sky){battle.sky=1;battle.sundered=!!f.sundered;battle.pattern=0}
     check(battle.focus,3,true);check(battle.turn,1e9,true)
-    battle.heals=Math.min(2,Math.floor(f.heals||0));check(battle.heals,2,true)
+    battle.sealSpent=!!f.sealSpent;battle.primed=!!f.primed
+    battle.heals=Math.min(t.way===3?3:2,Math.floor(f.heals||0));check(battle.heals,3,true)
     if(Number.isInteger(f.pattern)&&f.pattern>=0&&f.pattern<4)battle.pattern=f.pattern
     battle.shifted=Number.isInteger(f.shifted)&&f.shifted>0&&f.shifted<=battle.turn?f.shifted:0
    }else if(Number.isInteger(a.event)&&EV[a.event])t.enc={area:a.area,event:a.event}
@@ -95,7 +99,7 @@ async function restoreGame(input){
    while(Object.prototype.hasOwnProperty.call(copy,name)){const suffix=' ('+(++i)+')';name=t.name.slice(0,20-suffix.length)+suffix}
    t.name=name;copy[name]=t
   }
-  if(!confirm('Nạp '+rows.length+' hồ sơ? Tên trùng được thêm số. Bảng đối thủ máy sẽ tạo lại.'))return
+  if(!confirm('Nạp '+rows.length+' hồ sơ? Tên trùng được thêm số. Giữ hành trình đồng đạo nếu bản lưu có dữ liệu.'))return
   DB=copy;store();draw()
  }catch(e){alert('Không thể nạp. Hãy chọn JSON sao lưu của game. '+e.message)}
 }

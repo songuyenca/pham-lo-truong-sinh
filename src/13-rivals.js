@@ -8,6 +8,61 @@ function rivals(){S.npc??=NAMES.map((n,i)=>{const g=gen(),o=Object.assign(fresh(
  const hours=Math.min(12,Math.max(0,Math.floor((stamp-base)/3600000)))
  S.rivalTime=hours===12||base>stamp?stamp:base+hours*3600000
  S.rivalMonths=(S.rivalMonths||0)+hours*6
- const now=S.m+S.rivalMonths;for(const o of S.npc){for(let i=0;i<40&&!o.dead&&o.m<now;i++)asBot(o,step);o.log.length=0}}
-function board(){const all=[S,...S.npc].sort((a,b)=>b.l-a.l||b.q-a.q||b.stone-a.stone);
- return '<h3>Tu Tiên Bảng</h3><small>Mỗi giờ thực, đối thủ có thêm 6 tháng tu luyện. Tối đa 12 giờ mỗi lần trở lại.</small>'+all.map((o,i)=>`<div>${i+1}. ${o===S?'<b>'+esc(o.name)+' (bạn)</b>':o.name} · ${realm(o.l)} · <small>${PER[o.p][0]}, ${ROOT[o.r][0]}${o.dead?' · đã tọa hóa':''}</small></div>`).join('')}
+ const now=S.m+S.rivalMonths;for(const o of S.npc){for(let i=0;i<40&&!o.dead&&o.m<now;i++){const l=o.l;asBot(o,step);recordRival(o,l)};o.log.length=0}}
+const sects=['Hoàng Phong Cốc','Yểm Nguyệt Tông','Linh Thú Sơn','Cự Kiếm Môn','Thanh Hư Môn','Tán tu']
+function note(o,event){
+ o.events??=[]
+ o.events.unshift(Math.floor(o.m/12+16)+' tuổi · '+event)
+ o.events.length=Math.min(6,o.events.length)
+}
+function recordRival(o,old){
+ if(o.l>=7&&!o.sect){o.sect=sects[o.p%sects.length];note(o,o.sect==='Tán tu'?'Chọn đời tán tu':'Bái nhập '+o.sect)}
+ if(o.l>old&&o.l>=13)note(o,'Đột phá '+realm(o.l))
+ if(o.dead){note(o,'Thọ nguyên đã cạn');return}
+ if(o.m>=(o.nextFind??120)){
+  const gain=25+o.l*6
+  o.nextFind=o.m+240;o.stone+=gain
+  const tale=['Mở động phủ cổ','Hộ tống thương đoàn','Đoạt linh khoáng','Bán đan ở phường thị'][Math.floor(o.m/240+o.p)%4]
+  note(o,tale+' · +'+gain+' linh thạch')
+  if(o.bond>0){S.i.phu++;note(o,'Gửi tặng bạn 1 Lôi Tiêu Phù');log(o.name+' gửi tặng 1 Lôi Tiêu Phù.')}
+  if(o.bond<0){o.i.phu+=2;note(o,'Trữ thêm 2 phù để tranh cơ duyên')}
+ }
+}
+function parley(i,kind){
+ const o=S.npc[i]
+ if(F||E!=null||!o||o.dead||S.m<(S.visitAt||0)||!['share','duel'].includes(kind))return
+ const old=o.bond||0
+ if(kind==='share'){
+  if(S.stone<30)return
+  S.stone-=30;o.stone+=30;o.bond=Math.min(3,old+1)
+  note(o,old<0?'Nhận lễ hòa giải':'Cùng bạn chia linh thạch')
+  log(o.name+(old<0?' đã nguôi giận.':' kết giao cùng bạn.'))
+ }else{
+  const won=R(100)<duelOdds(o)
+  o.bond=Math.max(-3,old-1)
+  if(won){S.ore=(S.ore||0)+3;S.c.core++}else{o.ore=(o.ore||0)+3;o.c.core++}
+  note(o,won?'Thua bạn ở mạch khoáng':'Đoạt mạch khoáng trước bạn')
+  log((won?'Bạn':o.name)+' đoạt 3 linh khoáng và 1 nội đan. Giao tình −1.')
+ }
+ S.visitAt=S.m+60
+}
+const duelOdds=o=>Math.max(10,Math.min(90,50+(S.l-o.l)*7+Math.min(8,S.i.phu)-Math.min(8,o.i.phu)))
+function readRival(o,i){
+ const a=unpackGame(JSON.stringify({...o,name:NAMES[i],npc:null,enc:{fight:o.F,event:o.E,area:o.area}}),true)[0]
+ a.bot=1;a.F=a.enc?.fight||null;a.E=a.enc?.event??null;a.area=zones.includes(o.area)?o.area:'dong';delete a.enc
+ a.bond=Number.isInteger(o.bond)&&Math.abs(o.bond)<=3?o.bond:0
+ a.sect=sects.includes(o.sect)?o.sect:null
+ a.events=Array.isArray(o.events)?o.events.slice(0,6).filter(x=>typeof x==='string').map(x=>x.slice(0,130)):[]
+ a.nextFind=Number.isFinite(o.nextFind)?o.nextFind:120
+ return a
+}
+function board(){
+ const all=[S,...S.npc].sort((a,b)=>b.l-a.l||b.q-a.q||b.stone-a.stone)
+ const wait=Math.ceil(((S.visitAt||0)-S.m)/12)
+ return '<h3>Tu Tiên Bảng</h3><small>Mỗi giờ thực cộng 6 tháng cho đối thủ, tối đa 12 giờ mỗi lần trở lại. Mỗi 5 năm trong game được gặp một người. Bạn hữu gửi phù khi gặp cơ duyên, kẻ thù tích phù để tranh mỏ.</small><p>'+(wait>0?'Còn '+wait+' năm tới lần gặp tiếp theo.':'Có thể gặp một đồng đạo.')+'</p>'+all.map((o,j)=>{
+ const i=S.npc.indexOf(o),rel=o.bond||0
+ const title=(j+1)+'. '+esc(o.name)+' · '+realm(o.l)
+ if(i<0)return '<p class="qi">'+title+' (bạn)</p>'
+ return '<details data-panel="npc'+i+'"><summary>'+title+'<br><small>'+(o.sect||'Chưa nhập môn')+' · '+Math.floor(16+o.m/12)+' tuổi · '+(o.dead?'Đã tọa hóa':rel>0?'Bạn hữu +'+rel:rel<0?'Kết oán '+rel:'Chưa thân')+'</small></summary><p>'+PER[o.p][0]+' · '+ROOT[o.r][0]+'</p>'+(o.events||[]).map(e=>'<div>'+esc(e)+'</div>').join('')+(o.dead?'':btn((rel<0?'Hòa giải':'Kết giao')+' · 30 linh thạch',"parley("+i+",'share')",wait>0||S.stone<30||rel>=3)+btn('Tranh mỏ · '+duelOdds(o)+'% · giao tình −1',"parley("+i+",'duel')",wait>0))+'</details>'
+ }).join('')
+}

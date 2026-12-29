@@ -11,7 +11,7 @@ const have=k=>GEAR.includes(k)?(S[k]?1:0):k=='core'?S.c.core:k in S.i?S.i[k]:IT[
 function add(k,d){if(GEAR.includes(k))S[k]=d>0?1:0;else if(k=='core')S.c.core+=d;else if(k in S.i)S.i[k]+=d;else if(IT[k][0].startsWith('Mầm'))d>0?S.seed.push(k):S.seed.splice(S.seed.indexOf(k),1);else S.inv[k]=(S.inv[k]||0)+d}
 const per=()=>S.m/6|0;
 const rnd=key=>{let h=2166136261;for(const c of S.name+per()+key)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return ((h^h>>>13)>>>0)/4294967296};
-const price=k=>IT[k][1]*(.85+rnd(k)*.35)|0, sellp=k=>IT[k][1]*(.4+rnd('s'+k)*.2)|0;
+const price=k=>IT[k][1]*(.85+rnd(k)*.35)|0, sellp=k=>IT[k][1]*(.4+rnd('s'+k)*.2)*(way(2)&&['tk','hl','dt','tl','tc','ht','ka','htd'].includes(k)?1.2:1)|0;
 const pick=(a,c,key)=>[...a].sort((x,y)=>rnd(key+x)-rnd(key+y)).slice(0,c);
 // quầy: [tên, hàng luôn có, hàng luân phiên, số món luân phiên]
 const STALL={dan:['Đan Dược Các',['tk','dt'],['hl','tl','tc','ht'],2],phu:['Phù Khí Phường',['phu','sword'],['khien','canh','si'],1],thao:['Linh Thảo Trai',[],['Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả','core','tho'],2]};
@@ -28,7 +28,7 @@ function swap(j){const o=offers()[j],key=per()+'o'+j;if(S.got[key]||have(o.give)
 const lot=()=>pick(['tc','ht','canh','si','tho','khien'].filter(k=>!full(k)),1,'lot')[0];
 function bid(m){const k=lot(),c=IT[k][1]*m|0,key=per()+'lot';if(S.got[key]||S.stone<c)return;S.got[key]=1;if(c>=IT[k][1]*(.7+rnd('rival')*.8)){S.stone-=c;add(k,1);log('🔨 Đấu giá thành công: '+IT[k][0]+'!')}else log('Có người ra giá cao hơn. '+IT[k][0]+' đã thuộc về kẻ khác.')}
 function wait(){time(6);if(S)log('Phường thị đã đổi đợt hàng mới.')}
-function use(k){if(!usable(k))return;if(k=='tk')return eat();add(k,-1);if(k=='hl'){S.x=Math.min(need(),S.x+need()*.2*boost());S.tox=Math.min(100,S.tox+4)}if(k=='dt')S.hp=hpMax();if(k=='tl')S.tox=0;if(k=='tho')S.bonus=(S.bonus||0)+50;log('Dùng '+IT[k][0]+'.')}
+function use(k){if(!usable(k))return;if(k=='tk')return eat();add(k,-1);if(k=='hl'){S.doses=(S.doses||0)+1;S.x=Math.min(need(),S.x+need()*.2*boost());S.tox=Math.min(100,S.tox+4)}if(k=='dt')S.hp=hpMax();if(k=='tl')S.tox=0;if(k=='tho')S.bonus=(S.bonus||0)+50;log('Dùng '+IT[k][0]+'.')}
 function market(){const tabs=Object.entries({...STALL,tan:['Quầy tán tu'],dau:['Đấu giá hội'],ban:['Thu mua']}).map(([k,q])=>btn(q[0],`stall='${k}'`,0,k==stall?'g':'')).join('');
  let h=tabs+'<p><small>Đợt hàng '+(per()+1)+' · giá và hàng hiếm đổi mỗi 6 tháng</small></p>';
  if(STALL[stall])h+=goods(stall).map(k=>`<div>${ic(k)}${IT[k][0]} <small>(${IT[k][2]}) · ${money(price(k))} · còn ${full(k)?0:Math.max(0,left(k))}</small> ${btn('Mua','buy(\''+k+'\')',S.stone<price(k)||left(k)<1||full(k))}</div>`).join('');

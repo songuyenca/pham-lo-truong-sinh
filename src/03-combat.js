@@ -33,7 +33,7 @@ const enemyPower=()=>F.a*(F.sky&&F.n==='Nguyên Sát'&&S.tox>30?1.25:1)*(F.sky?1
 function fight(k){
  if(!F||!['a','s','p','g','f','d'].includes(k))return
  const block=k==='g',move=intent(),parry=block&&move==='heavy'
- if((block&&F.blocked)||(k==='p'&&!S.i.phu)||(k==='s'&&!(F.focus>=3))||(k==='d'&&(!have('dt')||S.hp>=hpMax())))return
+ if((block&&F.blocked)||(k==='p'&&!S.i.phu&&!freeSeal())||(k==='s'&&!(F.focus>=3))||(k==='d'&&(!have('dt')||S.hp>=hpMax())))return
  F.focus??=0;F.turn??=0
  let d=0,heal=0,bonus=0,sign=''
  if(k==='f'){
@@ -42,9 +42,9 @@ function fight(k){
  }
  if(k==='d'){add('dt',-1);heal=hpMax()-S.hp}
  if(k==='a'){d=force()*(.9+R(.2));bonus=1}
- if(k==='p'){S.i.phu--;d=force()*3}
- if(k==='s'){F.focus=0;d=force()*2.45;sign='Kiếm khí bộc phát! '}
- if(block){bonus=parry?2:1;if((F.heals||0)<2&&move!=='break')heal=Math.min(hpMax()-S.hp,Math.ceil(hpMax()*(stance()==2?.12:.07)));if(heal)F.heals=(F.heals||0)+1;if(parry){S.counters=(S.counters||0)+1;d=force()*(.85+colony()*.4);sign=colony()?'Phản kích cùng Phệ Kim Trùng! ':'Phản kích! '}}
+ const cancelled=k==='p'&&way(4)&&move==='break';if(k==='p'){if(freeSeal())F.sealSpent=true;else S.i.phu--;if(cancelled)sign='Phù trận hóa giải Phá thủ! ';d=force()*3}
+ if(k==='s'){F.focus=0;d=force()*swordRate();sign='Kiếm khí bộc phát! '}
+ if(block){bonus=parry?2:1;if((F.heals||0)<healMax()&&move!=='break')heal=Math.min(hpMax()-S.hp,Math.ceil(hpMax()*(stance()==2?.12:.07)));if(heal)F.heals=(F.heals||0)+1;if(parry){S.counters=(S.counters||0)+1;d=force()*(.85+colony()*.4);sign=colony()?'Phản kích cùng Phệ Kim Trùng! ':'Phản kích! '}}
  if(move==='open'&&d){d*=1.5;sign+='Đánh trúng sơ hở! '}
  d=Math.floor(skyDamage(k,move,d,parry));F.hp-=d;F.focus=Math.min(3,F.focus+bonus);S.hp+=heal
  if(F.hp<=0){
@@ -57,7 +57,7 @@ function fight(k){
   F=null;return
  }
  skyResponse(k,move)
- const hit=Math.floor(enemyPower()*(.9+R(.2))*(block?move==='break'?2.1:(parry?.1:.25):1)*(stance()===1?1.1:1))
+ const hit=cancelled?0:Math.floor(enemyPower()*(.9+R(.2))*(block?move==='break'?2.1:(parry?.1:.25):1)*(stance()===1?1.1:1))
  S.hp-=hit
  if(move==='venom'&&!block){S.tox=Math.min(100,S.tox+5);sign+='Trúng độc +5. '}
  F.blocked=block;F.turn++
@@ -71,7 +71,7 @@ function fight(k){
  }
 }
 
-function win(lured=false){S.ore=(S.ore||0)+1;seaLoot();S.wins=(S.wins||0)+1;const g=(10+I(20)+S.l*3)*(S.l<13?1:S.l<16?3:6);S.stone+=g;log('Thắng! Được '+g+' linh thạch.');
+function win(lured=false){S.ore=(S.ore||0)+1;seaLoot();S.wins=(S.wins||0)+1;if(way(5)&&S.wins%4===0)S.c.core++;const g=(10+I(20)+S.l*3)*(S.l<13?1:S.l<16?3:6);S.stone+=g;log('Thắng! Được '+g+' linh thạch.');
  if(lured)reefLoot();else if(tab=='hai'&&(R(1)<.55||(S.noCore||0)>=2)){S.noCore=0;S.c.core++;log('Lấy được một viên nội đan.')}
  else if(tab=='hai')S.noCore=(S.noCore||0)+1;
  if(S.b&&S.b.p==tab)S.b.done++}
