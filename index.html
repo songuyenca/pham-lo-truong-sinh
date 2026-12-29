@@ -1,0 +1,1057 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Tàn Đồ Vân Khê | 30</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091e23;color:#f2ecd6;font:15px/1.5 system-ui}main{max-width:820px;margin:auto;padding:12px}
+.card{background:#102b30;border:1px solid #365452;border-radius:14px;padding:14px;margin-top:10px}svg{display:block;width:100%;border-radius:14px}
+button{font:inherit;color:inherit;background:#1d4446;border:1px solid #527a71;border-radius:8px;padding:9px 13px;margin:3px;cursor:pointer}button:disabled{opacity:.4;cursor:default}.g{background:#f3d198;color:#162c2d;font-weight:650}
+h2,h3{font-family:Georgia,serif;color:#ffdda2;margin:4px 0}small{color:#a3c8c0}progress{width:100%;accent-color:#84d8b4}#log{font-size:13px;color:#b2cac4}input{font:inherit;padding:9px;border-radius:8px;border:1px solid #527a71;background:#0c2026;color:inherit}
+.orb{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;margin:4px;text-align:center;color:#092024;font-weight:700;animation:pop .4s}
+@keyframes pop{from{transform:scale(0)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes fl{to{opacity:0}}
+#ring{animation:spin 9s linear infinite;transform-origin:400px 190px}.flash{animation:fl 1.2s forwards}
+.map{position:relative}.map img{display:block;width:100%;border-radius:10px}.pin{position:absolute;transform:translate(-50%,-50%);margin:0;white-space:nowrap;background:#0b2227e6;font-size:13px;box-shadow:0 2px 8px #0009}.pin.g{background:#f3d198}.pin:disabled{opacity:.75}.pin:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.1)}@media(max-width:600px){.pin{font-size:9px;padding:3px 5px}}
+.title{position:relative}.title img{display:block;width:100%;border-radius:14px}.title h1{position:absolute;left:0;right:0;top:3%;margin:0;text-align:center;font:bold clamp(22px,5.5vw,46px) Georgia,serif;color:#12343a;text-shadow:0 0 8px #fff,0 0 18px #fff}
+.mob{animation:hit .35s}@keyframes hit{25%{transform:translateX(16px)}60%{transform:translateX(-10px)}}
+.ic{display:inline-block;width:40px;height:40px;vertical-align:middle;margin-right:6px;background:url(art/icons.webp) 0 0/500% 500%}
+:root{color-scheme:dark;--ink:#091c20;--paper:#102b30;--sea:#a3d5c9;--gold:#efce92;--edge:#315153}
+body{background:radial-gradient(ellipse at 30% 0%,#133f40,transparent 72%),var(--ink);min-height:100vh;color:#f3efdf;line-height:1.55}
+header{border-bottom:1px solid #bcddc22b;background:#081d21a8}
+.mast,main{max-width:1300px;margin:auto;padding:16px 24px}
+.mast,.spread,.sideinfo,.option,nav,.tools,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mast{gap:14px;padding-block:13px}.mast b{font:600 23px Georgia,serif;color:var(--gold)}.mast small{display:block;font-size:10px;letter-spacing:2.2px}
+.seal{border:1px solid #e6b57a;border-radius:8px;background:#973f2b;color:#ffedc3;width:39px;text-align:center;font:26px/39px serif}
+#sync{margin-left:auto;font-size:12px;color:var(--sea)}
+main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:24px;padding-block:24px}
+aside{position:sticky;top:18px;align-self:start;min-width:0}
+#scene,#scene img,#scene svg,.title{border-radius:17px}#scene{box-shadow:0 20px 60px #0004;outline:1px solid #e6cd934a}
+.sideinfo,.spread,.option{justify-content:space-between}.sideinfo{margin:12px 0;color:var(--sea);font-size:13px}
+.paper,.card,.history{border:1px solid var(--edge);border-radius:16px;background:linear-gradient(130deg,#14353a,#0d272c);padding:18px}
+.history{background:#0b2328b3;color:#b3cbc3;font-size:13px}.history div{padding:5px 0;border-bottom:1px solid #b0e1d414}.history div:first-of-type{color:var(--gold)}
+.history small,.paper>small:first-child{letter-spacing:1.3px;color:#a3cfbb}
+#app{min-width:0;overflow-wrap:anywhere}.moblog{display:none}footer{justify-content:flex-end}
+h2,h3{line-height:1.25;font-weight:500;color:var(--gold);margin:8px 0 10px}
+h2{font-size:24px}h3{font-size:20px}p{margin:10px 0}
+hr{border:0;border-top:1px solid var(--edge);margin:14px 0}
+button,input{font-size:14px;line-height:1.35;border-color:#48736d;min-height:41px;transition:background-color .14s,border-color .14s;max-width:100%}
+button:not(:disabled):hover,button.selected{border-color:#79c8ae;background:#245c52;color:#f6f9e3}button:focus-visible,input:focus-visible{outline:3px solid var(--gold)}
+button.g{background:#f0ce91;border-color:#f4d7a4;color:#152b2b;font-weight:650}button.g:not(:disabled):hover{background:#ffe1aa;color:#142625}
+button:disabled{opacity:.54}button.sub,.tools button,footer button{background:transparent;border:1px solid #34534f;color:#c4e0d6;font-size:13px}
+.close{float:right}nav,.tools{gap:5px;margin:12px 0}nav button,.tools button{margin:0;flex:1 1 auto;padding:8px 9px}nav button{background:#0b252a;color:#d4eee3;font-size:13px}
+.bars,.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bars{margin:10px 0;font-size:13px}.bars b{float:right}.actions{gap:6px;margin:10px 0}.actions button{margin:0;min-height:46px}
+progress{display:block;height:8px;border:0;appearance:none;border-radius:8px;overflow:hidden;margin:6px 0;background:#061b1e;--bar:#7dd2b4}progress.hp{--bar:#e38972}progress::-webkit-progress-bar{background:#061b1e}progress::-webkit-progress-value{background:var(--bar)}progress::-moz-progress-bar{background:var(--bar)}
+.hud{font-size:14px;padding-block:13px}.hud h2{margin:0}.hud .spread>b,.coin,.qi{color:var(--gold)}.hud small{display:block;margin-top:5px}
+.notice,.running{border-left:2px solid var(--gold);color:#f2daab;background:#b9ad6910;margin:10px 0;padding:8px 12px;font-size:14px}
+.intent,.plot{border-radius:10px;background:#061d228a;border:1px solid #83cda02b;padding:12px;margin:10px 0}
+.intent{font-size:14px;color:var(--sea)}.intent.heavy,.intent.venom{background:#67312750;border-color:#c9795b8c;color:#ffd3b5}.intent.open{background:#30745355;color:#b5ffd0}
+.option{padding:9px 0;border-bottom:1px solid var(--edge)}.seals{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0}
+.seals div{text-align:center;border:1px dashed #526e69;padding:12px 0;border-radius:9px;font:17px Georgia,serif;color:#97aea6}.seals .current{color:#ffd695;border:1px solid #d0a162;background:#d2a55f14}.seals .done{background:#316458;color:#d6ffe1;border-style:solid}
+.pill29{display:inline-block;background:radial-gradient(circle at 36% 28%,white,#ffe28c 13%,#b66621 45%,#5f3827 71%,#f6ecaf);width:23px;height:23px;margin:8px;vertical-align:middle;border-radius:100%;box-shadow:0 0 12px #f8bf5755}
+.guest{align-items:start}.guest .card{padding:24px}.map .pin{min-height:34px;font-size:12px;padding:7px 9px}
+@media(max-width:960px){main,.mast{padding:12px}main{gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr)}.map .pin{font-size:11px;padding:5px 6px}}
+@media(max-width:800px){main{display:block;max-width:630px}aside{position:static}.desklog{display:none}.moblog{display:block}.mast b{font-size:19px}.mast{gap:9px}.mast small{font-size:9px;letter-spacing:1.3px}.seal{width:32px;line-height:32px;font-size:21px}#sync{font-size:10px;max-width:82px}.sideinfo{margin:6px 0}.hud{padding:11px}.paper{padding:13px}nav button{font-size:12px;padding:7px 5px}.actions button{padding:9px 4px}.bars{font-size:12px}.combat #scene svg{max-height:210px}.combat .hud>small{display:none}.combat .hud h2{font-size:19px}.combat .bars{margin:4px 0}.combat .notice{margin:6px 0}.guest aside{margin-bottom:14px}.title img{max-height:32vh;object-fit:cover;object-position:50% 27%}.map .pin{font-size:10px;min-height:31px;padding:4px 5px}.map .pin:nth-of-type(4){left:19%!important}.map .pin:nth-of-type(6){left:79%!important}}
+@media(prefers-reduced-motion:reduce){.mob,.orb,#ring{animation:none}.flash{animation-duration:.01s}}
+.leaves{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin:16px 0}.leaves i{height:16px;border:1px solid #547a69;border-radius:99% 1px;transform:rotate(-12deg)}.leaves i.lit{background:#80d0a7;box-shadow:0 0 9px #8cd5a42e}
+details{margin:9px 0;font-size:14px}summary{color:var(--sea);cursor:pointer}details[open]{border-top:1px solid var(--edge);padding-top:10px}
+.ribbon{padding:9px 12px;background:#143536;border:1px solid #355953;border-radius:10px;margin:8px 0;font-size:14px}
+.ribbon b{color:#b7dbc4}.lore{color:#9fcebf;font-size:14px}
+.automation{margin:10px 0;color:var(--sea)}.automation input{min-height:0;accent-color:#dfb983;vertical-align:middle}
+.newmark{color:var(--gold);font-size:12px;padding-left:4px}
+.extra{vertical-align:middle;height:34px;width:34px;object-fit:contain;margin-right:6px}.seals .extra{display:block;margin:0 auto 5px}
+.ascend{display:flex;align-items:center;gap:15px;border-radius:14px;border:1px solid #b59360;background:radial-gradient(ellipse at 13% 60%,#3a6456aa,#172e2d 65%);padding:12px;margin:12px 0;color:#f0ddad}.ascend img{width:22%;max-height:118px;object-fit:contain}.ascend b{color:#ffe5b0;font-family:Georgia,serif;font-size:21px;display:block}.ascend small{display:block}
+
+@media(max-width:800px){
+html{-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+button,summary{touch-action:manipulation;min-height:44px}
+input{font-size:16px;max-width:100%;min-width:0}
+#who{width:100%;margin:6px auto}
+#who+button{width:100%;margin:5px auto}
+.guest .title img{max-height:26vh}
+.guest #app{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.guest #app>.card{width:100%;min-width:0;overflow-wrap:anywhere}
+.guest #app>button{padding:7px;font-size:13px;margin:2px}
+.mast>div{min-width:0}
+.mast b{font-size:clamp(15px,4.8vw,19px)}
+.mast small{letter-spacing:.5px}
+nav button,.tools button{min-height:44px}
+}
+
+.intent.break{border-color:#d76835;background:#43271e}
+.duel .intent img{width:38px;height:38px}
+</style>
+<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>TÀN ĐỒ VÂN KHÊ　 /　 V.30</small></div><div id="sync">Lưu cục bộ</div></div></header>
+<main id="layout"><aside><div id="scene"></div><div id="side"></div></aside><div id="app"></div></main>
+<input id="restore" type="file" accept=".json,application/json" hidden onchange="restoreGame(this)">
+
+<script>const MOB={'Sói yêu':['art/wolf.webp',357,302],'Ngô công độc':['art/centipede.webp',359,371],'Yêu thú biển':['art/sea-beast.webp',354,372],'Khôi lỗi thủ điện':['art/sentinel.webp',333,364],'Mặc đại phu':['art/boss-mo.webp',220,346],'Cực Âm lão tổ':['art/boss-ji.webp',352,385]};
+const HERO='art/nam1.webp';
+const HALLIMG='art/hall.webp';
+const PIC={hu:'art/ruin.webp',hai:'art/sea.webp',cam:'art/cave.webp',son:'art/forest.webp'};
+const CHOIMG='art/market.webp';
+const BG={dong:['art/home.webp',580,495]};
+const TITLEIMG='art/title.webp';
+const MAPIMG='art/world.webp';
+const $=i=>document.getElementById(i),KEY='pltsv2',R=n=>Math.random()*n,I=n=>Math.floor(R(n));
+const EL=[['Kim','#f6e7a1'],['Mộc','#8fe09a'],['Thủy','#8cc8ff'],['Hỏa','#ff9b7a'],['Thổ','#d8b58a']],DI=[['Lôi','#c9a8ff'],['Băng','#d5f6ff'],['Phong','#b8ffe4']];
+// [tên, tỉ lệ %, tốc độ, cơ duyên, số hệ]
+const ROOT=[['Ngụy linh căn (ngũ hệ)',34,1,.25,5],['Ngụy linh căn (tứ hệ)',32,1.3,.18,4],['Chân linh căn (tam hệ)',20,1.7,.1,3],['Chân linh căn (song hệ)',10,2.3,.05,2],['Dị linh căn',3,3,0,1],['Thiên linh căn',1,3.8,0,1]];
+const PLACE={dong:['Động phủ','#98c3b9','#f5e5be'],cho:['Phường thị','#c9834f','#f7e0b0'],son:['Rừng Thái Nam','#7fb58f','#e8efc0',0,'Sói yêu',50,8],cam:['Huyết Sắc Cấm Địa','#7a3440','#e8a070',7,'Ngô công độc',160,26],hai:['Loạn Tinh Hải','#24527a','#9fd0d8',13,'Yêu thú biển',330,52],hu:['Hư Thiên Điện','#1d1c44','#8a6fb0',16,'Khôi lỗi thủ điện',600,85]};
+let S=null,roll=null,n=0,F=null,E=null,tab='map',who='',DB={};
+const EXTRA={"elite-cam": "art/extra/elite-cam.webp", "elite-hai": "art/extra/elite-hai.webp", "elite-hu": "art/extra/elite-hu.webp", "elite-son": "art/extra/elite-son.webp", "lure": "art/extra/lure.webp", "pill-htd": "art/extra/pill-htd.webp", "swarm": "art/extra/swarm.webp"}
+function art(id,alt,cls='extra'){
+ return EXTRA[id]?'<img class="'+cls+'" alt="'+alt+'" src="'+EXTRA[id]+'">':''
+}
+
+// Vector emblems with contrasting shapes at inventory scale.
+const emblems={
+ 'seal-son':['#388566','M32 10L13 34H23L11 46H29V54H35V46H53L41 34H51Z'],
+ 'seal-cam':['#b13e21','M30 9Q36 28 21 30L18 23Q4 49 32 54Q61 48 42 23L39 33Q41 17 30 9Z'],
+ 'seal-hai':['#167fa4','M32 9Q55 12 52 34Q49 54 30 49Q16 45 21 30Q26 19 37 27Q43 34 33 38Q38 29 30 32Q25 39 34 42Q47 42 44 28Q39 14 21 22L12 35Q10 13 32 9Z'],
+ 'seal-hu':['#98602e','M29 29A12 12 0 1 1 37 35L21 51L12 42L18 36L22 40L25 37L21 33L25 29Z M39 17A5 5 0 1 0 40 17Z'],
+ 'move-normal':['#9dc4d8','M4 55Q20 18 60 5Q27 27 22 47Z'],
+ 'move-heavy':['#ff5726','M24 3H40V29H56L32 60L8 29H24Z'],
+ 'move-break':['#ffae34','M4 14L27 32L4 50V39L14 32L4 25Z M60 14L37 32L60 50V39L50 32L60 25Z M31 2H44L33 26H40L23 62L28 36H21Z'],
+ 'move-open':['#41bbff','M6 10L32 3L22 30L30 31L20 51Q5 40 6 10Z M41 6L58 10Q57 46 27 60L41 26H33Z'],
+ 'move-venom':['#ca80ff','M3 57L48 4L58 14Z M47 28Q25 56 47 59Q68 56 47 28Z']
+}
+for(const [id,[color,path]] of Object.entries(emblems)){
+ const seal=id.startsWith('seal')
+ const frame=seal?'<path d="M32 2L59 17V47L32 62L5 47V17Z" fill="'+color+'" stroke="#f5cc83" stroke-width="3"/>':''
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+frame+'<path fill-rule="evenodd" fill="'+(seal?'#fff2bd':color)+'" stroke="'+(seal?'#583d22':'#fff3cf')+'" stroke-width="2" stroke-linejoin="round" d="'+path+'"/></svg>'
+ EXTRA[id]='data:image/svg+xml;base64,'+btoa(svg)
+}
+
+;
+const DBKEY='pltsv29'
+let page='home',storageBlocked=false
+function syncLabel(msg,bad=false){const el=$('sync');if(el){el.textContent=msg;el.style.color=bad?'#ffb391':''}}
+function store(){
+ if(storageBlocked)return
+ try{localStorage.setItem(DBKEY,JSON.stringify(DB));syncLabel('Đã lưu trên máy')}
+ catch{syncLabel('Lưu lỗi • hãy xuất JSON',true)}
+}
+try{
+ const prior=localStorage.getItem(DBKEY)
+ DB=Object.assign(Object.create(null),JSON.parse(prior??localStorage.getItem('pltsv3')??'{}'))
+ if(!prior){const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old?.name&&!DB[old.name])DB[old.name]=old}
+}catch{storageBlocked=true;DB=Object.create(null);syncLabel('Không đọc được bộ nhớ • xuất JSON',true)}
+function save(){
+ if(!S||busy)return
+ S.at=Date.now();S.enc=F||E!=null?{fight:F,event:E,area:tab}:null
+ DB[S.name]=S;store()
+}
+function backupGame(){
+ if(S)save()
+ const entries=S?[S]:Object.values(DB)
+ if(!entries.length)return
+ const url=URL.createObjectURL(new Blob([JSON.stringify({game:'PLTS',v:30,entries})],{type:'application/json'}))
+ const link=document.createElement('a');link.href=url;link.download='PLTS-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+function unpackGame(raw){
+ const data=JSON.parse(raw,(k,v)=>{if(['__proto__','prototype','constructor'].includes(k))throw Error('Khóa không hợp lệ');return v})
+ if(!data||typeof data!=='object')throw Error('Không đúng định dạng JSON')
+ const list=data.game==='PLTS'&&Array.isArray(data.entries)?data.entries:typeof data.name==='string'?[data]:Object.values(data)
+ if(!list.length||list.length>100)throw Error('Số hồ sơ không hợp lệ')
+ const check=(x,max=1e10,int=false)=>{if(!Number.isFinite(x)||x<0||x>max||int&&!Number.isInteger(x))throw Error('Chỉ số ngoài phạm vi')}
+ const table=(a,keys)=>{if(!a||typeof a!=='object'||Array.isArray(a))throw Error('Thiếu dữ liệu');let obj={};for(let k of keys){check(a[k]??0);obj[k]=a[k]??0}return obj}
+ const validSeeds=[...MAIN,'Cửu Khúc Linh Sâm']
+ return list.map(o=>{
+  if(typeof o?.name!=='string'||!o.name.trim()||o.name.length>20||['__proto__','constructor','prototype'].includes(o.name))throw Error('Tên không hợp lệ')
+  check(o.r,5,true);check(o.p??0,PER.length-1,true);check(o.l,TOP,true);check(o.q,Q.length,true)
+  let e=Array.isArray(o.e)?o.e.map(a=>[...EL,...DI].find(x=>x[0]===a?.[0])).filter(Boolean).slice(0,5):[]
+  let t=fresh(o.name,o.r,o.p??0,e.length?e:EL.slice(0,ROOT[o.r][4]))
+  for(const k of ['l','x','m','hp','stone','tox','q','bn','lu','bonus','fail','marks','chests','sea','wins','dry','noCore','rebirth','warned','at','t']){
+   if(o[k]!=null){check(o[k],k==='at'||k==='t'?1e14:1e10);t[k]=o[k]}
+  }
+  check(t.lu,3.0001);check(t.marks||0,10000,true);check(t.chests||0,20000,true)
+  t.g=o.g==='nu'?'nu':'nam';t.path=[0,1,2,3].includes(o.path)?o.path:0
+  for(const k of ['sword','khien','canh','si','ma','lo','dead','favor','awake'])t[k]=o[k]?1:0
+  t.counters=o.counters??0;check(t.counters,1e9,true)
+  t.earned={}
+  for(let i=0;i<JOURNAL.length;i++)if(o.earned?.[i]){check(o.earned[i],1e8,true);t.earned[i]=o.earned[i]}
+  t.repaid=!!o.repaid;t.pauseMajor=!!o.pauseMajor
+  if(o.reef){
+   t.reef=table(o.reef,['leaf','stored','brood','catch'])
+   check(t.reef.leaf,13,true);check(t.reef.brood,3,true);check(t.reef.stored,1e8,true)
+   t.reef.bed=!!o.reef.bed;t.reef.discovered=!!o.reef.discovered
+  }
+  for(const [key,max] of Object.entries({relic:3,ore:1e8,rivalTime:1e14,rivalMonths:1e7})){
+   if(o[key]!=null){check(o[key],max,true);t[key]=o[key]}
+  }
+  t.fates=Array.isArray(o.fates)?o.fates.slice(0,12).map(x=>[-2,-1,1,2].includes(x)?x:0):[]
+  t.nextFocus=o.nextFocus===3?3:0
+  t.i=table(o.i,Object.keys(t.i));t.c=table(o.c,Object.keys(t.c));check(t.c.main,3,true)
+  t.inv=table(o.inv||{},['hl','dt','tl','tho']);t.master=table(o.master||{},Object.keys(REC));t.pity=table(o.pity||{},Object.keys(REC))
+  t.firstPill=!!(o.firstPill??(o.c.brew>0))
+  if(!Array.isArray(o.seed)||!Array.isArray(o.plot)||o.plot.length!==3)throw Error('Dược viên không hợp lệ')
+  t.seed=o.seed.filter(x=>validSeeds.includes(x))
+  t.plot=o.plot.map(p=>{if(!p)return null;if(![...validSeeds,'Linh thảo'].includes(p.n))throw Error('Cây không hợp lệ');check(p.age);return {n:p.n,age:p.age}})
+  if(o.b&&['son','cam','hai','hu'].includes(o.b.p)){t.b={p:o.b.p,...table(o.b,['done','k','r'])}}
+  for(let [k,v] of Object.entries(o.got||{}))if(/^\d+/.test(k)&&k.length<55&&Number.isFinite(v))t.got[k]=v
+  t.log=Array.isArray(o.log)?o.log.filter(x=>typeof x==='string').slice(0,7).map(x=>x.slice(0,260)):[]
+  const a=o.enc
+  if(a&&['son','cam','hai','hu','dong'].includes(a.area)){
+   if(a.fight&&Object.prototype.hasOwnProperty.call(MOB,a.fight.n)){
+    const f=a.fight
+    if(f.boss&&!Q[t.q]?.[4])throw Error('Trận đấu không khớp')
+    t.enc={area:a.area,fight:{n:f.n,...table(f,['hp','max','a','turn','focus']),blocked:!!f.blocked,elite:!!f.elite,calm:!!f.calm,boss:!!f.boss,lured:!!f.lured}}
+    const battle=t.enc.fight
+    check(battle.focus,3,true);check(battle.turn,1e9,true)
+    battle.heals=Math.min(2,Math.floor(f.heals||0));check(battle.heals,2,true)
+    if(Number.isInteger(f.pattern)&&f.pattern>=0&&f.pattern<4)battle.pattern=f.pattern
+    battle.shifted=Number.isInteger(f.shifted)&&f.shifted>0&&f.shifted<=battle.turn?f.shifted:0
+   }else if(Number.isInteger(a.event)&&EV[a.event])t.enc={area:a.area,event:a.event}
+  }
+  return t
+ })
+}
+async function restoreGame(input){
+ const file=input.files[0];input.value='';if(!file||S)return
+ try{
+  if(file.size>4e6)throw Error('Tệp quá lớn')
+  const rows=unpackGame(await file.text())
+  if(S)return
+  let copy=Object.assign(Object.create(null),DB)
+  for(let t of rows){
+   let name=t.name,i=1
+   while(Object.prototype.hasOwnProperty.call(copy,name)){const suffix=' ('+(++i)+')';name=t.name.slice(0,20-suffix.length)+suffix}
+   t.name=name;copy[name]=t
+  }
+  if(!confirm('Nạp '+rows.length+' hồ sơ? Tên trùng được thêm số. Bảng đối thủ máy sẽ tạo lại.'))return
+  DB=copy;store();draw()
+ }catch(e){alert('Không thể nạp. Hãy chọn JSON sao lưu của game. '+e.message)}
+}
+
+;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';S=DB[name];who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
+function login(){const t=$('who').value.trim();if(!t||['__proto__','constructor','prototype'].includes(t)||t.length>20)return;if(Object.prototype.hasOwnProperty.call(DB,t))enter(t);else{who=t;resumeRoll()}}
+function logout(){auto=0;view='';save();S=null;who='';roll=null;F=E=null;tab='map'}
+function remove(i){const k=Object.keys(DB)[i];if(confirm('Xóa vĩnh viễn nhân vật '+k+'?')){delete DB[k];store()}}
+function loginView(){return btn('Nạp bản lưu',"$('restore').click()")+btn('Xuất bản lưu','backupGame()',!Object.keys(DB).length)+btn('📖 Hướng dẫn chung',"view=view?'':'help'")+(view?'<div class="card">'+GUIDE+'</div>':'')+`<div class="card" style="text-align:center"><h2>Đạo hữu, xin dừng bước</h2><input id="who" enterkeyhint="go" autocorrect="off" autocomplete="off" maxlength="20" placeholder="Tên nhân vật" onkeydown="if(event.key=='Enter'){login();draw()}"> ${btn('Vào game','login()',0,'g')}<p><small>Nhập đạo hiệu mới hoặc chọn nhân vật đã lưu trên máy.</small></p></div>`+Object.keys(DB).map((k,i)=>{const c=DB[k];return `<div class="card"><b>${esc(k)}</b> · ${realm(c.l)}<br><small>Chương ${Math.min(c.q+1,Q.length)}/${Q.length}${c.q>=Q.length?' (xong cốt truyện, '+c.bn+' nhiệm vụ tông môn)':''} · Tuổi ${16+c.m/12|0} · ${money(c.stone)}${c.at?' · chơi lần cuối '+new Date(c.at).toLocaleString('vi-VN'):''}</small><br>${btn(c.dead?'Chuyển sinh':'Tiếp tục',`enter(Object.keys(DB)[${i}])`,0,'g')}${btn('Xóa',`remove(${i})`)}</div>`}).join('')}
+const log=t=>{S.log.unshift(t);S.log.length=Math.min(S.log.length,7)};
+const realm=(l=S.l)=>l<13?'Luyện Khí tầng '+(l+1):l<19?(l<16?'Trúc Cơ ':'Kết Đan ')+['sơ','trung','hậu'][(l-13)%3]+' kỳ':l<22?'Nguyên Anh '+['sơ','trung','hậu'][l-19]+' kỳ':'Hóa Thần kỳ';
+const need=()=>S.l<13?40+S.l*15:S.l<16?500+(S.l-13)*250:S.l<19?1400+(S.l-16)*600:4000+(S.l-19)*1500;
+const life=()=>(S.l<13?100:S.l<16?200:S.l<19?500:S.l<22?1000:2000)+(S.bonus||0);
+const hpMax=()=>(60+S.l*25)*(P().hp||1)|0, atk=()=>(10+S.l*5)*(S.sword?1.5:1)*(S.canh?1.3:1)*(P().at||1)|0;
+function time(m){S.m+=m;S.lu=Math.min(3,S.lu+m/6);S.plot.forEach(p=>p&&(p.age+=m/12));
+ if(16+S.m/12>=life()){if(S.bot){S.dead=1;return}auto=0;S.dead=1;S.enc=null;log('Thọ nguyên đã cạn. Có thể chuyển sinh ở màn hình đầu.');DB[S.name]=S;store();alert('Thọ nguyên đã cạn. Kiếp này dừng tại '+realm()+'. Hồ sơ vẫn được lưu.');S=null;who='';roll=null;F=E=null;tab='map'}}
+
+/* NHIỆM VỤ: [tên, lời dẫn, điều kiện, linh thạch, boss?] */
+const Q=[
+['Thất Huyền Môn','Thiếu niên nghèo vào môn phái giang hồ. Đại phu họ Mặc dạy ngươi một khẩu quyết lạ. Hãy bế quan lần đầu.',()=>S.c.sit>0,10],
+['Chiếc bình nhỏ','Ngươi nhặt được chiếc bình xanh biết ngưng lục dịch. Gieo linh thảo rồi nhỏ một giọt.',()=>S.c.drop>0,15],
+['Viên đan đầu tiên','Luyện một viên Tụ Khí Đan từ linh thảo đủ 100 năm.',()=>(S.firstPill||S.i.tk>0),20],
+['Dã tâm của Mặc đại phu','Ngươi phát hiện mình chỉ là vật chứa để lão đoạt xá. Đạt tầng 4 rồi đối mặt.',()=>S.l>=3,60,['Mặc đại phu',200,33]],
+['Bái nhập Hoàng Phong Cốc','Con đường tiên môn mở ra. Tu đến Luyện Khí tầng 8.',()=>S.l>=7,80],
+['Huyết sắc thí luyện','Tìm trong Cấm Địa đủ ba mầm chủ dược: Ngọc Tủy Chi, Tử Hầu Hoa, Thiên Linh Quả.',()=>(S.c.main>=3||S.l>=13||S.i.tc>0),100],
+['Trúc Cơ','Thúc ba chủ dược đủ 300 năm, luyện Trúc Cơ Đan, đột phá từ tầng 13.',()=>S.l>=13,200],
+['Viễn độ Loạn Tinh Hải','Săn yêu thú, thu 5 nội đan để luyện Hàng Trần Đan.',()=>S.c.core>=5||S.i.ht>0||S.l>=16,200],
+['Kết Đan','Đạt Trúc Cơ hậu kỳ, dùng Hàng Trần Đan ngưng kết kim đan.',()=>S.l>=16,400],
+['Đỉnh báu dưới điện','Vào Hư Thiên Điện, vượt qua kẻ canh giữ để đoạt Thiên Diệp Lộ.',()=>S.l>=16,300,['Cực Âm lão tổ',720,111]],
+['Kết Anh','Gom Cửu Khúc Linh Sâm (1000 năm), Mã Não Giác, Thiên Diệp Lộ. Phá đan thành anh.',()=>S.l>=19,1000],
+['Nguyên Anh đại thành','Củng cố nguyên anh đến hậu kỳ.',()=>S.l>=21,1500],
+['Hóa Thần','Gom 8 nội đan và Linh Sâm 1500 năm, luyện Hóa Thần Đan, phá quan lần cuối.',()=>S.l>=22,3000]];
+
+function questDone(){const q=Q[S.q];S.stone+=q[3];log('✔ Hoàn thành “'+q[0]+'”, nhận '+q[3]+' linh thạch.');S.q++;}
+function quest(){
+ if(S.q<Q.length){const q=Q[S.q],ok=q[2]();return `<h3>Chương ${S.q+1}: ${q[0]}</h3><div>${q[1]}</div><p><small>Thưởng • ${money(q[3])}</small></p>`+(q[4]?btn('Quyết chiến '+q[4][0],'boss()',!ok,'g'):btn('Lĩnh thưởng','claim()',!ok,'g'))}
+ const b=S.b||(S.b={k:3+I(4),done:0,p:['son','cam','hai','hu'][I(4)],r:0});b.r=b.r||b.k*(20+S.l*8);
+ return `<h3>Tông môn nhiệm vụ #${S.bn+1}</h3>Trừ ${b.k} yêu vật tại ${PLACE[b.p][0]} (${b.done}/${b.k}). Thưởng ${b.r} linh thạch.${btn('Lĩnh thưởng','bounty()',b.done<b.k,'g')}`}
+function claim(){const q=Q[S.q];if(q&&!q[4]&&q[2]())questDone()}
+function bounty(){if(!S.b||S.b.done<S.b.k)return;S.stone+=S.b.r;S.bn++;S.b=null;log('Xong tông môn nhiệm vụ.')}
+function boss(){if(F||E!=null||!Q[S.q]?.[4]||!Q[S.q][2]())return;const b=Q[S.q][4];if(tab=='map')tab=b[0]=='Mặc đại phu'?'dong':'hu';F={n:b[0],hp:b[1],max:b[1],a:b[2],boss:1,pattern:I(4)}}
+
+/* CHIẾN ĐẤU */
+
+;
+// Telegraphs are deterministic for each monster. No random draw during rendering.
+const BEHAVIOR={
+ 'Sói yêu':['normal','heavy','open'],
+ 'Ngô công độc':['venom','normal','heavy','open'],
+ 'Yêu thú biển':['heavy','open','normal','venom'],
+ 'Khôi lỗi thủ điện':['normal','heavy','open','heavy','open'],
+ 'Mặc đại phu':['venom','normal','heavy','open'],
+ 'Cực Âm lão tổ':['heavy','open','venom','normal','heavy','open']
+}
+const MOVES={break:['Phá thủ',1.18],normal:['Đánh thường',1],venom:['Độc châm',.78],heavy:['Trọng kích',1.85],open:['Lộ sơ hở',.42]}
+const phase=()=>F.shifted?2:1
+const patterns=[
+ ['heavy','open','normal','venom','heavy','normal'],
+ ['normal','heavy','venom','normal','open','heavy'],
+ ['venom','heavy','normal','open','normal','heavy'],
+ ['normal','venom','open','heavy','normal','heavy']
+]
+function intent(){
+ if(F.boss){
+  const i=F.pattern||0
+  if(F.shifted)return ['break',...patterns[(i+1)%4],'break','open'][(F.turn-F.shifted)%9]
+  return patterns[i][(F.turn||0)%6]
+ }
+ let seq=BEHAVIOR[F.n]||['normal'];return seq[(F.turn||0)%seq.length]}
+const stance=()=>S.path||0
+const force=()=>Math.max(1,atk()*(1+.1*(S.relic||0))*(stance()==1?1.1:1)|0)
+const enemyPower=()=>F.a*(F.shifted?1.15:1)*MOVES[intent()][1]*(S.khien?.75:1)
+function fight(k){
+ if(!F||!['a','s','p','g','f','d'].includes(k))return
+ const block=k==='g',move=intent(),parry=block&&move==='heavy'
+ if((block&&F.blocked)||(k==='p'&&!S.i.phu)||(k==='s'&&!(F.focus>=3))||(k==='d'&&(!have('dt')||S.hp>=hpMax())))return
+ F.focus??=0;F.turn??=0
+ let d=0,heal=0,bonus=0,sign=''
+ if(k==='f'){
+  if(S.si||R(1)<.75){log('Độn tẩu thành công. Giữ được mạng mới là đại đạo.');F=null;return}
+  sign='Độn thuật bị chặn. '
+ }
+ if(k==='d'){add('dt',-1);heal=hpMax()-S.hp}
+ if(k==='a'){d=force()*(.9+R(.2));bonus=1}
+ if(k==='p'){S.i.phu--;d=force()*3}
+ if(k==='s'){F.focus=0;d=force()*2.45;sign='Kiếm khí bộc phát! '}
+ if(block){bonus=parry?2:1;if((F.heals||0)<2&&move!=='break')heal=Math.min(hpMax()-S.hp,Math.ceil(hpMax()*(stance()==2?.12:.07)));if(heal)F.heals=(F.heals||0)+1;if(parry){S.counters=(S.counters||0)+1;d=force()*(.85+colony()*.4);sign=colony()?'Phản kích cùng Phệ Kim Trùng! ':'Phản kích! '}}
+ if(move==='open'&&d){d*=1.5;sign+='Đánh trúng sơ hở! '}
+ d=Math.floor(d);F.hp-=d;F.focus=Math.min(3,F.focus+bonus);S.hp+=heal
+ if(F.hp<=0){
+  const fallen=F
+  log(sign+'Kết liễu '+fallen.n+' (−'+d+').')
+  if(fallen.elite)finishTrial()
+  else if(fallen.boss){questDone();if(S.q===10){S.lo=1;log('Đoạt được Thiên Diệp Lộ!')}}
+  else win(fallen.lured)
+  F=null;return
+ }
+ const hit=Math.floor(enemyPower()*(.9+R(.2))*(block?move==='break'?2.1:(parry?.1:.25):1)*(stance()===1?1.1:1))
+ S.hp-=hit
+ if(move==='venom'&&!block){S.tox=Math.min(100,S.tox+5);sign+='Trúng độc +5. '}
+ F.blocked=block;F.turn++
+ if(F.boss&&!F.shifted&&F.hp<=F.max*.55){F.shifted=F.turn;sign+='Trùm vào giai đoạn 2, công +15%! '}
+ log(sign+'Gây '+d+' • nhận '+hit+(heal?' • hồi '+heal:'')+' máu.')
+ if(S.hp<=0){
+  const loss=Math.ceil(S.stone*(F.elite?.15:.5))
+  S.hp=1;S.stone-=loss;F=null;if(!busy)auto=0
+  log('Trọng thương! Mất '+loss+' linh thạch. Dưỡng thương 2 năm.');time(24)
+ }
+}
+
+function win(lured=false){S.ore=(S.ore||0)+1;seaLoot();S.wins=(S.wins||0)+1;const g=(10+I(20)+S.l*3)*(S.l<13?1:S.l<16?3:6);S.stone+=g;log('Thắng! Được '+g+' linh thạch.');
+ if(lured)reefLoot();else if(tab=='hai'&&(R(1)<.55||(S.noCore||0)>=2)){S.noCore=0;S.c.core++;log('Lấy được một viên nội đan.')}
+ else if(tab=='hai')S.noCore=(S.noCore||0)+1;
+ if(S.b&&S.b.p==tab)S.b.done++}
+
+;
+/* LỊCH LUYỆN */
+const EV=[
+['Một tán tu bị thương cầu cứu.',[['Cứu (mất 1 đan)',()=>{if(!S.i.tk)return 'Ngươi không có đan, đành rời đi.';S.i.tk--;S.stone+=50+S.l*15;return 'Hắn tạ ơn bằng túi linh thạch.'}],['Đoạt túi',()=>{if(R(1)<.5){S.hp=Math.max(1,S.hp-hpMax()*.5|0);return 'Bẫy! Ngươi bị phản đòn.'}S.stone+=90+S.l*20;return 'Đắc thủ, nhưng đạo tâm nặng thêm (đan độc +10).'+(S.tox=Math.min(100,S.tox+10),'')}],['Lặng lẽ tránh đi',()=>'Cẩn tắc vô áy náy.']]],
+['Một động phủ cổ còn cấm chế mờ nhạt.',[['Phá cấm',()=>{if(R(1)<.4+luck()){S.x=Math.min(need(),S.x+need()*.5*boost());S.i.phu+=2;return 'Được ngọc giản và 2 Lôi Tiêu Phù.'}S.hp=Math.max(1,S.hp-hpMax()*.4|0);return 'Cấm chế phản phệ!'}],['Ghi nhớ rồi đi',()=>'Chưa đủ lực thì chưa tham.']]]];
+function go(){if(!PLACE[tab]?.[4]||S.l<PLACE[tab][3]||F||E!=null)return;time(3);if(!S)return;if(resolveFate())return;const p=PLACE[tab],r=R(1);
+ if(tab=='cam'&&S.c.main<3&&(r<.35+luck()||(S.dry||0)>=4)){const nm=MAIN[S.c.main++];S.dry=0;S.seed.push(nm);return log('Đào được mầm '+nm+'! Hãy trồng ở dược viên.')}
+ if(tab=='cam'&&S.c.main<3)S.dry=(S.dry||0)+1;
+ if(r<.2){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
+ if(r<.4+luck()){const g=15+I(20);S.stone+=g;return log('Hái được linh vật, bán '+g+' linh thạch.')}
+ const k=.8+R(.4);const enemy=[p[4],...SPECIES[tab]][I(3)];log('Chạm trán '+enemy+' tại '+p[0]+'.');F={n:enemy,hp:p[5]*k|0,max:p[5]*k|0,a:p[6]*k|0}}
+// Original optional campaign. Four chapters per cycle, preserving all main-story rewards.
+const TRAIL=[
+ ['son','Vết mực dưới trăng','Trên tấm da cũ, dấu chân sói vòng quanh một gốc tùng. Bên dưới là nét bút còn ướt.','Dùng lục dịch hiện chữ','1 giọt', 'Giữ bình, lần theo dấu chân','Mộc ấn','Mở thế Hồi Xuân. Khi thủ, hồi 12% thay cho 7% máu.'],
+ ['cam','Khế ước trong hang','Cạnh Tử Hầu Hoa có một vỏ xác rỗng. Hơi thở người hái thuốc yếu dần sau vách đá.','Dùng đan cứu người','1 Tụ Khí Đan','Đi thẳng vào ổ độc','Hỏa ấn','Mở thế Đan Tâm. Luyện đan thêm 8 điểm phần trăm.'],
+ ['hai','Tiếng chuông đáy biển','Một mảnh hải đồ chìm dưới xoáy nước. Trên thuyền, lão lái đò gõ nhịp gọi một con thú khổng lồ.','Dùng phù phân nước','1 Lôi Tiêu Phù','Lặn theo tiếng chuông','Thủy ấn','Nhận thêm 1 nội đan sau mỗi 3 lần thắng yêu thú biển.'],
+ ['hu','Người giữ lời hẹn','Bốn đường mực gặp nhau trên cửa điện. Khôi lỗi cúi đầu. “Ta chờ một người biết giữ lời.”','Mua lại chìa khóa','300 linh thạch','Phá khóa, nhận thử thách','Kim ấn','Khai chiến với 1 điểm kiếm ý. Mở vòng thử thách kế tiếp.']
+]
+const PATHS=[['Bình Tâm','Không thay đổi công thủ.'],['Kiếm Phong','Công +10%, nhận thêm 10% sát thương.'],['Hồi Xuân','Thủ hồi 12% máu.'],['Đan Tâm','Thành đan +8 điểm phần trăm.']]
+const marks=()=>S.marks||0,part=()=>marks()%4,cycle=()=>Math.floor(marks()/4)
+const unlocked=p=>p<2||marks()>=p-1
+function setPath(p){if(!F&&E==null&&unlocked(p)){S.path=p;log('Đổi sang '+PATHS[p][0]+'.')}}
+function readyTrail(){return !F&&E==null&&S.q>0&&S.l>=PLACE[TRAIL[part()][0]][3]&&(!cycle()||S.l>=TOP)}
+function offerTrail(){return [S.lu>=1,S.i.tk>0,S.i.phu>0,S.stone>=300][part()]}
+function trial(calm){
+ if(!readyTrail()||auto||calm&&!offerTrail())return
+ const j=part(),p=PLACE[TRAIL[j][0]]
+ if(calm)[()=>S.lu--,()=>S.i.tk--,()=>S.i.phu--,()=>S.stone-=300][j]()
+ tab=TRAIL[j][0];view='';time(3);if(!S)return
+ const k=(calm?1:1.38)*(1+cycle()*.15),hp=Math.floor(Math.max(p[5],(10+S.l*5)*5)*k)
+ F={n:p[4],elite:true,calm:!!calm,max:hp,hp,a:Math.floor(Math.max(p[6],hpMax()*.135)*k),focus:calm?3:(marks()>=4?1:0)}
+ log(calm?'Chế ngự được trận nhãn. Kiếm ý đã đầy.':'Chấp nhận hiểm cảnh. Thắng sẽ được thêm chiến lợi phẩm.')
+}
+function finishTrial(){
+ const t=TRAIL[part()],gold=(40+S.l*10)*(F.calm?1:2)
+ S.stone+=gold;S.marks=marks()+1;S.chests=(S.chests||0)+(F.calm?1:2)
+ log('Thu '+t[6]+' • +'+gold+' linh thạch. Chọn thưởng trong Tàn đồ.')
+ if(part()===0)log('Bốn ấn quy nhất. Tàn đồ vòng '+cycle()+' đã khép lại.')
+}
+function treasure(j){
+ if(!S.chests||F||E!=null||![0,1,2].includes(j))return
+ if(j===0){if(S.lu>2)return;S.lu++}
+ if(j===1)S.i.phu+=2
+ if(j===2){if(S.l>=13)S.c.core++;else S.i.tk+=2}
+ S.chests--;log('Mở hộp nhận '+['1 giọt lục dịch','2 Lôi Tiêu Phù',S.l>=13?'1 nội đan':'2 Tụ Khí Đan'][j]+'.')
+}
+EV.push(
+ ['Thương lái bỏ lại một lò đan đang nguội. Dưới nắp lò còn một viên chưa thành hình.',[
+  ['Nhỏ 1 giọt lục dịch',()=>{if(S.lu<1)return 'Bình đã cạn.';S.lu--;S.i.tk++;S.i.phu++;return 'Đan kết lại. Trong lò còn một lá phù.'}],
+  ['Bán lò lấy 35 linh thạch',()=>{S.stone+=35;return 'Đổi lò lấy 35 linh thạch.'}]]],
+ ['Một người chèo đò xin 30 linh thạch để chuộc lại hải đồ. Ông hứa sẽ dẫn đường vào ngày khác.',[
+  ['Giúp ông lão',()=>{if(S.stone<30||S.favor)return 'Chưa thể trao tiền.';S.stone-=30;S.favor=1;return 'Nhận tín vật. Lần tới thắng ở Loạn Tinh Hải sẽ có thêm 2 nội đan.'}],
+  ['Hỏi đường rồi rời đi',()=>{S.x=Math.min(need(),S.x+need()*.08);return 'Nghe chỉ dẫn, ngộ thêm tối đa 8% tu vi.'}]]],
+ ['Dưới gốc tùng là một thanh kiếm gãy. Dấu khắc trên thân vẫn lóe sáng.',[
+  ['Tìm hiểu kiếm quyết',()=>{S.nextFocus=3;return 'Trận thường hoặc trận trùm tiếp theo khởi đầu với đầy kiếm ý.'}],
+  ['Đổi lấy 1 Lôi Tiêu Phù',()=>{S.i.phu++;return 'Đã cất phù vào túi.'}]]]
+)
+function startFight(){if(!F||F.focus!=null)return;F.focus=S.nextFocus||(marks()>=4?1:0);S.nextFocus=0}
+function seaLoot(){
+ if(tab!=='hai')return
+ S.sea=(S.sea||0)+1
+ if(S.favor){S.favor=0;S.repaid=true;S.c.core+=2;log('Ông lão giữ lời. Nhận thêm 2 nội đan.')}
+ if(marks()>=3&&S.sea%3===0){S.c.core++;log('Thủy ấn cộng hưởng. Thêm 1 nội đan.')}
+}
+function rebirth(name){
+ const old=DB[name]
+ if(!confirm('Chuyển sinh sẽ thay thế kiếp cũ. Giữ các ấn Tàn đồ và cộng 50 linh thạch mỗi kiếp, tối đa 250. Nên xuất bản lưu trước.'))return
+ const g=gen();S=fresh(name,g.r,I(PER.length),g.e)
+ S.g=old.g||'nam';S.rebirth=(old.rebirth||0)+1;S.marks=old.marks||0;S.stone+=Math.min(250,50*S.rebirth);S.hp=hpMax()
+ auto=0;F=E=null;tab='map';view='';page='home';log('Kiếp thứ '+(S.rebirth+1)+'. Bình cũ vẫn còn trên tay.')
+}
+
+function choose(j){log(EV[E][1][j][1]());E=null}
+
+;
+/* TU LUYỆN, DƯỢC VIÊN, ĐAN */
+function sit(){S.c.sit++;S.x=Math.min(need(),S.x+50*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
+const MAJ={12:['tc',35],15:['ht',30],18:['ka',25],21:['htd',20]};
+const unready=()=>!MAJ[S.l]?'':S.hp<hpMax()*.9?'Máu phải từ 90%':S.tox>30?'Đan độc phải từ 30 trở xuống':'';
+function chance(){const m=MAJ[S.l];if(m)return S.i[m[0]]?Math.max(5,Math.min(90,m[1]+S.r*4+(S.fail||0)*7-Math.ceil(S.tox*.65))):1;return Math.max(10,96-S.tox*.85)|0}
+function up(){if(S.l>=TOP||S.x<need())return;if(unready())return log(unready()+' mới được đột phá đại cảnh giới.');const c=chance(),m=MAJ[S.l];if(m&&S.i[m[0]])S.i[m[0]]--;
+ if(R(100)<c){S.l++;S.awake=OPEN[S.l]&&!busy?1:0;S.x=0;S.fail=0;S.hp=hpMax();E=null;log('⚡ Đột phá! Ngươi đã là '+realm()+'.');if(!busy)document.body.insertAdjacentHTML('beforeend','<div class="flash" style="position:fixed;inset:0;background:radial-gradient(circle,#ffeabb63,transparent);pointer-events:none" onanimationend="this.remove()"></div>')}
+ else{S.x*=m?.4:.8;S.hp=hpMax()*.3|0;if(m){if(c>1)S.fail=(S.fail||0)+1;S.tox=Math.min(100,S.tox+25);log(c>1?'Phá quan thất bại. Tích lũy thêm 7 điểm phần trăm khi dùng đan, tối đa 90%.':'Không có đan, cơ hội chỉ 1%. Không tích lũy trợ lực.')}else log('Đột phá thất bại, kinh mạch tổn thương.');time(m?312:24)}}
+function plant(j,nm){if(j<0||j>=3||S.plot[j]||(nm&&!S.seed.includes(nm)))return;if(nm){S.seed.splice(S.seed.indexOf(nm),1)}else{if(S.stone<5)return;S.stone-=5}S.plot[j]={n:nm||'Linh thảo',age:1};log('Đã gieo '+S.plot[j].n+' ở ô '+(j+1)+'.')}
+function drop(j){if(!S.plot[j]||S.lu<1)return;S.lu--;S.plot[j].age+=100;S.c.drop++;log('Lục dịch • '+S.plot[j].n+' đạt '+Math.floor(S.plot[j].age)+' năm.')}
+const MAIN=['Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả'],ripe=(nm,a)=>S.plot.findIndex(p=>p&&p.n==nm&&p.age>=a);
+const REC={tk:['Tụ Khí Đan',()=>ripe('Linh thảo',100)>=0,()=>S.plot[ripe('Linh thảo',100)]=null,.9],
+tc:['Trúc Cơ Đan',()=>MAIN.every(m=>ripe(m,300)>=0),()=>MAIN.forEach(m=>{S.plot[ripe(m,300)]=null;S.seed.push(m)}),.5],
+ht:['Hàng Trần Đan',()=>S.c.core>=5&&ripe('Linh thảo',500)>=0,()=>{S.c.core-=5;S.plot[ripe('Linh thảo',500)]=null},.7],
+ka:['Cửu Khúc Linh Sâm Đan',()=>S.ma&&S.lo&&ripe('Cửu Khúc Linh Sâm',1000)>=0,()=>S.plot[ripe('Cửu Khúc Linh Sâm',1000)]=null,1],
+htd:['Hóa Thần Đan',()=>S.c.core>=8&&ripe('Cửu Khúc Linh Sâm',1500)>=0,()=>{S.c.core-=8;S.plot[ripe('Cửu Khúc Linh Sâm',1500)]=null},.5]};
+function brewRate(k){
+ const exp=S.master?.[k]||0
+ return Math.min(1,REC[k][3]+(P().br||0)+Math.min(.15,exp*.025)+(stance()===3?.08:0)+(S.pity?.[k]||0)*.1)
+}
+function brew(k){
+ const r=REC[k]
+ if(!r||!r[1]())return
+ const odds=brewRate(k)
+ S.master??={};S.pity??={}
+ r[2]();time(2);if(!S)return
+ S.master[k]=(S.master[k]||0)+1
+ if(R(1)<odds){S.i[k]++;S.c.brew++;S.pity[k]=0;if(k==='tk')S.firstPill=true;log('Đan thành: '+r[0]+' • Đã luyện '+S.master[k]+' lò.')}
+ else{S.pity[k]=(S.pity[k]||0)+1;log('Nổ lò! '+r[0]+' lần sau '+Math.round(brewRate(k)*100)+'%.'+(k==='tc'?' Đã thu lại ba mầm.':''))}
+}
+function usable(k){return !!have(k)&&!((['tk','hl'].includes(k)&&(S.x>=need()||S.l>=TOP))||(k==='tl'&&S.tox<=0)||(k==='dt'&&S.hp>=hpMax()))}
+function feed(j,n){
+ const p=S.plot[j]
+ if(!p)return
+ const count=Math.min(Math.floor(S.lu),Math.ceil((n-p.age)/100))
+ for(let i=0;i<count;i++)drop(j)
+ if(count>0)log('Dùng '+count+' giọt. '+p.n+' đạt '+Math.floor(p.age)+' năm.')
+}
+function uproot(j){
+ const p=S.plot[j];if(!p)return
+ if(p.age>=100&&!confirm('Nhổ cây sẽ mất '+Math.floor(p.age)+' năm dược linh. Tiếp tục?'))return
+ if(p.n!=='Linh thảo')S.seed.push(p.n)
+ S.plot[j]=null
+}
+function retreat(){
+ if(S.x>=need()||S.l>=TOP||auto)return
+ const n=Math.min(6,Math.ceil((need()-S.x)/(50*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14))))
+ if(16+(S.m+n*6)/12>=life())return log('Không đủ thọ nguyên để bế quan dài.')
+ let i=0;while(i<n&&S&&S.x<need()){sit();i++}
+ if(S)log('Xuất quan sau '+(i*6)+' tháng. Tu vi '+Math.floor(S.x)+' / '+need()+'.')
+}
+function safeUp(){
+ if(MAJ[S.l]&&chance()>1&&16+S.m/12+26>=life()&&!confirm('Phá quan thất bại sẽ hết thọ nguyên. Vẫn tiếp tục?'))return
+ if(MAJ[S.l]&&chance()===1&&!confirm('Chưa có '+REC[MAJ[S.l][0]][0]+'. Chỉ 1% thành công, thất bại mất 26 năm và không cộng trợ lực. Vẫn thử?'))return
+ up()
+}
+
+function eat(){if(!S.i.tk||S.x>=need()||S.l>=TOP)return;S.i.tk--;S.x=Math.min(need(),S.x+need()*.3*boost());S.tox=Math.min(100,S.tox+12);log('Dùng Tụ Khí Đan. Đan độc tích lại.')}
+/* LINH CĂN */
+function gen(){let v=R(100),r=0;while((v-=ROOT[r][1])>=0&&r<5)r++;const k=ROOT[r][4];return{r,e:r==4?[DI[I(3)]]:[...EL].sort(()=>R(1)-.5).slice(0,k)}}
+const draftKey=()=>DBKEY+'.roll'
+let draft=null
+function resumeRoll(){
+ let d=draft
+ try{const saved=JSON.parse(localStorage.getItem(draftKey()));if(saved?.n>(d?.n||0))d=saved}catch{}
+ n=d?.n||0;roll=d?.roll||null
+}
+function reroll(){
+ if(!who)return
+ resumeRoll()
+ if(n>=5)return
+ n++;roll=gen()
+ draft={roll,n}
+ try{localStorage.setItem(draftKey(),JSON.stringify({roll,n}))}catch{}
+ draw()}
+function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;draft=null;try{localStorage.removeItem(draftKey())}catch{}view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;S.hp=hpMax();draw()}
+const OPEN={
+ 7:'Huyết Sắc Cấm Địa đã mở. Sưu tầm ba mầm chủ dược.',
+ 13:'Vượt biển tới Loạn Tinh Hải. Thử mở rạn san hô để nuôi Phệ Kim Trùng.',
+ 16:'Cửa Hư Thiên Điện đã mở. Chuẩn bị phù và kiếm ý trước khi vào.',
+ 19:'Nguyên Anh thành hình. Dành tám nội đan cho lần phá quan cuối.',
+ 22:'Hóa Thần viên mãn. Thu đủ bốn ấn để bắt đầu vòng Tàn đồ mới.'
+}
+function ascension(){
+ if(!S.awake||!OPEN[S.l]||F||E!=null||view)return ''
+ return `<div class="ascend"><img src="${hero()[0]}" alt=""><div><small>ĐỘT PHÁ　/　${Math.floor(16+S.m/12)} TUỔI</small><b>${realm()}</b>${OPEN[S.l]}<div>${btn('Đã rõ','S.awake=0',0,'sub')}</div></div></div>`
+}
+function availableSet(){
+ const open=S.plot.filter(p=>!p).length
+ return MAIN.filter(h=>!S.plot.some(p=>p?.n===h)&&S.seed.includes(h)).slice(0,open)
+}
+function plantSet(){
+ const a=availableSet()
+ if(!a.length)return
+ for(const h of a)plant(S.plot.indexOf(null),h)
+ log('Đã trồng '+a.length+' mầm chủ dược vào ô trống.')
+}
+function waterSet(){
+ let count=0
+ while(S.lu>=1){
+  const p=S.plot.filter(x=>x&&MAIN.includes(x.n)&&x.age<300).sort((a,b)=>a.age-b.age)[0]
+  if(!p)break
+  drop(S.plot.indexOf(p));count++
+ }
+ if(count)log('Đã tưới '+count+' giọt. Ưu tiên cây non nhất, dừng khi đủ 300 năm.')
+}
+function setUI(){
+ if(!MAIN.some(h=>S.seed.includes(h)||S.plot.some(p=>p?.n===h)))return ''
+ const grown=MAIN.filter(h=>ripe(h,300)>=0).length
+ const remaining=MAIN.reduce((v,h)=>{
+ const p=S.plot.find(x=>x?.n===h)
+ return v+(p?Math.max(0,Math.ceil((300-p.age)/100)):0)
+ },0)
+ const a=availableSet()
+ return `<div class="intent"><b>Chủ dược Trúc Cơ · ${grown}/3 đã đủ tuổi</b><br>
+ <small>${remaining?'Cây đang trồng cần thêm '+remaining+' giọt.':grown===3?'Có thể luyện Trúc Cơ Đan.':'Giữ ba ô trống cho ba chủ dược.'}</small>
+ <div>${btn('Trồng bộ mầm ('+a.length+')','plantSet()',!a.length)+btn('Tưới đều · '+Math.min(remaining,Math.floor(S.lu))+' giọt','waterSet()',!remaining||S.lu<1,'selected')}</div></div>`
+}
+
+;
+/* LINH THẠCH & PHƯỜNG THỊ */
+const money=v=>{v|=0;const o=[['cực phẩm',1e6],['thượng phẩm',1e4],['trung phẩm',100],['hạ phẩm',1]].map(([t,u])=>{const q=v/u|0;v%=u;return q?q+' '+t:''}).filter(x=>x);return (o.join(', ')||'0')+' linh thạch'};
+// mã: [tên, giá gốc (hạ phẩm), công dụng]
+const IT={htd:['Hóa Thần Đan',60000,'đột phá Hóa Thần'],phu:['Lôi Tiêu Phù',30,'đánh mạnh ×3'],tk:['Tụ Khí Đan',45,'+30% tu vi'],hl:['Hoàng Long Đan',90,'+20% tu vi, ít độc'],dt:['Dưỡng Tinh Đan',80,'hồi đầy máu'],tl:['Thanh Linh Tán',130,'xóa đan độc'],
+'Ngọc Tủy Chi':['Mầm Ngọc Tủy Chi',220,'chủ dược'],'Tử Hầu Hoa':['Mầm Tử Hầu Hoa',220,'chủ dược'],'Thiên Linh Quả':['Mầm Thiên Linh Quả',220,'chủ dược'],
+core:['Nội đan yêu thú',180,'luyện Hàng Trần Đan'],tc:['Trúc Cơ Đan',900,'đột phá Trúc Cơ'],ht:['Hàng Trần Đan',3500,'đột phá Kết Đan'],ka:['Cửu Khúc Linh Sâm Đan',20000,'đột phá Nguyên Anh'],
+'Cửu Khúc Linh Sâm':['Mầm Cửu Khúc Linh Sâm',1800,'luyện đan Kết Anh'],ma:['Mã Não Giác',2500,'luyện đan Kết Anh'],
+sword:['Thanh Trúc kiếm',400,'công +50%'],khien:['Bạch Lân Thuẫn',800,'giảm 25% sát thương'],canh:['Canh Tinh',2600,'công thêm +30%'],si:['Phong Lôi Sí',6000,'độn tẩu chắc chắn'],tho:['Thọ Nguyên Quả',5000,'+50 năm thọ']};
+const GEAR=['sword','khien','canh','si','ma'];
+const have=k=>GEAR.includes(k)?(S[k]?1:0):k=='core'?S.c.core:k in S.i?S.i[k]:IT[k][0].startsWith('Mầm')?S.seed.filter(x=>x==k).length:S.inv[k]||0;
+function add(k,d){if(GEAR.includes(k))S[k]=d>0?1:0;else if(k=='core')S.c.core+=d;else if(k in S.i)S.i[k]+=d;else if(IT[k][0].startsWith('Mầm'))d>0?S.seed.push(k):S.seed.splice(S.seed.indexOf(k),1);else S.inv[k]=(S.inv[k]||0)+d}
+const per=()=>S.m/6|0;
+const rnd=key=>{let h=2166136261;for(const c of S.name+per()+key)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return ((h^h>>>13)>>>0)/4294967296};
+const price=k=>IT[k][1]*(.85+rnd(k)*.35)|0, sellp=k=>IT[k][1]*(.4+rnd('s'+k)*.2)|0;
+const pick=(a,c,key)=>[...a].sort((x,y)=>rnd(key+x)-rnd(key+y)).slice(0,c);
+// quầy: [tên, hàng luôn có, hàng luân phiên, số món luân phiên]
+const STALL={dan:['Đan Dược Các',['tk','dt'],['hl','tl','tc','ht'],2],phu:['Phù Khí Phường',['phu','sword'],['khien','canh','si'],1],thao:['Linh Thảo Trai',[],['Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả','core','tho'],2]};
+let stall='dan';
+const goods=k=>{const q=STALL[k];let a=[...q[1],...pick(q[2],q[3],k)];if(k=='thao'&&S.q>=8)a.push('Cửu Khúc Linh Sâm','ma');return a};
+const left=k=>(['phu','tk','dt'].includes(k)?5:1)-(S.got[per()+k]||0);
+const full=k=>GEAR.includes(k)&&have(k);
+function buy(k){const c=price(k);if(S.stone<c||left(k)<1||full(k))return;S.stone-=c;S.got[per()+k]=(S.got[per()+k]||0)+1;add(k,1);log('Mua '+IT[k][0]+'.')}
+function sell(k){if(!have(k))return;if(MAIN.includes(k)&&S.l<=12&&!S.i.tc&&have(k)<=1&&!S.plot.some(p=>p?.n===k))return log('Giữ lại mầm cuối để luyện Trúc Cơ Đan.');const c=sellp(k);add(k,-1);S.stone+=c;log('Bán '+IT[k][0]+', được '+money(c)+'.')}
+const herbp=p=>p.age*(p.n=='Linh thảo'?.4:p.n=='Cửu Khúc Linh Sâm'?2:1)|0;
+function sellHerb(j){if(!S.plot[j])return;if(MAIN.includes(S.plot[j].n)&&S.l<=12&&!S.i.tc&&!have(S.plot[j].n))return log('Giữ lại cây cuối để luyện Trúc Cơ Đan.');if(!confirm('Bán cả cây, không giữ lại mầm?'))return;const p=S.plot[j],c=herbp(p);S.stone+=c;S.plot[j]=null;log('Bán '+p.n+' '+(p.age|0)+' năm, được '+money(c)+'.')}
+function offers(){return [0,1].map(j=>{const get=pick(['tl','hl','tc','core','khien','Ngọc Tủy Chi','tho','canh'],2,'o')[j],pool=['phu','tk','dt','hl','core'].filter(x=>x!=get),give=pick(pool,1,'g'+j)[0];return{j,get,give,n:Math.max(1,Math.round(IT[get][1]*(.7+rnd('r'+j)*.4)/IT[give][1]))}})}
+function swap(j){const o=offers()[j],key=per()+'o'+j;if(S.got[key]||have(o.give)<o.n||full(o.get))return;for(let i=0;i<o.n;i++)add(o.give,-1);add(o.get,1);S.got[key]=1;log('Trao đổi được '+IT[o.get][0]+'.')}
+const lot=()=>pick(['tc','ht','canh','si','tho','khien'].filter(k=>!full(k)),1,'lot')[0];
+function bid(m){const k=lot(),c=IT[k][1]*m|0,key=per()+'lot';if(S.got[key]||S.stone<c)return;S.got[key]=1;if(c>=IT[k][1]*(.7+rnd('rival')*.8)){S.stone-=c;add(k,1);log('🔨 Đấu giá thành công: '+IT[k][0]+'!')}else log('Có người ra giá cao hơn. '+IT[k][0]+' đã thuộc về kẻ khác.')}
+function wait(){time(6);if(S)log('Phường thị đã đổi đợt hàng mới.')}
+function use(k){if(!usable(k))return;if(k=='tk')return eat();add(k,-1);if(k=='hl'){S.x=Math.min(need(),S.x+need()*.2*boost());S.tox=Math.min(100,S.tox+4)}if(k=='dt')S.hp=hpMax();if(k=='tl')S.tox=0;if(k=='tho')S.bonus=(S.bonus||0)+50;log('Dùng '+IT[k][0]+'.')}
+function market(){const tabs=Object.entries({...STALL,tan:['Quầy tán tu'],dau:['Đấu giá hội'],ban:['Thu mua']}).map(([k,q])=>btn(q[0],`stall='${k}'`,0,k==stall?'g':'')).join('');
+ let h=tabs+'<p><small>Đợt hàng '+(per()+1)+' · giá và hàng hiếm đổi mỗi 6 tháng</small></p>';
+ if(STALL[stall])h+=goods(stall).map(k=>`<div>${ic(k)}${IT[k][0]} <small>(${IT[k][2]}) · ${money(price(k))} · còn ${full(k)?0:Math.max(0,left(k))}</small> ${btn('Mua','buy(\''+k+'\')',S.stone<price(k)||left(k)<1||full(k))}</div>`).join('');
+ else if(stall=='tan')h+=offers().map(o=>`<div>Đổi ${o.n} × ${ic(o.give)}${IT[o.give][0]} (đang có ${have(o.give)}) lấy ${ic(o.get)}<b>${IT[o.get][0]}</b> ${btn('Đổi',`swap(${o.j})`,S.got[per()+'o'+o.j]||have(o.give)<o.n||full(o.get))}</div>`).join('');
+ else if(stall=='dau'){const k=lot(),b=IT[k][1];h+=`<h3>Vật đấu giá: ${ic(k)}${IT[k][0]}</h3><small>${IT[k][2]} · giá tham khảo ${money(b)}. Mỗi đợt chỉ ra giá một lần.</small><div>`+[['Dè dặt',.8],['Sòng phẳng',1.1],['Áp đảo',1.5]].map(([t,m])=>btn(t+': '+money(b*m),`bid(${m})`,S.got[per()+'lot']||S.stone<(b*m|0))).join('')+'</div>'}
+ else h+=Object.keys(IT).filter(k=>have(k)>0).map(k=>`<div>${ic(k)}${IT[k][0]} × ${have(k)} ${btn('Bán: '+money(sellp(k)),`sell('${k}')`)}</div>`).join('')+S.plot.map((p,j)=>p?`<div>${ic(p.n)}${p.n} ${p.age|0} năm (trong dược viên) ${btn('Bán: '+money(herbp(p)),`sellHerb(${j})`)}</div>`:'').join('');
+ return h+'<hr>'+btn('Chờ đợt hàng mới (6 tháng)','wait()')}
+
+;
+/* TĨNH TU: tính theo giờ thật, kể cả khi đã tắt game */
+const IDLE=[20,8,3,1], tier=l=>l<13?0:l<16?1:l<19?2:3;const TOP=22;
+const irate=()=>IDLE[tier(S.l)]*ROOT[S.r][2]*(P().sp||1);
+const dur=h=>h<1?Math.ceil(h*60)+' phút':h<48?Math.ceil(h)+' giờ':Math.ceil(h/24)+' ngày';
+function idle(){if(!S||S.bot)return;const now=Date.now(),h=Math.max(0,(now-(S.t||S.at||now))/36e5);S.t=now;if(S.l>=TOP||S.x>=need())return;const g=Math.min(need()-S.x,h*irate());S.x+=g;if(h>1/12&&g>=1)log('🧘 Tĩnh tu '+dur(h)+', tu vi tăng '+(g|0)+'.')}
+let tick=0;setInterval(()=>{if(!S||busy)return;idle();if(++tick%30==0&&!auto)draw()},1000);
+/* HÌNH TU SĨ: khóa = giới tính + bậc (1 Luyện Khí … 5 Hóa Thần). Thiếu ảnh thì dùng ảnh bậc thấp hơn. */
+const HEROES={nu5:['art/nu5.webp',299,332,16],nam5:['art/nam5.webp',299,332,16],nu4:['art/nu4.webp',277],nam4:['art/nam4.webp',269],nu3:['art/nu3.webp',288],nam3:['art/nam3.webp',269],nu2:['art/nu2.webp',239],nam2:['art/nam2.webp',269],nam1:[HERO,269],nu1:['art/nu1.webp',240]};
+let sex='nam';
+function hero(g=S.g||'nam',t=S.l<13?1:S.l<16?2:S.l<19?3:S.l<22?4:5){while(t>1&&!HEROES[g+t])t--;return HEROES[g+t]}
+const sexPick=()=>'<div>'+[['nam','Nam'],['nu','Nữ']].map(([k,t])=>btn('<img src="'+HEROES[k+1][0]+'" alt="" style="display:block;height:110px;margin:auto">'+t,"sex='"+k+"'",0,sex==k?'g':'')).join('')+'</div>';
+/* HIỂN THỊ */
+const ICONS=['phu','tk','hl','dt','tl','Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả','core','tc','ht','ka','Cửu Khúc Linh Sâm','ma','sword','khien','canh','si','tho','binh','s1','s2','s3','s4','Linh thảo'];
+const ic=k=>{if(k=='htd')return art('pill-htd','Hóa Thần Đan')||'<i class="pill29" aria-hidden="true"></i>';const i=ICONS.indexOf(k);return `<i class="ic" style="background-position:${i%5*25}% ${(i/5|0)*25}%"></i>`};
+const POS={dong:[58,86],cho:[50,45],son:[14,73],cam:[15,23],hai:[79,69],hu:[82,13]};
+function worldMap(){return '<div class="map"><img src="'+MAPIMG+'" alt="Bản đồ">'+Object.entries(POS).map(([k,[x,y]])=>{const p=PLACE[k],lock=S.l<(p[3]||0);return `<button class="pin ${k==tab?'g':''}" style="left:${x}%;top:${y}%" ${lock?'disabled title="Cần '+realm(p[3])+'"':''} onclick="home('${k}');draw()">${lock?'🔒 ':''}${p[0]}</button>`}).join('')+'</div>'}
+
+// Navigation and exports never interrupt Auto. A cancelled action keeps it running.
+function manual(fn){
+ if(!auto||!S)return fn()
+ const snapshot=()=>JSON.stringify([S,F,E],(k,v)=>['npc','log','enc','at','t'].includes(k)?undefined:v)
+ const before=snapshot()
+ auto=0
+ fn()
+ if(S&&before===snapshot())auto=1
+}
+function btn(t,f,off,c){
+ const direct=/^(setAuto\(|auto=|home\(|view=|stall=|page=|backupGame\(|S\.awake=)/.test(f)
+ const command=direct?f:'manual(()=>{'+f+'})'
+ return `<button class="${c||''}" ${off?'disabled':''} onclick="idle();${command};${/reroll|begin/.test(f)?'':'draw()'}">${t}</button>`
+}
+const SC={set h(v){if(v!==this.v){this.v=v;$('scene').innerHTML=v}}};
+function scene(){if(S&&!F&&tab=='map'){SC.h=worldMap();return}if(!S){SC.h='<div class="title"><img src="'+(roll?HALLIMG:TITLEIMG)+'" alt="">'+(roll?'':'<h1>Phàm Lộ Trường Sinh</h1>')+'</div>';return}const p=PLACE[S?tab:'dong'],e=S?S.e:roll?roll.e:[];
+ const hill=(y,c,s)=>{let d='M0 260';for(let x=0;x<=800;x+=20)d+=`L${x} ${y+Math.sin(x*.017+s)*30+Math.sin(x*.07+s)*9}`;return `<path fill="${c}" d="${d}V260Z"/>`};
+ if(S&&!F&&tab=='cho'){const pins={dan:['Đan Dược Các',175,470],thao:['Linh Thảo Trai',420,465],dau:['Đấu giá hội',545,215],tan:['Quầy tán tu',595,590],phu:['Phù Khí Phường',1165,385],ban:['Thu mua',1150,600]};
+ SC.h=`<svg viewBox="0 0 1344 756"><image href="${CHOIMG}" width="1344" height="756"/>`+Object.entries(pins).map(([k,[t,x,y]])=>`<g style="cursor:pointer" onclick="view='';stall='${k}';draw()"><rect x="${x-135}" y="${y-34}" width="270" height="58" rx="29" fill="${k==stall?'#f3d198':'#0b2227'}" fill-opacity=".92" stroke="#f3d198" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="30" font-weight="600" fill="${k==stall?'#162c2d':'#f2ecd6'}">${t}</text></g>`).join('')+'</svg>';return}
+ if(S&&F&&MOB[F.n]){const [base,w,ht]=MOB[F.n],u=(F.elite&&EXTRA['elite-'+tab])||base,k=Math.min(540/ht,720/w),img=PIC[tab]||(tab=='cho'?CHOIMG:BG.dong[0]);SC.h=`<svg viewBox="0 0 1344 756"><image href="${img}" width="1344" height="756"/><ellipse cx="672" cy="690" rx="${w*k*.4}" ry="24" fill="#0007"/><image class="mob" style="filter:${variantTint()}" data-hp="${F.hp|0}" href="${u}" x="${672-w*k/2}" y="${700-ht*k}" width="${w*k}" height="${ht*k}"/><text x="40" y="72" font-family="Georgia" font-size="46" fill="#fff" stroke="#123" stroke-width="1">${F.n}</text></svg>`;return}
+ if(S&&PIC[tab]){SC.h=`<svg viewBox="0 0 1344 756"><image href="${PIC[tab]}" width="1344" height="756"/><text x="40" y="72" font-family="Georgia" font-size="46" fill="#fff" stroke="#123" stroke-width="1">${p[0]}</text></svg>`;return}
+ const bg=S&&BG[tab];if(bg){SC.h=`<svg viewBox="0 0 1344 756"><image href="${bg[0]}" width="1344" height="756"/><ellipse cx="${bg[1]}" cy="${bg[2]+44}" rx="80" ry="14" fill="#0006"/><image href="${hero()[0]}" x="${bg[1]-hero()[1]/2}" y="${578+(hero()[3]||0)-(hero()[2]||300)}" width="${hero()[1]}" height="${hero()[2]||300}"/><g transform="translate(${bg[1]} ${bg[2]-55}) scale(2.3) translate(-400 -190)"><g id="ring">${e.map((x,j)=>{const a=j/e.length*6.283;return `<circle cx="${400+62*Math.cos(a)}" cy="${190+62*Math.sin(a)}" r="6" fill="${x[1]}" stroke="#173c42"/>`}).join('')}</g></g><text x="40" y="72" font-family="Georgia" font-size="46" fill="#fff" stroke="#123" stroke-width="1">${p[0]}</text></svg>`;return}
+ SC.h=`<svg viewBox="0 0 800 260"><linearGradient id="s" x2="0" y2="1"><stop stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient><rect width="800" height="260" fill="url(#s)"/><circle cx="610" cy="70" r="42" fill="#ffeabb"/>${hill(130,'#0004',1)}${hill(170,'#0006',4)}${hill(225,'#102b30',2)}
+ <g fill="#071a1d"><circle cx="400" cy="170" r="13"/><path d="M400 180q-22 4-22 34l-20 14q42 14 84 0l-20-14q0-30-22-34"/></g><g id="ring">${e.map((x,j)=>{const a=j/e.length*6.283;return `<circle cx="${400+62*Math.cos(a)}" cy="${190+62*Math.sin(a)}" r="8" fill="${x[1]}"/>`}).join('')}</g>
+ <text x="24" y="42" font-family="Georgia" font-size="28" fill="#fff" stroke="#123" stroke-width=".8">${S?p[0]:'Phàm Lộ Trường Sinh'}</text></svg>`}
+const home=(where='map',pane='home')=>{if(F||E!=null||!PLACE[where]&&where!=='map'||(PLACE[where]?.[3]||0)>S.l)return;tab=where;page=pane;view=''}
+const nav=(txt,dest,active=false)=>btn(txt,"home('"+dest+"')",false,active?'selected':'')
+const toggle=v=>"view=view=='"+v+"'?'':'"+v+"'"
+function journey(){
+ const q=Q[S.q]
+ if(!q)return quest()
+ const route=['dong','dong','dong','dong','dong','cam','dong','hai','dong','hu','dong','dong','dong'][S.q]
+ const ready=q[2]()
+ let line=quest()
+ if(!ready&&route&&route!==tab&&S.l>=(PLACE[route][3]||0))line+=nav('Đến '+PLACE[route][0]+' →',route)
+ if(!ready&&S.q===5)line+='<small>　Đã tìm '+S.c.main+'/3 mầm</small>'
+ if(!ready&&S.q===7)line+='<small>　Đã có '+S.c.core+'/5 nội đan</small>'
+ return line
+}
+function hud(){
+ const xp=S.l>=TOP?'Đã viên mãn':Math.floor(S.x)+' / '+need()
+ return `<section class="paper hud"><div class="spread"><h2>${esc(S.name)}</h2><b>${realm()}</b></div>
+ <small>${ROOT[S.r][0]}　·　${PER[S.p][0]}　·　${Math.floor(16+S.m/12)}/${life()} tuổi</small>
+ <div class="bars"><div>Tu vi <b>${xp}</b><progress aria-label="Tu vi" max="${need()}" value="${S.l>=TOP?need():S.x}"></progress></div>
+ <div>Khí huyết <b>${Math.floor(S.hp)} / ${hpMax()}</b><progress aria-label="Khí huyết" class="hp" max="${hpMax()}" value="${S.hp}"></progress></div></div>
+ <div class="spread"><span class="coin">◈ ${money(S.stone)}</span><span>Đan độc ${S.tox}　·　Công ${force()}</span></div>
+ <small>${S.l>=TOP?'Hóa Thần • Vượt thử thách Tàn đồ':S.x>=need()?'Đã đầy tu vi • '+(unready()||'Về Động phủ để đột phá'):'Tĩnh tu +'+irate().toFixed(1)+'/giờ · khoảng '+dur((need()-S.x)/irate())+' nữa đầy'}</small></section>`
+}
+function fightUI(){
+ const key=intent(),pow=enemyPower()*(stance()===1?1.1:1),v=F.focus||0
+ const hint=key==='break'?'Phá thủ xuyên thế đỡ. Hãy tấn công, dùng phù hoặc kiếm quyết.':key==='heavy'&&!F.blocked?'Thủ ngay để phản kích và tích 2 kiếm ý.':key==='open'?'Đòn gây sát thương được nhân 1,5.':key==='venom'?'Nếu không thủ, nhận thêm 5 đan độc.':'Đánh thường tích 1 kiếm ý. Không thể thủ hai lượt liền.'
+ return `<section class="paper duel"><div class="spread"><small>${F.elite?'TÀN ĐỒ · '+TRAIL[part()][1]:F.boss?'QUYẾT CHIẾN · GIAI ĐOẠN '+phase()+'/2':'GIAO TRANH'}</small><small>Lượt ${(F.turn||0)+1}</small></div>
+ <div class="spread"><h2>${F.n}</h2><b>${F.hp} / ${F.max}</b></div><progress class="hp" aria-label="Máu địch" max="${F.max}" value="${F.hp}"></progress>
+ <div class="intent ${key}">${art('move-'+key,MOVES[key][0])}<b>${MOVES[key][0]} · ${Math.floor(pow*.9)}–${Math.floor(pow*1.1)} sát thương</b><br>${hint}</div>
+ <p class="spread"><span class="qi">${'◆'.repeat(v)+'◇'.repeat(3-v)}　Kiếm ý</span><small>${PATHS[stance()][0]}</small></p>
+ <div class="actions">${btn('Tấn công','fight(\'a\')',0,'g')+btn('Kiếm quyết ×2,45',"fight('s')",v<3,v===3?'g':'')+btn(F.blocked?'Thủ · nghỉ 1 lượt':key==='heavy'?'Thủ & phản kích':'Thủ & điều tức',"fight('g')",F.blocked,key==='heavy'?'selected':'')+btn('Lôi Tiêu Phù ×'+S.i.phu,"fight('p')",!S.i.phu)+btn('Dưỡng Tinh ×'+have('dt'),"fight('d')",!usable('dt'))+btn('Độn tẩu '+(S.si?'100':'75')+'%',"fight('f')")}</div>
+ <small>Thủ còn ${2-(F.heals||0)} lần hồi máu. Phù gây gấp 3 công. Hồi máu mất một lượt. Bại trận mất ${F.elite?15:50}% linh thạch và 2 năm.</small></section>`
+}
+function trailUI(){
+ const t=TRAIL[part()],p=PLACE[t[0]],ready=readyTrail(),req=S.q===0?'Hoàn thành chương 1':cycle()&&S.l<TOP?'Vòng kế tiếp mở tại Hóa Thần':'Cần '+realm(p[3])
+ const chest=S.chests?`<div class="intent"><b>Hộp cơ duyên ×${S.chests}</b> · Chọn một món mỗi hộp<div>${btn('1 giọt lục dịch','treasure(0)',S.lu>2)+btn('2 Lôi Tiêu Phù','treasure(1)')+btn(S.l>=13?'1 nội đan':'2 Tụ Khí Đan','treasure(2)')}</div></div>`:''
+ return `<small>TÀN ĐỒ VÂN KHÊ　/　VÒNG ${1+cycle()}</small><div class="seals">${TRAIL.map((a,i)=>'<div class="'+(i<part()?'done':part()==i?'current':'')+'">'+art('seal-'+a[0],a[6])+a[6]+'</div>').join('')}</div>
+ ${chest}<h2>${t[1]}</h2><small>${p[0]} · ${p[4]} · 3 tháng</small><p>${t[2]}</p>
+ <div class="option">${btn(t[3],"trial(true)",!ready||!offerTrail(),'g')}<small>−${t[4]} · đủ kiếm ý từ đầu, 1 hộp</small></div>
+ <div class="option">${btn(t[5],"trial(false)",!ready)}<small>Địch mạnh hơn 38% · 2 hộp, gấp đôi linh thạch</small></div>
+ <p>${ready?'Thắng nhận '+t[6]:req} · ${cycle()?'Không cộng dồn hiệu ứng.':t[7]}</p>
+ <small>Độn tẩu mất chi phí vào trận. Chiến bại mất 15% linh thạch và 2 năm.</small>
+ <h3>Ấn đã thu</h3>${TRAIL.filter((a,i)=>i<marks()).map(a=>'<p>'+a[6]+' · '+a[7]+'</p>').join('')||'Chưa có ấn. Vượt ải đầu tiên để mở Hồi Xuân.'}`
+}
+function bag(){
+ const items=Object.keys(IT).filter(k=>have(k)>0).map(k=>'<div class="option"><div>'+ic(k)+IT[k][0]+' × '+have(k)+'<br><small>'+IT[k][2]+'</small></div>'+(['tk','hl','dt','tl','tho'].includes(k)?btn('Dùng',"use('"+k+"')",!usable(k)):GEAR.includes(k)&&k!=='ma'?'Đang dùng':'')+'</div>').join('')
+ return forgeUI()+'<h3>Thế tu luyện</h3><small>'+PER[S.p][0]+' · '+PER[S.p][1]+'</small>'+PATHS.map(([k,d],i)=>'<div class="option">'+btn(k,'setPath('+i+')',!unlocked(i),stance()===i?'selected':'')+'<small>'+(unlocked(i)?d:'Cần '+TRAIL[i-2][6])+'</small></div>').join('')+'<h3>Hành trang</h3>'+(items||'Chưa có vật phẩm.')+(S.lo?'<p>Thiên Diệp Lộ · Có thể luyện đan Kết Anh.</p>':'')+'<small>Chiến thắng thường '+(S.wins||0)+'　·　Luyện thành '+S.c.brew+' lò　·　Tông môn '+S.bn+' nhiệm vụ</small>'
+}
+function farm(){
+ const target=n=>n==='Linh thảo'?(S.l>=13&&S.q>=3?500:100):n==='Cửu Khúc Linh Sâm'?(S.l>=19?1500:1000):300
+ return `<div class="spread"><h3>Dược viên</h3><b>${ic('binh')}${Math.floor(S.lu)}/3 giọt</b></div><small>6 tháng ngưng một giọt · Mỗi giọt thêm 100 năm.</small>`+setUI()+S.plot.map((p,j)=>{
+ if(!p)return '<div class="plot"><small>Ô '+(j+1)+' · Chưa trồng</small><div>'+btn('Gieo linh thảo · 5','plant('+j+')',S.stone<5)+[...new Set(S.seed)].map(x=>btn('Trồng '+x,"plant("+j+",'"+x+"')")).join('')+'</div></div>'
+ const cap=target(p.n)
+ return `<div class="plot">${ic(p.n)}<b>${p.n} · ${Math.floor(p.age)} năm</b><progress max="${cap}" value="${Math.min(p.age,cap)}" aria-label="Dược linh"></progress><div>${btn('Nhỏ 1 giọt','drop('+j+')',S.lu<1)+btn('Thúc tới '+cap,'feed('+j+','+cap+')',p.age>=cap||S.lu<1)+btn('Nhổ bỏ','uproot('+j+')',0,'sub')}</div></div>`
+ }).join('')
+}
+function oven(){
+ let rows={tk:'Linh thảo 100 năm',tc:MAIN.map(n=>n+' '+(ripe(n,300)>=0?'✓':'300 năm')).join(' · '),ht:S.c.core+'/5 nội đan · Linh thảo 500 năm',ka:'Linh Sâm 1.000 năm · Mã Não Giác '+(S.ma?'✓':'✗')+' · Thiên Diệp Lộ '+(S.lo?'✓':'✗'),htd:S.c.core+'/8 nội đan · Linh Sâm 1.500 năm'}
+ return '<h3>Lò đan</h3><small>Mỗi lò tốn 2 tháng. Mỗi lần luyện thêm 2,5 điểm % tới +15. Nổ lò thêm 10 điểm % mỗi lần cho đến khi thành công.</small>'+Object.entries(REC).map(([k,r])=>`<div class="plot"><div class="spread"><b>${ic(k)}${r[0]} ×${S.i[k]}</b>${btn('Luyện '+Number((brewRate(k)*100).toFixed(1))+'%',"brew('"+k+"')",!r[1](),'g')}</div><small>${rows[k]} · Đã luyện ${S.master?.[k]||0} lò</small></div>`).join('')
+}
+function house(){
+ const m=MAJ[S.l]
+ return '<div class="spread"><h3>Động phủ</h3><small>Đan độc '+S.tox+' / 100</small></div><div class="actions">'+btn('Bế quan 6 tháng','sit()')+btn('Bế quan tới đầy · ≤3 năm','retreat()',S.l>=TOP||S.x>=need())+btn('Uống Tụ Khí ×'+S.i.tk,'eat()',!usable('tk'))+btn(S.l>=TOP?'Đã viên mãn':'Đột phá '+chance()+'%','safeUp()',S.x<need()||S.l>=TOP||!!unready(),'g')+'</div><small>Bế quan nửa năm hồi đầy máu, giảm 5 đan độc. Thất bại mất '+(m?'26 năm, +25 độc':'2 năm')+'. </small>'+(m?'<div class="intent">'+REC[m[0]][0]+' ×'+S.i[m[0]]+' · '+(unready()||(S.i[m[0]]?'Tự dùng 1 viên khi phá quan.':'Thiếu đan, chỉ 1% thành công.'))+'</div>':'')+farm()+oven()
+}
+function expedition(){
+ const p=PLACE[tab]
+ return '<h3>'+p[0]+'</h3><p>'+[p[4],...SPECIES[tab]].join(' · ')+'　·　'+(tab==='cam'?'Đã tìm '+S.c.main+'/3 mầm':tab==='hai'?'Nội đan ×'+S.c.core+' · Sau hai lần trắng tay, thắng lần sau chắc chắn có đan.':'Mỗi chiến thắng nhận 1 linh khoáng.')+'</p>'+btn('Thám hiểm · 3 tháng','go()',0,'g')+nav('Về dưỡng thương','dong')+(tab==='hai'?reefUI():'')
+}
+
+;
+// Separate coral habitat. Story details and balancing choices are labelled in the codex.
+const reef=()=>S.reef??={leaf:0,stored:0,brood:0,catch:0,bed:false,discovered:false}
+const colony=()=>S.reef?.brood||0
+function marine(k){
+ if(S.l<13||tab!=='hai'||F||E!=null||auto)return
+ const a=reef()
+ if(k==='start'&&!a.bed&&S.stone>=60){S.stone-=60;a.bed=true;a.discovered=true;a.leaf=0;return log('Đã đặt Nghê Thường Thảo trên rạn. Thúc lá bằng lục dịch.')}
+ if(k==='grow'&&a.bed&&S.lu>=1){
+  S.lu--;a.leaf++;a.stored++
+  if(a.leaf===13){a.bed=false;return log('Lá cuối đã mở. Có thể đặt gốc mới trên rạn san hô.')}
+  return log('Lá thứ '+a.leaf+' mở. Dành lá để dẫn yêu hoặc nuôi đàn trùng.')
+ }
+ if(k==='lure'&&a.stored){
+  a.stored--;time(3);if(!S)return
+  const p=PLACE.hai
+  F={n:p[4],a:65+7*(S.l-13),hp:420+65*(S.l-13),max:420+65*(S.l-13),lured:true}
+  return log('Mùi hương kéo yêu thú lên mặt nước. Thắng trận nhận ít nhất 2 nội đan.')
+ }
+ if(k==='feed'&&a.brood<3&&a.stored>=a.brood+1&&S.c.core>=1&&a.catch){
+  a.stored-=a.brood+1;S.c.core--;a.brood++
+  return log(['','Phệ Kim Trùng nhận chủ. Phản kích gọi đàn trùng trợ chiến.','Đàn trùng tiến giai. Sát thương trợ chiến tăng.','Kim giáp đại thành. Đàn trùng đồng loạt xuất kích.'][a.brood])
+ }
+}
+function reefLoot(){
+ const a=reef()
+ a.catch++
+ S.c.core+=2
+ log(a.catch===1?'Thu 2 nội đan và tìm được trứng Phệ Kim Trùng trên xác yêu thú.':'Đã thu 2 nội đan nhờ Nghê Thường Thảo.')
+}
+function reefUI(){
+ const a=reef(),req=a.brood+1
+ return `<hr><div class="spread"><h3>${art("lure","Nghê Thường Thảo")}Rạn san hô</h3><small>${Math.floor(S.lu)} lục dịch · ${a.stored} lá · ${S.c.core} nội đan</small></div>
+ <p>${a.bed?'Nghê Thường Thảo · đã mở '+a.leaf+'/13 lá':'Đặt cây trên rạn. Dùng lục dịch thúc lá để dẫn yêu thú hoặc nuôi linh trùng.'}</p>
+ <div class="leaves" aria-label="Số lá đã mở">${Array.from({length:13},(_,i)=>'<i class="'+(i<a.leaf?'lit':'')+'"></i>').join('')}</div>
+ ${a.bed?btn('Mở lá · 1 giọt',"marine('grow')",S.lu<1):btn('Đặt cây · 60 linh thạch',"marine('start')",S.stone<60)}
+ ${btn('Dẫn yêu · 1 lá · '+(420+65*(S.l-13))+' máu / '+(65+7*(S.l-13))+' công',"marine('lure')",!a.stored ,'g')}
+ <p><small>Trận 3 tháng · địch mạnh hơn bình thường · thắng nhận 2 nội đan thay cho lượt rơi ngẫu nhiên.</small></p>
+ <div class="intent"><b>${art("swarm","Phệ Kim Trùng")}Phệ Kim Trùng　${'◆'.repeat(a.brood)+'◇'.repeat(3-a.brood)}</b><br>
+ ${!a.catch?'Thắng trận dẫn yêu đầu tiên để tìm trứng.':(a.brood?'Khi thủ đúng trọng kích, đàn trùng gây thêm '+a.brood*40+'% công.':'Đã có trứng. Ấp trứng trên rạn để nhận chủ.')+(a.brood<3?'<br>'+btn((a.brood?'Tiến giai':'Ấp trứng')+' · '+req+' lá + 1 nội đan',"marine('feed')",a.stored<req||S.c.core<1):'')}</div>
+ <details><summary>Đọc Tàng thư · Chương 391</summary><p>Trong truyện, Nghê Thường Thảo mọc trên san hô, có 13 lá cuộn, khoảng hơn trăm năm mở một lá. Hương tỏa trong 6–7 ngày, có thể dẫn dụ yêu thú biển.</p><small>Trong game, giữ lá trong kho, đổi nội đan để nuôi trùng và hiệu ứng phản kích là quy ước cân bằng riêng.</small></details>`
+}
+
+;
+// Handcrafted goals checked only on the player's save, independent of the main quest.
+const JOURNAL=[
+ ['Bình nhỏ thức giấc','Nhỏ giọt lục dịch đầu tiên.',()=>S.c.drop>=1,'Hạt giống bén rễ. Hãy luyện Tụ Khí Đan khi cây tròn 100 năm.'],
+ ['Đan hương','Thành công ít nhất 3 lò.',()=>S.c.brew>=3,'Luyện lại cùng một đan phương để tăng độ thuần thục.'],
+ ['Phản kiếm','Thủ trúng trọng kích 3 lần.',()=>S.counters>=3,'Khi địch lộ sơ hở, Kiếm quyết nhân thêm 1,5 sát thương.'],
+ ['Tìm đủ ba mầm','Tìm ba mầm chủ dược trong Huyết Sắc Cấm Địa.',()=>S.c.main>=3,'Chương 158–159 nhắc ba chủ dược và 31 phụ dược. Bản game rút gọn còn ba cây đủ 300 năm.'],
+ ['Người giữ lời','Trả 30 linh thạch giúp người lái đò, rồi thắng yêu thú biển.',()=>S.repaid,'Ông lão trao 2 nội đan. Có thể gặp lại ông trong những lần lịch luyện sau.'],
+ ['Gọi sóng','Mở lá Nghê Thường Thảo và hạ yêu thú bị dẫn dụ.',()=>S.reef?.catch>0,'Đừng dùng hết lá. Để dành một lá và một nội đan cho lần ấp đầu.'],
+ ['Kim giáp','Nuôi Phệ Kim Trùng đến bậc 3.',()=>colony()>=3,'Phản kích nay được cộng 120% chỉ số công.'],
+ ['Tàn đồ quy nhất','Thu đủ bốn ấn đầu tiên.',()=>marks()>=4,'Khởi đầu mỗi trận với một điểm kiếm ý.'],
+ ['Rèn kiếm','Sở hữu Thanh Trúc kiếm và Canh Tinh.',()=>S.sword&&S.canh,'Trong nguyên tác, Canh Tinh gắn với quá trình gia cường phi kiếm để bày Đại Canh Kiếm Trận.'],
+ ['Phiêu du','Hoàn thành cả 13 chương.',()=>S.q>=13,'Thử vòng Tàn đồ kế tiếp và các nhiệm vụ tông môn.']
+]
+function chronicle(){
+ S.earned??={}
+ JOURNAL.forEach(([title,,test],i)=>{if(!S.earned[i]&&test())S.earned[i]=Math.floor(S.m/12)+16})
+}
+function journalUI(){
+ const done=Object.keys(S.earned).length
+ return '<h2>Đạo ký</h2><small>'+done+' / '+JOURNAL.length+' dấu mốc · '+(S.counters||0)+' lần phản kích</small><progress aria-label="Đạo ký" max="'+JOURNAL.length+'" value="'+done+'"></progress>'+JOURNAL.map(([title,hint,,text],i)=>{
+ const doneAt=S.earned[i]
+ return '<div class="plot"><div class="spread"><b>'+(doneAt?'◆ ':'◇ ')+title+'</b><small>'+(doneAt?doneAt+' tuổi':'Chưa đạt')+'</small></div>'+hint+(doneAt?'<p class="lore">'+text+'</p>':'')+'</div>'
+ }).join('')
+}
+function advice(){
+ if(S.l>=TOP)return 'Viên mãn • Thử Tàn đồ hoặc nhận nhiệm vụ tông môn.'
+ if(S.q===0)return 'Bế quan 6 tháng rồi về Bản đồ nhận thưởng.'
+ if(S.q===1)return 'Gieo linh thảo, sau đó nhỏ lục dịch vào cây.'
+ if(S.q===2)return 'Mở Lò đan, luyện Tụ Khí Đan từ cây 100 năm.'
+ if(S.q===5&&S.c.main<3)return 'Đến Cấm Địa tìm thêm '+(3-S.c.main)+' mầm chủ dược.'
+ if(S.q===7&&S.c.core<5&&!S.i.ht)return 'Đến Loạn Tinh Hải • còn thiếu '+(5-S.c.core)+' nội đan.'
+ if(MAJ[S.l]&&!S.i[MAJ[S.l][0]])return 'Chuẩn bị '+REC[MAJ[S.l][0]][0]+' trước khi phá quan.'
+ return S.x>=need()?'Đã đầy tu vi. Về Động phủ để đột phá.':'Tu luyện tới '+realm(S.l+1)+'.'
+}
+function objective(){
+ if(auto||F||E!=null||view||tab==='map')return ''
+ const q=Q[S.q],ready=q&&q[2]()
+ if(!q)return S.b?'<div class="ribbon">Tông môn · '+PLACE[S.b.p][0]+' · '+S.b.done+'/'+S.b.k+(S.b.done>=S.b.k?btn('Lĩnh thưởng','bounty()',false,'g'):'')+'</div>':''
+ return '<div class="ribbon"><b>'+ (S.q+1)+' · '+q[0]+'</b>　'+(ready?(q[4]?btn('Về bản đồ quyết chiến',"home()"):btn('Lĩnh thưởng','claim()',false,'g')):'<small>'+advice()+'</small>')+'</div>'
+}
+function setAuto(){
+ if(F?.elite)return
+ auto=!auto;view=''
+ if(auto&&S.l>=TOP&&!S.b&&S.q>=Q.length)quest()
+}
+
+;
+function draw(){
+ if(S){
+  S.p??=I(PER.length);S.i.htd??=0;S.g??='nam';S.hp=Math.min(S.hp,hpMax());S.inv??={};S.got??={};S.firstPill??=S.c.brew>0
+  startFight();rivals();idle();chronicle()
+ }
+ scene();const a=$('app'),side=$('side')
+ $('layout').className=!S?'guest':F?'combat':''
+ if(!S){side.innerHTML='';view=view==='help'?'help':''}
+ if(!S){if(!who){a.innerHTML=loginView();return}const r=roll&&ROOT[roll.r];a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${r?roll.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · Đổi tên hoặc quay lại vẫn giữ lượt</small><div>${btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?`${btn('Nhập đạo','begin()',0,'g')}`:''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
+ let lock=!!F||E!=null
+ if(lock)view=''
+ 
+ 
+ const here=tab==='map'?'Sơn hà':PLACE[tab][0]
+ const mainNav=lock?'':'<nav>'+nav('Bản đồ','map',tab==='map'&&!view)+nav('Động phủ','dong',tab==='dong'&&!view)+nav('Phường thị','cho',tab==='cho'&&!view)+btn('Tàn đồ'+(S.chests?' • '+S.chests:''),toggle('trail'),false,view==='trail'?'selected':'')+btn('Hành trang',toggle('bag'),false,view==='bag'?'selected':'')+'</nav>'
+ let content=''
+ if(F)content=fightUI()
+ else if(E!=null)content='<section class="paper"><small>CƠ DUYÊN · '+here+'</small><h3>'+EV[E][0]+'</h3>'+EV[E][1].map((c,j)=>btn(c[0],'choose('+j+')',j===0&&[!S.i.tk,false,S.lu<1,S.stone<30||S.favor,false][E])).join('')+'</section>'
+ else if(view)content='<section class="paper">'+btn('Đóng ×',"view=''",0,'sub close')+({help:()=>GUIDE,now:levelHelp,top:board,journal:journalUI,trail:trailUI,bag:bag}[view]||levelHelp)()+'</section>'
+ else content='<section class="paper">'+(tab==='map'?'<small>CHÍNH TUYẾN · '+Math.min(Q.length,S.q+1)+' / '+Q.length+'</small>'+journey()+'<hr><h3>Đường đi</h3>'+['son','cam','hai','hu'].map(k=>btn(PLACE[k][0]+(S.l<PLACE[k][3]?' · '+realm(PLACE[k][3]):''),"home('"+k+"')",S.l<PLACE[k][3])).join('')+'<hr>'+btn('Tàn đồ · '+TRAIL[part()][1]+' →',toggle('trail'),0,'selected'):(tab==='dong'?house():tab==='cho'?market():expedition()))+'</section>'
+ side.innerHTML='<div class="sideinfo"><span>'+here+'</span><span>'+PATHS[stance()][0]+'　·　'+marks()+' ấn</span></div><div class="desklog">'+historyUI()+'</div>'
+ const tools=btn(auto?'Dừng Auto':'Auto tu luyện',"setAuto()",Boolean(F?.elite),auto?'g':'')+(lock?'':btn('Chỉ dẫn',toggle('now'))+btn('Đạo ký '+Object.keys(S.earned).length+'/'+JOURNAL.length,toggle('journal'))+btn('Tu Tiên Bảng',toggle('top'))+btn('Hướng dẫn',toggle('help')))
+ a.innerHTML=hud()+mainNav+ascension()+objective()+'<div class="notice" role="status">'+esc(S.log[0]||'')+'</div>'+(auto?'<div class="running">'+btn('Dừng Auto','auto=0',0,'g')+' Mỗi 4 giây một thao tác. Xem bảng vẫn chạy. Hành động thủ công sẽ dừng Auto.</div>':'')+content+'<div class="tools">'+tools+'</div><div class="automation"><label><input type="checkbox" onchange="S.pauseMajor=this.checked;save()" '+(S.pauseMajor?'checked':'')+'> Auto dừng trước khi phá đại cảnh giới</label></div><div class="moblog">'+historyUI()+'</div><footer>'+btn('Xuất bản lưu','backupGame()')+btn('Đăng xuất','logout()')+'</footer>'
+ save()
+}
+function historyUI(){return '<div class="history"><small>NHẬT KÝ HÀNH TRÌNH</small>'+S.log.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>'}
+
+;
+/* 12 TÍNH CÁCH: tên, mô tả, thiên phú, lối đánh (f: máu để chạy, t: ngưỡng đan độc, h: ham đi săn, e: chọn sự kiện, p: số phù dự trữ, m: tỉ lệ đột phá tối thiểu) */
+const PER=[
+['Cẩn Trọng','Độn thuật là gốc trường sinh. Máu +10%.',{hp:1.1},{f:.5,t:20,h:.2,e:2,p:3,m:70}],
+['Khổ Tu','Bế quan không biết mệt. Tu luyện +10%.',{sp:1.1},{f:.4,t:30,h:.05,e:2,p:1,m:55}],
+['Hiếu Chiến','Gặp địch là đánh. Công +12%.',{at:1.12},{f:.15,t:50,h:.55,e:1,p:2,m:45}],
+['Đan Si','Sống bên lò đan. Luyện đan +12%.',{br:.12},{f:.4,t:80,h:.2,e:0,p:1,m:55}],
+['Thương Nhân','Một vốn bốn lời. Cơ duyên +4%.',{lk:.04},{f:.45,t:30,h:.45,e:2,p:2,m:55,sell:1}],
+['Phúc Duyên','Ra đường là nhặt được báu. Cơ duyên +12%.',{lk:.12},{f:.3,t:40,h:.45,e:0,p:2,m:50}],
+['Hiệp Nghĩa','Thấy người nguy là cứu. Máu +6%, công +4%.',{hp:1.06,at:1.04},{f:.3,t:30,h:.3,e:0,p:2,m:60}],
+['Tà Tâm','Cơ hội là phải đoạt. Công +8%, tu luyện +3%.',{at:1.08,sp:1.03},{f:.3,t:90,h:.4,e:1,p:2,m:40}],
+['Liều Lĩnh','Ba phần nắm chắc là làm. Tu luyện +12%, máu −8%.',{sp:1.12,hp:.92},{f:.1,t:100,h:.35,e:0,p:0,m:30}],
+['Trận Phù Sư','Phù lục đầy người. Công +6%.',{at:1.06},{f:.35,t:30,h:.35,e:0,p:8,m:55}],
+['Ẩn Sĩ','Ít ra ngoài, giỏi trồng thuốc. Luyện đan +8%.',{br:.08},{f:.6,t:20,h:.1,e:2,p:1,m:65}],
+['Kiếm Tu','Một kiếm phá vạn pháp. Công +15%, tu luyện −4%.',{at:1.15,sp:.96},{f:.25,t:40,h:.4,e:2,p:1,m:50}]];
+const P=()=>PER[S.p||0][2], luck=()=>ROOT[S.r][3]+(P().lk||0);
+let busy=0,auto=0,view='';
+const boost=()=>auto&&!busy?.5:1;
+const inGoods=k=>Object.keys(STALL).some(q=>goods(q).includes(k));
+const shop=k=>{if(!inGoods(k)||left(k)<1||S.stone<price(k)||full(k))return 0;buy(k);return 1};
+/* MÁY CHƠI: mỗi lần một hành động */
+
+;
+// Player and NPC use the same goals. Prioritize a completed objective before buying supplies.
+function step(){
+ const c=PER[S.p||0][3],hr=S.hp/hpMax()
+ const hunt=k=>{tab=k;return go()}
+ if(F){
+  if(hr<(F.boss?.2:c.f)&&!F.elite&&F.hp>force()*(F.focus===3?2.45:.9)&&!S.i.phu)return fight('f')
+  if(intent()==='heavy'&&!F.blocked)return fight('g')
+  if(F.focus>=3)return fight('s')
+  if(S.i.phu&&(F.boss||c.p>2))return fight('p')
+  return fight('a')
+ }
+ if(E>=5)return choose(S.p===7?1:0)
+ if(E!=null)return choose(E>=2?1:Math.min(c.e,EV[E][1].length-1))
+ const q=Q[S.q]
+ if(q&&!q[4]&&q[2]())return claim()
+ if(!q&&S.b?.done>=S.b?.k){bounty();quest();return}
+ if(hr<.7)return sit()
+ if(!q){if(!S.b)return quest();return hunt(S.b.p)}
+ if(q[4]&&q[2]()){
+  if(S.i.phu<3&&shop('phu'))return
+  if(hr<1)return sit()
+  tab=S.q===3?'dong':'hu';return boss()
+ }
+ if(!S.c.sit)return sit()
+ if(!S.firstPill&&S.q<=2){
+  if(REC.tk[1]())return brew('tk')
+  let j=S.plot.findIndex(p=>p?.n==='Linh thảo')
+  if(j>=0)return S.lu>=1?drop(j):sit()
+  if(S.stone<5)return hunt('son')
+  if(S.plot.includes(null))return plant(S.plot.indexOf(null))
+  // A player may have filled all three plots with valuable plants. Never uproot them automatically.
+  return stopForGarden()
+ }
+ if(S.q===1&&!S.c.drop){const j=S.plot.findIndex(Boolean);if(j>=0)return S.lu>=1?drop(j):sit();if(S.stone<5)return hunt('son');return plant(0)}
+ if(S.x>=need()&&S.l<TOP){
+  const m=MAJ[S.l]
+  if(!m)return chance()>=Math.min(c.m,70)?up():sit()
+  if(S.i[m[0]]){
+   if(unready())return sit()
+   if(!busy&&S.pauseMajor){auto=0;tab='dong';return log('Đã chuẩn bị xong '+REC[m[0]][0]+'. Hãy tự phá quan.')}
+   return up()
+  }
+ }
+ if(S.q===5&&S.c.main<3&&!S.i.tc&&S.l<13)return hunt('cam')
+ if(S.q===7&&S.c.core<5&&!S.i.ht&&S.l<16)return hunt('hai')
+ if(c.sell){for(const k of ['tk','hl','dt'])if(have(k)>3)return sell(k)}
+ if(!S.sword&&S.stone>600&&shop('sword'))return
+ if(!S.khien&&S.stone>1800&&shop('khien'))return
+ if(S.i.phu<c.p&&S.stone>200&&shop('phu'))return
+ for(const [k,ok] of [['hl',S.x<need()*.8&&S.tox<c.t],['tl',S.tox>c.t],['tho',1]])if(ok&&usable(k))return use(k)
+ if(S.i.tk&&S.tox<c.t&&S.x<need()*.8&&S.l<TOP)return eat()
+ const key=MAJ[S.l]?.[0]
+ if(key&&!S.i[key]){
+  const herbs=key==='tc'?MAIN:key==='ht'?['Linh thảo']:['Cửu Khúc Linh Sâm']
+  const age={tc:300,ht:500,ka:1000,htd:1500}[key]
+  if(key==='htd'&&S.c.core<8||key==='ht'&&S.c.core<5)return hunt('hai')
+  if(key==='tc'&&S.c.main<3)return hunt('cam')
+  if(key==='ka'&&!S.ma){if(shop('ma'))return;return hunt('hai')}
+  if(key==='tc'&&availableSet().length){plantSet();if(S.lu>=1)waterSet();return}
+  for(const h of herbs){
+   if(S.plot.some(p=>p&&p.n===h))continue
+   if(h!=='Linh thảo'&&!S.seed.includes(h)){
+    if(shop(h))return
+    if(MAIN.includes(h)&&S.c.main>=3){S.c.main=MAIN.indexOf(h);return hunt('cam')}
+    return hunt('hai')
+   }
+   let j=S.plot.indexOf(null)
+   if(j<0){
+    j=S.plot.findIndex(p=>p.n==='Linh thảo'&&!herbs.includes(p.n))
+    if(j<0)return stopForGarden()
+    if(S.plot[j].age>=100){if(!busy)return stopForGarden()}
+    S.plot[j]=null
+   }
+   if(h==='Linh thảo'&&S.stone<5)return hunt('son')
+   return plant(j,h==='Linh thảo'?undefined:h)
+  }
+  if(REC[key][1]())return brew(key)
+  const low=S.plot.findIndex(p=>p&&herbs.includes(p.n)&&p.age<age)
+  if(low>=0){
+   // A single job may include two half-retreats. Both still charge their full in-game cost.
+   if(S.lu<1)sit()
+   if(S&&!S.dead&&S.lu<1)sit()
+   if(!S||S.dead)return
+   if(key==='tc')return waterSet()
+   return feed(low,age)
+  }
+  return sit()
+ }
+ if(S.l===TOP)return hunt('hu')
+ if(S.stone<70||R(1)<c.h*.35)return hunt(S.l>=16?'hai':S.l>=13?'cam':'son')
+ return sit()
+}
+function stopForGarden(){
+ if(busy)return sit()
+ tab='dong';auto=0;log('Auto tạm dừng để giữ dược liệu. Hãy giải phóng một ô trồng cây.')
+}
+
+;
+const Q_LV={3:3,9:16};
+/* 12 đối thủ do máy điều khiển, tiến theo thời gian của người chơi */
+const NAMES=['Lý Thanh Vân','Trần Mặc','Hạ Tiểu Nhu','Vương Lâm Phong','Đổng Như Yên','Phương Bất Bại','Lâm Tịch','Tô Vãn','Cố Trường An','Mộ Dung Tuyết','Diệp Khinh Chu','Hàn Thiết Sơn'];
+const fresh=(name,r,p,e)=>({name,r,p,e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],inv:{},got:{},i:{tk:0,tc:0,ht:0,ka:0,htd:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:[]});
+function asBot(o,fn){const save0=[S,F,E,tab,stall];S=o;F=o.F||null;E=o.E??null;tab=o.area||'dong';busy=1;try{fn()}finally{startFight();o.F=F;o.E=E;o.area=tab;[S,F,E,tab,stall]=save0;busy=0}}
+function rivals(){S.npc??=NAMES.map((n,i)=>{const g=gen(),o=Object.assign(fresh(n,g.r,i,g.e),{bot:1});o.hp=60*(PER[i][2].hp||1)|0;return o});
+ const stamp=Date.now(),base=S.rivalTime??S.t??S.at??stamp
+ const hours=Math.min(12,Math.max(0,Math.floor((stamp-base)/3600000)))
+ S.rivalTime=hours===12||base>stamp?stamp:base+hours*3600000
+ S.rivalMonths=(S.rivalMonths||0)+hours*6
+ const now=S.m+S.rivalMonths;for(const o of S.npc){for(let i=0;i<40&&!o.dead&&o.m<now;i++)asBot(o,step);o.log.length=0}}
+function board(){const all=[S,...S.npc].sort((a,b)=>b.l-a.l||b.q-a.q||b.stone-a.stone);
+ return '<h3>Tu Tiên Bảng</h3><small>Mỗi giờ thực, đối thủ có thêm 6 tháng tu luyện. Tối đa 12 giờ mỗi lần trở lại.</small>'+all.map((o,i)=>`<div>${i+1}. ${o===S?'<b>'+esc(o.name)+' (bạn)</b>':o.name} · ${realm(o.l)} · <small>${PER[o.p][0]}, ${ROOT[o.r][0]}${o.dead?' · đã tọa hóa':''}</small></div>`).join('')}
+
+;
+function levelHelp(){if(S.l>=TOP)return '<h3>Đã đạt Hóa Thần</h3>Tiếp tục làm nhiệm vụ tông môn.';
+ const m=MAJ[S.l],t=(ok,s)=>`<div>${ok?'✅':'⬜'} ${s}</div>`,has=(n,a)=>ripe(n,a)>=0;
+ let h=`<h3>${realm()} → ${realm(S.l+1)}</h3>`+t(S.x>=need(),`Đầy tu vi (${S.x|0}/${need()}): bế quan ở Động phủ, uống đan hoặc treo máy.`);
+ if(m){const pill=S.i[m[0]]>0;let s='';
+  if(S.l==12)s=t(S.c.main>=3,`Tìm 3 mầm chủ dược (${S.c.main}/3) bằng cách thám hiểm Huyết Sắc Cấm Địa.`)+MAIN.map(x=>t(has(x,300),`Trồng ${x}, nhỏ lục dịch đến 300 năm.`)).join('');
+  if(S.l==15)s=t(S.c.core>=5,`Săn yêu thú ở Loạn Tinh Hải lấy nội đan (${S.c.core}/5).`)+t(has('Linh thảo',500),'Thúc một cây linh thảo đủ 500 năm.');
+  if(S.l==18)s=t(S.ma,'Mua Mã Não Giác ở Linh Thảo Trai.')+t(S.lo,'Làm nhiệm vụ đến chương 10, đánh trùm Hư Thiên Điện lấy Thiên Diệp Lộ.')+t(has('Cửu Khúc Linh Sâm',1000),'Mua mầm Linh Sâm, thúc đủ 1000 năm.');
+  if(S.l==21)s=t(S.c.core>=8,`Gom nội đan ở Loạn Tinh Hải (${S.c.core}/8).`)+t(has('Cửu Khúc Linh Sâm',1500),'Thúc Linh Sâm đủ 1500 năm.');
+  h+=(pill?'':s)+t(pill,`Luyện ${REC[m[0]][0]} ở Lò đan.`)+t(S.hp>=hpMax()*.9,'Máu từ 90% (bế quan để hồi).')+t(S.tox<=30,`Đan độc từ 30 trở xuống (đang ${S.tox}).`)}
+ return h+`<p>${S.l<TOP&&S.x>=need()&&!unready()?'👉':'Sau đó'} bấm <b>Đột phá</b> ở Động phủ. Tỉ lệ hiện tại: ${chance()}%.</p>`}
+const GUIDE=`<h3>Nhân quả · Vân Khê</h3>
+<p>Mỗi vùng có ba kỳ ngộ riêng. Chọn chính hay tà sẽ dẫn tới báo đáp hoặc báo oán vào lần thám hiểm kế tiếp tại đó. Auto chọn chính, riêng Tà Tâm chọn tà.</p>
+<p>Mở Hành trang để rèn pháp bảo bản mệnh bằng linh khoáng, nội đan và linh thạch. Ba bậc cộng tối đa 30% công.</p>
+<p>Đan độc kéo giảm xác suất phá quan. Thất bại tiểu cảnh mất 2 năm, đại cảnh mất 26 năm và tăng 25 độc. Thọ nguyên cạn sẽ kết thúc kiếp này.</p>
+<p>Sau chương 1, mở Tàn đồ trên thanh điều hướng. Mỗi vùng có một ấn. Dùng tài nguyên để lấy lợi thế hoặc mạo hiểm lấy hai hộp. Sau bốn ấn, Hóa Thần có thể thử vòng sau khó hơn.</p>
+<p>Vào Hành trang để đổi thế. Đánh thường tích 1 kiếm ý, thủ đúng trọng kích phản công và tích 2. Đủ 3 thì dùng Kiếm quyết. Canh lượt sơ hở để gây thêm 50% sát thương. Độc châm có thể chặn bằng thủ.</p>
+<p>Nhấn Xuất bản lưu để tải tệp JSON. Ở màn hình đầu dùng Nạp bản lưu để chuyển thiết bị. Tên trùng sẽ được thêm số, không ghi đè. Bảng đối thủ máy tạo lại khi nhập. Lưu game chỉ nằm ở trình duyệt hiện tại.</p>
+<h3>Hướng dẫn từ A đến Z</h3>
+<p><b>Mục tiêu.</b> Từ một phàm nhân, tu lên Hóa Thần qua 13 chương nhiệm vụ.</p>
+<p><b>Màn hình.</b> Bản đồ để chọn nơi đến (ổ khóa là chưa đủ cảnh giới), thẻ nhân vật ghi tu vi, máu, tuổi, đan độc, linh thạch, bên dưới là nhiệm vụ và nhật ký.</p>
+<p><b>1. Tạo nhân vật.</b> Nhập tên, trắc linh căn tối đa 5 lần mỗi lần tạo nhân vật, giữ kết quả lần cuối. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Tính cách được chia ngẫu nhiên, mỗi loại có thiên phú riêng.</p>
+<p><b>2. Năm đầu tiên.</b> Vào Động phủ, bế quan một lần, gieo linh thảo, nhỏ lục dịch một lần (đủ 100 năm), luyện Tụ Khí Đan. Về bản đồ lĩnh thưởng nhiệm vụ.</p>
+<p><b>3. Tu vi và đột phá.</b> Đầy thanh tu vi thì bấm Đột phá. Đan độc làm giảm tỉ lệ thành công, bế quan hoặc dùng Thanh Linh Tán để giải.</p>
+<p><b>4. Chiến đấu.</b> Tấn công, dùng Lôi Tiêu Phù (đòn gấp ba), Thủ hồi máu tối đa hai lần mỗi trận. Trùm dưới 55% máu chuyển giai đoạn, gặp Phá thủ hãy đánh, hoặc Độn tẩu. Thua trận thường hoặc trùm mất nửa linh thạch. Thua ở Tàn đồ mất 15%. Trước khi gặp trùm nên đầy máu và có vài lá phù.</p>
+<p><b>5. Kiếm linh thạch.</b> Thám hiểm, bán đan và linh thảo lâu năm ở quầy Thu mua. Nên mua Thanh Trúc kiếm sớm.</p>
+<p><b>6. Bốn cửa ải lớn.</b><br>• Trúc Cơ (từ tầng 13): tìm 3 mầm chủ dược ở Huyết Sắc Cấm Địa (mở từ tầng 8), thúc đủ 300 năm, luyện Trúc Cơ Đan.<br>• Kết Đan (Trúc Cơ hậu kỳ): 5 nội đan ở Loạn Tinh Hải và linh thảo 500 năm.<br>• Kết Anh (Kết Đan hậu kỳ): mầm Linh Sâm thúc 1000 năm, Mã Não Giác mua ở Linh Thảo Trai, Thiên Diệp Lộ lấy từ trùm Hư Thiên Điện.<br>• Hóa Thần (Nguyên Anh hậu kỳ): 8 nội đan và Linh Sâm 1500 năm.<br>Phá đại cảnh giới cần máu từ 90%, đan độc từ 30 trở xuống. Thất bại khi dùng đan tích lũy 7 điểm phần trăm, tối đa 90%.</p>
+<p><b>7. Phường thị.</b> Hàng và giá đổi mỗi 6 tháng. Quầy tán tu đổi vật lấy vật, đấu giá hội bán của hiếm.</p>
+<p><b>8. Thọ nguyên.</b> Mỗi việc đều tốn thời gian. Hết thọ thì có thể chuyển sinh, giữ các ấn đã thu, cảnh giới cao sống lâu hơn, Thọ Nguyên Quả thêm 50 năm.</p>
+<p><b>9. Sau cốt truyện.</b> Nhận nhiệm vụ tông môn không giới hạn.</p>
+<p><b>10. Trợ thủ.</b> “Auto Tu Luyện” để nhân vật tự hành động chậm rãi theo tính cách (tu vi nhận được ít hơn tự chơi), bấm lần nữa để dừng. Auto ưu tiên chính tuyến và gộp các lượt chăm cây đến khi có đủ một giọt. Mỗi đợt vẫn trừ thời gian trong game. Tàn đồ, rạn san hô và Hành trang do bạn quyết định. Tu Tiên Bảng cho biết bạn đang đứng đâu so với 12 tu sĩ khác.</p>
+<p><b>11. Tĩnh tu (treo máy).</b> Tu vi tự tăng theo giờ thật, cả khi đã tắt game, đến khi đầy thanh thì dừng. Không tốn tuổi thọ, không tự đột phá. Tốc độ gốc mỗi giờ: Luyện Khí 20, Trúc Cơ 8, Kết Đan 3, Nguyên Anh 1, rồi nhân với linh căn và tính cách.</p>
+<p><b>12. Tính cách.</b><br>${PER.map(p=>p[0]+': '+p[1]).join('<br>')}</p>
+<p><b>13. Mẹo cho người mới.</b><br>• Mua Thanh Trúc kiếm sớm.<br>• Trữ 3–4 lá phù trước khi đánh trùm.<br>• Đan độc cao thì bế quan trước khi đột phá.<br>• Đừng đột phá bốn cửa ải lớn khi chưa có đan.<br>• Đăng nhập lại đúng tên để chơi tiếp. Tiến độ lưu trên trình duyệt này.</p>`;
+
+;
+// Region order matches the four seals. Preserve the first five v29 event IDs.
+const zones=['son','cam','hai','hu']
+const SPECIES={}
+;[
+ [['Sói sương','venom heavy open normal'],['Sói đầu đàn','heavy normal heavy open']],
+ [['Rết huyết giáp','break normal venom open'],['Rết mù','venom venom heavy open']],
+ [['Giao điện','normal break open heavy'],['Giao độc','venom normal venom open heavy']],
+ [['Vệ binh đồng','heavy break normal open'],['Khôi lỗi song ấn','break heavy open venom']]
+].forEach((rows,i)=>{
+ const z=zones[i]
+ SPECIES[z]=rows.map(([name,seq])=>{
+  MOB[name]=MOB[PLACE[z][4]]
+  BEHAVIOR[name]=seq.split(' ')
+  return name
+ })
+})
+const tales=[
+ ['Bẫy dưới gốc tùng kẹp chân hươu trắng.','Gỡ bẫy','Lấy gạc','Hươu dẫn tới khe quặng','Thợ săn đòi bồi thường'],
+ ['Đứa trẻ lạc đường ôm một cuộn da thú.','Đưa về thôn','Cướp bản đồ','Thôn trưởng tặng phù','Dân làng giăng bẫy'],
+ ['Một tổ ong linh rơi vào đám cháy.','Dập lửa','Lấy mật','Ong chúa trả mật giải độc','Bầy ong truy đuổi'],
+ ['Hai đệ tử mắc kẹt sau thạch môn.','Chống cửa','Lục tay nải','Hai người tặng linh khoáng','Đồng môn đòi nợ'],
+ ['Chủ vườn đang mê man bên hoa độc.','Đưa ra cửa hang','Đào trộm hoa','Chủ vườn tặng phù','Hoa độc phát tác'],
+ ['Dược đồng đánh rơi bình giải dược cuối.','Trả bình','Giấu bình','Dược đồng giúp thanh độc','Bình nứt rò độc'],
+ ['Một bè tre đang chìm dưới mưa đá.','Cứu thợ lặn','Vớt rương','Thợ lặn biếu quặng','Thủy thủ đòi tiền chuộc'],
+ ['Đèn biển tắt, thương thuyền sắp đâm đá.','Thắp đèn','Dẫn thuyền vào bãi cạn','Thuyền trưởng gửi phù','Hộ vệ phục kích'],
+ ['Giao con mắc trong lưới độc.','Cắt lưới','Lấy vảy','Giao mẫu tẩy độc','Giao mẫu phun sương độc'],
+ ['Hồn thợ đúc cầu xin được siêu thoát.','Phá xiềng','Rút hồn lực','Hồn thợ chỉ mạch quặng','Kiếm nô đến thu phí'],
+ ['Một khôi lỗi vẫn ôm di thư.','Giao thư','Bán thư','Truyền nhân biếu phù','Hộ pháp chặn đánh'],
+ ['Hắc khí tràn qua mặt gương cổ.','Phong ấn','Hút hắc khí','Gương soi sạch đan độc','Hắc khí phản phệ']
+]
+tales.forEach(([story,good,bad],i)=>EV.push([story,[
+ ['Chính · '+good,()=>bindFate(i,1)],['Tà · '+bad+' (+80 linh thạch)',()=>bindFate(i,-1)]
+]]))
+function bindFate(i,side){
+ S.fates??=[];S.fates[i]=side
+ if(side<0)S.stone+=80
+ return (side>0?'Kết thiện duyên.':'Nhận 80 linh thạch, kết oán.')+' Lần sau trở lại vùng này sẽ rõ nhân quả.'
+}
+function pending(z){
+ return (S.fates||[]).findIndex((x,i)=>Math.abs(x)===1&&zones[Math.floor(i/3)]===z)
+}
+function resolveFate(){
+ const i=pending(tab)
+ if(i<0)return false
+ const good=S.fates[i]>0
+ S.fates[i]*=2
+ let result
+ if(good){
+  if(i%3===0){S.ore=(S.ore||0)+3;result='+3 linh khoáng'}
+  if(i%3===1){S.i.phu+=2;result='+2 phù'}
+  if(i%3===2){S.tox=0;S.i.tk++;result='hết độc, +1 Tụ Khí Đan'}
+ }else{
+  if(i%3===0){S.stone=Math.max(0,S.stone-120);result='mất tối đa 120 linh thạch'}
+  if(i%3===1){S.hp=Math.ceil(S.hp*.65);result='mất 35% máu hiện có'}
+  if(i%3===2){S.tox=Math.min(100,S.tox+30);result='+30 đan độc'}
+ }
+ log(tales[i][good?3:4]+' · '+result+'.');return true
+}
+function regionEvent(){
+ const ids=tales.map((_,i)=>i).filter(i=>zones[Math.floor(i/3)]===tab&&!S.fates?.[i])
+ return ids.length&&R(1)<.8?5+ids[I(ids.length)]:I(5)
+}
+const forging=[['Phôi trúc',3,0,50],['Lôi văn',6,1,180],['Thanh Lôi Kiếm',10,3,480]]
+function forgeReady(){
+ const r=forging[S.relic||0]
+ return r&&!F&&E==null&&(S.ore||0)>=r[1]&&S.c.core>=r[2]&&S.stone>=r[3]
+}
+function forge(){
+ if(!forgeReady())return
+ const [,ore,core,cost]=forging[S.relic||0]
+ S.stone-=cost;S.ore-=ore;S.c.core-=core;S.relic=(S.relic||0)+1
+ log('Bản mệnh · '+forging[S.relic-1][0]+' tăng công '+S.relic*10+'%.')
+}
+function forgeUI(){
+ const l=S.relic||0,r=forging[l]
+ return '<h3>Pháp bảo bản mệnh · '+(l?forging[l-1][0]:'Chưa rèn')+'</h3><div class="intent">Bậc '+l+'/3 · Công +'+l*10+'%<br><small>Linh khoáng ×'+(S.ore||0)+' · Nội đan ×'+S.c.core+' · Mỗi trận thường thắng nhận 1 quặng.</small><br>'+(r?btn('Rèn '+r[0],'forge()',!forgeReady(),'g')+'<br>'+r[1]+' quặng · '+r[2]+' nội đan · '+r[3]+' linh thạch':'Đã viên mãn')+'</div>'
+}
+
+function variantTint(){
+ const i=SPECIES[tab]?.indexOf(F.n)
+ return i===0?'hue-rotate(48deg) saturate(1.55)':i===1?'hue-rotate(-65deg) brightness(1.2)':'none'
+}
+
+;
+setInterval(()=>{if(auto&&S&&!busy){if(16+S.m/12>=life()-4&&S.l<TOP&&S.warned!==life()){S.warned=life();auto=0;log('Auto tạm dừng. Còn tối đa 4 năm thọ. Bật lại để chấp nhận rủi ro.')}else step();draw()}},4000);
+draw();
+</script></body></html>

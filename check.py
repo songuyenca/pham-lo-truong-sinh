@@ -1,0 +1,7 @@
+"""Build and verify the browser release, using Python 3 and Node 20+."""
+from pathlib import Path
+import subprocess, sys
+root=Path(__file__).resolve().parent
+subprocess.run([sys.executable,'build.py','.'],cwd=root,check=True)
+for suite in ['verify','v30','reef','persistence','progression']:
+    subprocess.run(['node','qa/'+suite+'.cjs','index.html'],cwd=root,check=True)

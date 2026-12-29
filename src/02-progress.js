@@ -1,0 +1,40 @@
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';S=DB[name];who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
+function login(){const t=$('who').value.trim();if(!t||['__proto__','constructor','prototype'].includes(t)||t.length>20)return;if(Object.prototype.hasOwnProperty.call(DB,t))enter(t);else{who=t;resumeRoll()}}
+function logout(){auto=0;view='';save();S=null;who='';roll=null;F=E=null;tab='map'}
+function remove(i){const k=Object.keys(DB)[i];if(confirm('Xóa vĩnh viễn nhân vật '+k+'?')){delete DB[k];store()}}
+function loginView(){return btn('Nạp bản lưu',"$('restore').click()")+btn('Xuất bản lưu','backupGame()',!Object.keys(DB).length)+btn('📖 Hướng dẫn chung',"view=view?'':'help'")+(view?'<div class="card">'+GUIDE+'</div>':'')+`<div class="card" style="text-align:center"><h2>Đạo hữu, xin dừng bước</h2><input id="who" enterkeyhint="go" autocorrect="off" autocomplete="off" maxlength="20" placeholder="Tên nhân vật" onkeydown="if(event.key=='Enter'){login();draw()}"> ${btn('Vào game','login()',0,'g')}<p><small>Nhập đạo hiệu mới hoặc chọn nhân vật đã lưu trên máy.</small></p></div>`+Object.keys(DB).map((k,i)=>{const c=DB[k];return `<div class="card"><b>${esc(k)}</b> · ${realm(c.l)}<br><small>Chương ${Math.min(c.q+1,Q.length)}/${Q.length}${c.q>=Q.length?' (xong cốt truyện, '+c.bn+' nhiệm vụ tông môn)':''} · Tuổi ${16+c.m/12|0} · ${money(c.stone)}${c.at?' · chơi lần cuối '+new Date(c.at).toLocaleString('vi-VN'):''}</small><br>${btn(c.dead?'Chuyển sinh':'Tiếp tục',`enter(Object.keys(DB)[${i}])`,0,'g')}${btn('Xóa',`remove(${i})`)}</div>`}).join('')}
+const log=t=>{S.log.unshift(t);S.log.length=Math.min(S.log.length,7)};
+const realm=(l=S.l)=>l<13?'Luyện Khí tầng '+(l+1):l<19?(l<16?'Trúc Cơ ':'Kết Đan ')+['sơ','trung','hậu'][(l-13)%3]+' kỳ':l<22?'Nguyên Anh '+['sơ','trung','hậu'][l-19]+' kỳ':'Hóa Thần kỳ';
+const need=()=>S.l<13?40+S.l*15:S.l<16?500+(S.l-13)*250:S.l<19?1400+(S.l-16)*600:4000+(S.l-19)*1500;
+const life=()=>(S.l<13?100:S.l<16?200:S.l<19?500:S.l<22?1000:2000)+(S.bonus||0);
+const hpMax=()=>(60+S.l*25)*(P().hp||1)|0, atk=()=>(10+S.l*5)*(S.sword?1.5:1)*(S.canh?1.3:1)*(P().at||1)|0;
+function time(m){S.m+=m;S.lu=Math.min(3,S.lu+m/6);S.plot.forEach(p=>p&&(p.age+=m/12));
+ if(16+S.m/12>=life()){if(S.bot){S.dead=1;return}auto=0;S.dead=1;S.enc=null;log('Thọ nguyên đã cạn. Có thể chuyển sinh ở màn hình đầu.');DB[S.name]=S;store();alert('Thọ nguyên đã cạn. Kiếp này dừng tại '+realm()+'. Hồ sơ vẫn được lưu.');S=null;who='';roll=null;F=E=null;tab='map'}}
+
+/* NHIỆM VỤ: [tên, lời dẫn, điều kiện, linh thạch, boss?] */
+const Q=[
+['Thất Huyền Môn','Thiếu niên nghèo vào môn phái giang hồ. Đại phu họ Mặc dạy ngươi một khẩu quyết lạ. Hãy bế quan lần đầu.',()=>S.c.sit>0,10],
+['Chiếc bình nhỏ','Ngươi nhặt được chiếc bình xanh biết ngưng lục dịch. Gieo linh thảo rồi nhỏ một giọt.',()=>S.c.drop>0,15],
+['Viên đan đầu tiên','Luyện một viên Tụ Khí Đan từ linh thảo đủ 100 năm.',()=>(S.firstPill||S.i.tk>0),20],
+['Dã tâm của Mặc đại phu','Ngươi phát hiện mình chỉ là vật chứa để lão đoạt xá. Đạt tầng 4 rồi đối mặt.',()=>S.l>=3,60,['Mặc đại phu',200,33]],
+['Bái nhập Hoàng Phong Cốc','Con đường tiên môn mở ra. Tu đến Luyện Khí tầng 8.',()=>S.l>=7,80],
+['Huyết sắc thí luyện','Tìm trong Cấm Địa đủ ba mầm chủ dược: Ngọc Tủy Chi, Tử Hầu Hoa, Thiên Linh Quả.',()=>(S.c.main>=3||S.l>=13||S.i.tc>0),100],
+['Trúc Cơ','Thúc ba chủ dược đủ 300 năm, luyện Trúc Cơ Đan, đột phá từ tầng 13.',()=>S.l>=13,200],
+['Viễn độ Loạn Tinh Hải','Săn yêu thú, thu 5 nội đan để luyện Hàng Trần Đan.',()=>S.c.core>=5||S.i.ht>0||S.l>=16,200],
+['Kết Đan','Đạt Trúc Cơ hậu kỳ, dùng Hàng Trần Đan ngưng kết kim đan.',()=>S.l>=16,400],
+['Đỉnh báu dưới điện','Vào Hư Thiên Điện, vượt qua kẻ canh giữ để đoạt Thiên Diệp Lộ.',()=>S.l>=16,300,['Cực Âm lão tổ',720,111]],
+['Kết Anh','Gom Cửu Khúc Linh Sâm (1000 năm), Mã Não Giác, Thiên Diệp Lộ. Phá đan thành anh.',()=>S.l>=19,1000],
+['Nguyên Anh đại thành','Củng cố nguyên anh đến hậu kỳ.',()=>S.l>=21,1500],
+['Hóa Thần','Gom 8 nội đan và Linh Sâm 1500 năm, luyện Hóa Thần Đan, phá quan lần cuối.',()=>S.l>=22,3000]];
+
+function questDone(){const q=Q[S.q];S.stone+=q[3];log('✔ Hoàn thành “'+q[0]+'”, nhận '+q[3]+' linh thạch.');S.q++;}
+function quest(){
+ if(S.q<Q.length){const q=Q[S.q],ok=q[2]();return `<h3>Chương ${S.q+1}: ${q[0]}</h3><div>${q[1]}</div><p><small>Thưởng • ${money(q[3])}</small></p>`+(q[4]?btn('Quyết chiến '+q[4][0],'boss()',!ok,'g'):btn('Lĩnh thưởng','claim()',!ok,'g'))}
+ const b=S.b||(S.b={k:3+I(4),done:0,p:['son','cam','hai','hu'][I(4)],r:0});b.r=b.r||b.k*(20+S.l*8);
+ return `<h3>Tông môn nhiệm vụ #${S.bn+1}</h3>Trừ ${b.k} yêu vật tại ${PLACE[b.p][0]} (${b.done}/${b.k}). Thưởng ${b.r} linh thạch.${btn('Lĩnh thưởng','bounty()',b.done<b.k,'g')}`}
+function claim(){const q=Q[S.q];if(q&&!q[4]&&q[2]())questDone()}
+function bounty(){if(!S.b||S.b.done<S.b.k)return;S.stone+=S.b.r;S.bn++;S.b=null;log('Xong tông môn nhiệm vụ.')}
+function boss(){if(F||E!=null||!Q[S.q]?.[4]||!Q[S.q][2]())return;const b=Q[S.q][4];if(tab=='map')tab=b[0]=='Mặc đại phu'?'dong':'hu';F={n:b[0],hp:b[1],max:b[1],a:b[2],boss:1,pattern:I(4)}}
+
+/* CHIẾN ĐẤU */
