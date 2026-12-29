@@ -75,3 +75,5 @@ nav button,.tools button{min-height:44px}
 
 .intent.break{border-color:#d76835;background:#43271e}
 .duel .intent img{width:38px;height:38px}
+.duel .intent:not(.break) img{clip-path:polygon(0 0,100% 0,100% 74%,74% 100%,0 100%)}
+.duel .intent.venom img{filter:brightness(1.35) drop-shadow(0 0 1px #e5afff)}
