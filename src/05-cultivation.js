@@ -2,31 +2,62 @@
 function sit(){S.c.sit++;S.training=(S.training||0)+6*boost();S.x=Math.min(need(),S.x+50*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
 const MAJ={12:['tc',35],15:['ht',30],18:['ka',25],21:['htd',20]};
 const unready=()=>S.l>=22&&!skyGate()?'Theo chính tuyến tại Bản đồ':S.l===24&&missingRoots().length?'Chưa hợp nhất ngũ hành':S.l<22&&!MAJ[S.l]?'':S.hp<hpMax()*.9?'Máu phải từ 90%':S.tox>30?'Đan độc phải từ 30 trở xuống':'';
-function chance(){if(S.l>=22)return skyGate()?skyChance():0;const m=MAJ[S.l];if(m)return S.i[m[0]]?Math.max(5,Math.min(90,m[1]+S.r*3+insight()+inherited()+(S.fail||0)*7-Math.ceil(S.tox*.65))):1;return Math.max(10,96-S.tox*.85)|0}
+function odds33(){
+ const sky=S.l>=22,m=MAJ[S.l]
+ if(sky&&!skyGate())return [0,'Theo chính tuyến tại Bản đồ']
+ if(!sky&&!m){const cost=Math.ceil(S.tox*.85);return [Math.max(10,96-cost),'96 − '+cost+' độc · sàn 10%']}
+ if(m&&!S.i[m[0]])return [1,'Thiếu '+REC[m[0]][0]+' · không dùng hay cộng trợ lực']
+ const base=sky?(skyMajor()?58:85):m[1],talent=S.r*3,other=sky?Math.min(10,S.sky.ward):insight()+inherited()
+ const streak=Math.min(8,S.fail||0),cost=Math.min(6,Math.ceil(S.tox*.3)),cap=sky?96:90
+ const value=streak===8?100:Math.min(cap,base+talent+other+streak*7-cost)
+ return [value,base+' gốc + '+talent+' căn + '+other+(sky?' hộ ấn':' ngộ tính & truyền thừa')+' + '+streak*7+' tích lũy − '+cost+' độc · trần '+cap+'%. '+streak+'/8 lần trượt có chuẩn bị. Đủ 8 lần, lượt đủ điều kiện kế tiếp đạt 100%']
+}
+const chance=()=>odds33()[0]
+function rateText(){const [v,why]=odds33();return '<p class="lore">'+why+' → <b>'+v+'%</b></p>'}
 function up(){if(S.l>=22)return skyBreak();if(S.l>=TOP||S.x<need())return;if(unready())return log(unready()+' mới được đột phá đại cảnh giới.');const c=chance(),m=MAJ[S.l];if(m&&S.i[m[0]])S.i[m[0]]--;const [a,h]=rawStats(S.l);
  if(R(100)<c){S.l++;S.awake=OPEN[S.l]&&!busy?1:0;S.x=0;S.fail=0;S.hp=hpMax();E=null;log('⚡ Đột phá! Ngươi đã là '+realm()+' · Công +'+(atk()-a)+' · Máu +'+(hpMax()-h));if(!busy)document.body.insertAdjacentHTML('beforeend','<div class="flash" style="position:fixed;inset:0;background:radial-gradient(circle,#ffeabb63,transparent);pointer-events:none" onanimationend="this.remove()"></div>')}
- else{S.x*=m?.4:.8;S.hp=hpMax()*.3|0;if(m){if(c>1)S.fail=(S.fail||0)+1;S.tox=Math.min(100,S.tox+25);log(c>1?'Phá quan thất bại. Tích lũy thêm 7 điểm phần trăm khi dùng đan, tối đa 90%.':'Không có đan, cơ hội chỉ 1%. Không tích lũy trợ lực.')}else log('Đột phá thất bại, kinh mạch tổn thương.');time(12*penalty())}}
+ else{S.x*=m?.4:.8;S.hp=hpMax()*.3|0;if(m){if(c>1)S.fail=Math.min(8,(S.fail||0)+1);S.tox=Math.min(100,S.tox+25);log(c>1?'Phá quan thất bại. Tích lũy thêm 7 điểm phần trăm khi dùng đan, tối đa 8 lần.':'Không có đan, cơ hội chỉ 1%. Không tích lũy trợ lực.')}else log('Đột phá thất bại, kinh mạch tổn thương.');time(12*penalty())}}
 function plant(j,nm){if(j<0||j>=3||S.plot[j]||(nm&&!S.seed.includes(nm)))return;if(nm){S.seed.splice(S.seed.indexOf(nm),1)}else{if(S.stone<5)return;S.stone-=5}S.plot[j]={n:nm||'Linh thảo',age:1};log('Đã gieo '+S.plot[j].n+' ở ô '+(j+1)+'.')}
 function drop(j){if(!S.plot[j]||S.lu<1)return;S.lu--;S.plot[j].age+=100;S.c.drop++;log('Lục dịch • '+S.plot[j].n+' đạt '+Math.floor(S.plot[j].age)+' năm.')}
 const MAIN=['Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả'],ripe=(nm,a)=>S.plot.findIndex(p=>p&&p.n==nm&&p.age>=a);
 const REC={tk:['Tụ Khí Đan',()=>ripe('Linh thảo',100)>=0,()=>S.plot[ripe('Linh thảo',100)]=null,.9],
 tc:['Trúc Cơ Đan',()=>MAIN.every(m=>ripe(m,300)>=0),()=>MAIN.forEach(m=>{S.plot[ripe(m,300)]=null;S.seed.push(m)}),.5],
 ht:['Hàng Trần Đan',()=>S.c.core>=5&&ripe('Linh thảo',500)>=0,()=>{S.c.core-=5;S.plot[ripe('Linh thảo',500)]=null},.7],
-ka:['Cửu Khúc Linh Sâm Đan',()=>S.ma&&S.lo&&ripe('Cửu Khúc Linh Sâm',1000)>=0,()=>S.plot[ripe('Cửu Khúc Linh Sâm',1000)]=null,1],
+ka:['Cửu Khúc Linh Sâm Đan',()=>S.ma&&S.lo&&ripe('Cửu Khúc Linh Sâm',1000)>=0,()=>S.plot[ripe('Cửu Khúc Linh Sâm',1000)]=null,.62],
 htd:['Hóa Thần Đan',()=>S.c.core>=8&&ripe('Cửu Khúc Linh Sâm',1500)>=0,()=>{S.c.core-=8;S.plot[ripe('Cửu Khúc Linh Sâm',1500)]=null},.5]};
-function brewRate(k){
- const exp=S.master?.[k]||0
- return Math.min(1,REC[k][3]+(P().br||0)+Math.min(.15,exp*.025)+(way(2)?.10:0)+(stance()===3?.08:0)+(S.pity?.[k]||0)*.1)
+function brewRate(k,mode=0){
+ const exp=S.master?.[k]||0,pity=Math.min(4,S.pity?.[k]||0)
+ if(pity===4)return 1
+ return Math.min(.97,REC[k][3]+(P().br||0)+Math.min(.15,exp*.025)+(way(2)?.10:0)+(stance()===3?.08:0)+pity*.10+(S.kiln?.05:0)+[0,.12,-.15][mode])
 }
-function brew(k){
+const fuel=k=>({tk:15,tc:90,ht:160,ka:380,htd:550})[k]
+function kiln(){
+ if(S.kiln||S.stone<1200||F||E!=null)return
+ S.stone-=1200;S.kiln=1;log('Lò cao cấp · tăng tỷ lệ và giữ dược liệu khi nổ lò.')
+}
+function brew(k,mode=0){
+ if(!Object.hasOwn(REC,k)||![0,1,2].includes(mode)||F||E!=null||auto&&mode)return
  const r=REC[k]
- if(!r||!r[1]())return
- const odds=brewRate(k)
+ if(!r[1]()||mode===1&&S.stone<fuel(k)||mode===2&&S.pity?.[k]>=4)return
+ const odds=brewRate(k,mode)
+ if(mode===1)S.stone-=fuel(k)
  S.master??={};S.pity??={}
- r[2]();time(2);if(!S)return
+ r[2]();time(2);if(!S||S.dead)return
  S.master[k]=(S.master[k]||0)+1
- if(R(1)<odds){S.i[k]++;S.c.brew++;S.pity[k]=0;if(k==='tk')S.firstPill=true;log('Đan thành: '+r[0]+' • Đã luyện '+S.master[k]+' lò.')}
- else{S.pity[k]=(S.pity[k]||0)+1;log('Nổ lò! '+r[0]+' lần sau '+Math.round(brewRate(k)*100)+'%.'+(k==='tc'?' Đã thu lại ba mầm.':''))}
+ if(R(1)<odds){
+  const qty=mode===2?2:1
+  S.i[k]+=qty;S.c.brew++;S.pity[k]=0;if(k==='tk')S.firstPill=true
+  log('Đan thành · '+r[0]+' ×'+qty+' · lò thứ '+S.master[k])
+ }else{
+  S.pity[k]=Math.min(4,(S.pity[k]||0)+1)
+  let back=k==='tc'?' Thu lại ba mầm.':''
+  if(S.kiln&&mode!==2){
+   if(k==='ht'||k==='htd'){const n=k==='ht'?2:3;S.c.core+=n;back=' Thu lại '+n+' nội đan.'}
+   if(k==='ka'||k==='htd'){S.seed.push('Cửu Khúc Linh Sâm');back+=' Thu lại mầm sâm.'}
+   if(k==='tk'||k==='tc'){S.lu=Math.min(3,S.lu+1);back+=' Thu một giọt, tối đa 3.'}
+  }
+  log('Nổ lò · '+r[0]+' · lần thường kế '+Math.round(brewRate(k)*100)+'%.'+back)
+ }
 }
 function usable(k){return !!have(k)&&!((['tk','hl'].includes(k)&&(S.x>=need()||S.l>=TOP))||(k==='tl'&&S.tox<=0)||(k==='dt'&&S.hp>=hpMax()))}
 function feed(j,n){

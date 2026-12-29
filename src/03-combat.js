@@ -28,10 +28,12 @@ function intent(){
  }
  let seq=BEHAVIOR[F.n]||['normal'];return seq[(F.turn||0)%seq.length]}
 const stance=()=>S.path||0
-const force=()=>Math.max(1,atk()*(F?.sky?1+.05*S.sky.edge:1)*(1+.1*(S.relic||0))*(stance()==1?1.1:1)|0)
-const enemyPower=()=>F.a*(F.sky&&F.n==='Nguyên Sát'&&S.tox>30?1.25:1)*(F.sky?1-Math.min(.3,S.sky.ward*.03):1)*(F.shifted?1.15:1)*MOVES[intent()][1]*(S.khien?.75:1)
+const spiritForce=()=>Math.floor(stagePower(S.l)[0]*(P().at||1)*(1+combatXP()/100)*(1+(S.sword?.025:0)+(S.canh?.015:0)+.01*(S.relic||0)+.06*S.sky.learn+.05*S.sky.edge)*(stance()===1?1.1:1))
+const force=()=>F?.sky?spiritForce():Math.max(1,atk()*(1+.1*(S.relic||0))*(stance()==1?1.1:1)|0)
+const enemyPower=()=>F.a*(F.sky&&F.n==='Nguyên Sát'&&S.tox>30?1.25:1)*(F.sky?1-Math.min(.3,S.sky.ward*.03):1)*(F.shifted?1.15:1)*MOVES[intent()][1]*(S.khien?(F.sky?.96:.75):1)
 function fight(k){
- if(!F||!['a','s','p','g','f','d'].includes(k))return
+ if(!F||!['a','s','p','g','f','d','e','r'].includes(k))return
+ if(k==='e'&&F.dodged||k==='r'&&(!S.relic||F.cast))return
  const block=k==='g',move=intent(),parry=block&&move==='heavy'
  if((block&&F.blocked)||(k==='p'&&!S.i.phu&&!freeSeal())||(k==='s'&&!(F.focus>=3))||(k==='d'&&(!have('dt')||S.hp>=hpMax())))return
  F.focus??=0;F.turn??=0
@@ -40,11 +42,18 @@ function fight(k){
   if(S.si||R(1)<.75){log('Độn tẩu thành công. Giữ được mạng mới là đại đạo.');F=null;return}
   sign='Độn thuật bị chặn. '
  }
+ if(k==='r'){F.cast=true;d=force()*(1+.4*S.relic);sign='Thanh Lôi · ' }
+ if(k==='e'){F.dodged=true;bonus=1;sign='Né đòn · '}
  if(k==='d'){add('dt',-1);heal=hpMax()-S.hp}
  if(k==='a'){d=force()*(.9+R(.2));bonus=1}
- const cancelled=k==='p'&&way(4)&&move==='break';if(k==='p'){if(freeSeal())F.sealSpent=true;else S.i.phu--;if(cancelled)sign='Phù trận hóa giải Phá thủ! ';d=force()*3}
+ const cancelled=k==='e'||k==='p'&&way(4)&&move==='break';if(k==='p'){if(freeSeal())F.sealSpent=true;else S.i.phu--;if(cancelled)sign='Phù trận hóa giải Phá thủ! ';d=force()*(F.sky?1.65:3);if(F.sky){bonus=1;F.used=true}}
  if(k==='s'){F.focus=0;d=force()*swordRate();sign='Kiếm khí bộc phát! '}
  if(block){bonus=parry?2:1;if((F.heals||0)<healMax()&&move!=='break')heal=Math.min(hpMax()-S.hp,Math.ceil(hpMax()*(stance()==2?.12:.07)));if(heal)F.heals=(F.heals||0)+1;if(parry){S.counters=(S.counters||0)+1;d=force()*(.85+colony()*.4);sign=colony()?'Phản kích cùng Phệ Kim Trùng! ':'Phản kích! '}}
+ if(F.n==='Cực Âm lão tổ'){if(parry)F.sundered=true;else if(k==='a'&&!F.sundered)d*=.9}
+ if(tuned(1))d*=1.05
+ if(tuned(2)&&parry)heal=Math.min(hpMax()-S.hp,heal+Math.floor(hpMax()*.05))
+ if(tuned(4)&&k==='s')d*=1.12
+ if(F.sky&&S.tone&&EL[S.tone-1][0]===elements31[(S.sky.i+4)%5])d*=1.05
  if(move==='open'&&d){d*=1.5;sign+='Đánh trúng sơ hở! '}
  d=Math.floor(skyDamage(k,move,d,parry));F.hp-=d;F.focus=Math.min(3,F.focus+bonus);S.hp+=heal
  if(F.hp<=0){
@@ -56,16 +65,16 @@ function fight(k){
   else win(fallen.lured)
   F=null;return
  }
- skyResponse(k,move)
- const hit=cancelled?0:Math.floor(enemyPower()*(.9+R(.2))*(block?move==='break'?2.1:(parry?.1:.25):1)*(stance()===1?1.1:1))
+ if(!cancelled)skyResponse(k,move)
+ const hit=cancelled?0:Math.floor((tuned(5)?.95:1)*(k==='r'?.5:1)*enemyPower()*(.9+R(.2))*(block?move==='break'?2.1:(parry?.1:.25):1)*(stance()===1?1.1:1))
  S.hp-=hit
- if(move==='venom'&&!block){S.tox=Math.min(100,S.tox+5);sign+='Trúng độc +5. '}
+ if(move==='venom'&&!block&&!cancelled){if(F.n==='Mặc đại phu')F.hp=Math.min(F.max,F.hp+Math.ceil(.02*F.max));const n=tuned(3)?1:5;S.tox=Math.min(100,S.tox+n);sign+='Trúng độc +'+n+'. '}
  F.blocked=block;F.turn++
  if(F.boss&&!F.shifted&&F.hp<=F.max*.55){F.shifted=F.turn;sign+='Trùm vào giai đoạn 2, công +15%! '}
  log(sign+'Gây '+d+' • nhận '+hit+(heal?' • hồi '+heal:'')+' máu.')
  if(S.hp<=0){
   const loss=Math.ceil(S.stone*(F.elite?.15:.5))
-  if(F.sky)tab='map'
+  if(F.sky){S.stone-=Math.ceil(S.stone*.1);F=null;return injured(false)}
   S.hp=1;S.stone-=loss;F=null;if(!busy)auto=0
   log('Trọng thương! Mất '+loss+' linh thạch. Dưỡng thương 2 năm.');time(24)
  }

@@ -15,7 +15,8 @@ for(const seed of [1,2,3,4,5,6]){
  yes('skyDue()&&S.tox===8&&S.sky.i===1')
  run('setAuto()')
  let battles=new Set(),levels=new Set(),i=0
- for(;i<750&&run('!!S&&S.l<TOP');i++){
+ for(;i<1250&&run('!!S&&S.l<TOP');i++){
+  if(run('!F&&crossroads()&&!skyDue()'))run('destiny(1);draw()')
   timers[4000]()
   yes("S&&S.l<=TOP&&Number.isFinite(S.x+S.hp+S.stone+S.m)&&S.hp>0")
   levels.add(run('S.l'))
@@ -27,7 +28,7 @@ for(const seed of [1,2,3,4,5,6]){
   if(!run('auto')&&run('S.l<TOP'))run('setAuto()')
  }
  console.log(seed,i,run('[S.l,S.sky.i,S.sky.storms,S.log[0]]'),battles.size)
- yes('S.l===32&&S.sky.i===42&&S.sky.tokens===108&&!auto&&S.b.done===2')
+ yes('S.l===32&&S.sky.i===42&&S.sky.storms>=8&&S.sky.tokens===108&&!auto&&S.b.done===2')
  assert.equal(levels.size,11)
  assert.equal(battles.size,run("SKY.filter(r=>r[5]==='battle').length"))
  yes("unpackGame(JSON.stringify(S))[0].l===32")
@@ -43,9 +44,10 @@ for(const seed of [1,2,3,4,5,6]){
   assert(b,prefix);run(b[2])
  }
  click('Vượt giới')
+ run('while(shortage()){if(S.sky.med<kitNeeds()[2])skyRest();else travel(bestTrail())}pack();draw()')
  click('Hộ tống')
  assert(run("F.sky&&F.n==='Sa Trùng Thú'"))
- run("F=null;S.l=24;S.sky.i=10;S.x=need();S.hp=hpMax();S.pauseMajor=true;tab='map';up();draw()")
+ run("F=null;S.l=24;S.sky.i=10;S.sky.mark=11;S.sky.storms=1;S.x=need();S.hp=hpMax();S.pauseMajor=true;tab='map';up();draw()")
  assert(run('S.l===24&&missingRoots().length===4'))
  click('Tu hệ')
  assert(run('missingRoots().length===3'))
@@ -54,7 +56,7 @@ for(const seed of [1,2,3,4,5,6]){
  assert(run('!auto&&S.l===24&&missingRoots().length===0'))
  run("S.fail=8;draw()");click('Dùng Hắc Viêm Đan')
  assert(run('S.l===25&&S.sky.next-S.m===36000&&life()===Infinity'))
- run("S.m=S.sky.next;draw();skyAct(skyWave().answer);S=unpackGame(JSON.stringify(S))[0];skyAct(skyWave().answer)")
- assert(run('S.sky.storms===1&&!skyDue()'))
+ run("S.m=S.sky.next;S.sky.retry=1;draw();skyAct(skyWave().answer);S=unpackGame(JSON.stringify(S))[0];skyAct(skyWave().answer);if(skyDue())skyAct(skyWave().answer)")
+ assert(run('S.sky.storms===2&&!skyDue()'))
  console.log('Manual gates, Auto pause and 3000-year tribulation passed')
 }

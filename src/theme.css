@@ -84,3 +84,4 @@ nav button,.tools button{min-height:44px}
 .skyroute span{text-align:center;color:#aac2c7;font-size:12px;padding:6px 0;border-radius:8px;background:#142f39}
 .skyroute b{display:block;color:inherit}.skyroute .here{background:#efd18f;color:#132931;font-weight:bold}.skyroute .past{color:#8ce0cb}
 details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-panel] summary{cursor:pointer;color:#eccf95;line-height:1.55}details[data-panel][open] summary{margin-bottom:8px}details[data-panel="growth"]{font-size:13px;margin-top:6px}.combat details[data-panel="growth"]{display:none}
+.spirit svg{display:block;width:100%;border-radius:12px}.skchoice button:focus-visible{outline:2px solid #f2ce82}.skchoice small,.skbook,details{overflow-wrap:anywhere}.skchoice button{white-space:normal;max-width:100%}

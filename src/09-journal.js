@@ -17,7 +17,7 @@ function chronicle(){
 }
 function journalUI(){
  const done=Object.keys(S.earned).length
- return '<h2>Đạo ký</h2><small>'+done+' / '+JOURNAL.length+' dấu mốc · '+(S.counters||0)+' lần phản kích</small><progress aria-label="Đạo ký" max="'+JOURNAL.length+'" value="'+done+'"></progress>'+JOURNAL.map(([title,hint,,text],i)=>{
+ return '<h2>Đạo ký</h2><details data-panel="events"><summary>Nhật ký · 36 sự kiện gần nhất</summary>'+(S.pages||[]).map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>'+fateLedger()+'<small>'+done+' / '+JOURNAL.length+' dấu mốc · '+(S.counters||0)+' lần phản kích</small><progress aria-label="Đạo ký" max="'+JOURNAL.length+'" value="'+done+'"></progress>'+JOURNAL.map(([title,hint,,text],i)=>{
  const doneAt=S.earned[i]
  return '<div class="plot"><div class="spread"><b>'+(doneAt?'◆ ':'◇ ')+title+'</b><small>'+(doneAt?doneAt+' tuổi':'Chưa đạt')+'</small></div>'+hint+(doneAt?'<p class="lore">'+text+'</p>':'')+'</div>'
  }).join('')

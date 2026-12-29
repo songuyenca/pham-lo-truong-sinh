@@ -47,26 +47,27 @@ const SKY=[
 const upperRealm=l=>l>=32?'Phi thăng · Bắc Hàn Tiên Vực':l===31?'Đại Thừa kỳ':['Hóa Thần','Luyện Hư','Hợp Thể'][Math.floor((l-22)/3)]+' '+['sơ','trung','hậu'][(l-22)%3]+' kỳ'
 const skyOpen=()=>S.q>=13&&S.l>=22
 const skyRow=()=>SKY[S.sky?.i||0]
-const skyDue=()=>S.sky&&S.l<TOP&&S.m>=S.sky.next
+const skyDue=()=>S.sky&&S.l<TOP&&(S.m>=S.sky.next||S.sky.i>=S.sky.mark)
 const skyPeriod=()=>S.l<25?300:3000
-const skyGate=()=>skyOpen()&&S.sky&&!skyDue()&&skyRow()?.[5]==='gate'
+const skyGate=()=>skyOpen()&&S.sky&&S.sky.ready&&!S.sky.hurt&&!skyDue()&&skyRow()?.[5]==='gate'
 const skyMajor=()=>[24,27,30].includes(S.l)
-const skyChance=()=>Math.max(10,Math.min(100,(skyMajor()?58:85)+3*S.r+10*(S.fail||0)+Math.min(10,S.sky?.ward||0)-Math.ceil(.6*S.tox)))
+const skyChance=()=>skyGate()?odds33()[0]:0
 const skyStatus=()=>!skyOpen()?'Hoàn thành Nhân Giới':S.l>=TOP?'Đã tới Bắc Hàn Tiên Vực':skyDue()?'Thiên kiếp đã đến':skyRow()[1]
-const skyTime=()=>S.l>=TOP?'Đã phi thăng':!S.sky?'Chưa vượt giới':(S.l<25?'Tiểu':'Đại')+' thiên kiếp · '+Math.max(0,Math.ceil((S.sky.next-S.m)/12))+' năm nữa'
+const skyTime=()=>S.l>=TOP?'Đã phi thăng':!S.sky?'Chưa vượt giới':skyDue()?'Thiên kiếp đang tới':(S.l<25?'Tiểu':'Đại')+' thiên kiếp · '+Math.max(0,Math.ceil((S.sky.next-S.m)/12))+' năm'+(S.sky.mark===99?'':' hoặc sau '+(S.sky.mark-S.sky.i)+' chặng')
 function skyStart(){
  if(!skyOpen()||S.sky||F||E!=null)return
  S.sky={i:0,ward:0,edge:0,next:S.m+3600,storms:0,round:0,tokens:0,mode:1}
- skyPass()
+ migrateLeg(S.sky);skyPass()
 }
 function skyPass(){
  const s=S.sky,r=skyRow()
  if(!r)return
  const reward=250+s.i*45
- S.stone+=reward;s.i++;s.round=0
+ S.stone+=reward;s.i++;s.round=0;s.retry=s.cover=s.ready=s.med=s.herb=s.ore=s.pulse=s.learn=s.miss=0
+ if(s.i===30&&s.bao===1){s.flags=Math.min(3,s.flags+1);s.ward+=2;log('Bảo Hoa trợ trận · thêm một trận kỳ và hai hộ ấn.')}
  S.x=Math.min(need(),S.x+Math.floor(need()*.12))
  log('◆ '+r[1]+' · '+r[4]+' · +'+reward+' linh thạch')
- if(!busy){tab='map';view=''}
+ if(!busy){tab='map';view='';if(s.i===s.mark)recordPage('Thiên kiếp xuất hiện · sau chặng '+s.i)}
  if(s.i===SKY.length){
   S.l=TOP;S.x=0;S.hp=hpMax();S.tox=0;s.mode=0
   if(!busy)auto=0
@@ -76,6 +77,9 @@ function skyPass(){
 function skyRest(){
  const s=S.sky
  if(!s||F||E!=null||S.l>=TOP)return
+ if(s.hurt){s.hurt--;S.hp=s.hurt?Math.ceil(hpMax()*.55):hpMax();S.tox=Math.max(0,S.tox-15);log(s.hurt?'Đang điều tức · còn một lần.':'Đã hồi phục, có thể thử lại.');return time(12)}
+ if(skyDue()||skyRow()[5]==='trial'&&s.ready)return
+ if(!s.ready)s.med=Math.min(kitNeeds()[2],s.med+1)
  const gain=Math.ceil(need()*.23*Math.sqrt(ROOT[S.r][2])*(P().sp||1)*boost())
  S.training=(S.training||0)+12*(S.l<25?3:S.l<28?20:S.l<31?40:80);S.hp=hpMax();S.tox=Math.max(0,S.tox-15);S.x=Math.min(need(),S.x+gain)
  log('Vận công · hồi đầy khí huyết, thanh lọc tối đa 15 độc.')
@@ -85,8 +89,8 @@ function skyBreak(){
  if(!skyGate()||F||E!=null||unready()||S.x<need())return
  const s=S.sky
  if(R(100)>=skyChance()){
-  S.fail=(S.fail||0)+1;S.x=Math.floor(S.x*.6);S.tox=Math.min(100,S.tox+15);S.hp=Math.ceil(hpMax()*.6)
-  log('Phá quan thất bại · mất 40% tu vi, +15 độc, lần sau +10 điểm %.');time(120);return
+  S.fail=Math.min(8,(S.fail||0)+1);S.x=Math.floor(S.x*.6);S.tox=Math.min(100,S.tox+15);S.hp=Math.ceil(hpMax()*.6)
+  log('Phá quan thất bại · mất 40% tu vi, +15 độc, lần sau +7 điểm %.');time(120);return
  }
  S.l=skyRow()[6];S.hp=hpMax();S.fail=0;S.awake=1
  if(S.l===25)s.next=S.m+36000
@@ -97,30 +101,29 @@ const strikes31=['Thiên Cương Chi Phong','Ngũ sắc kiếp vân','Tử lôi'
 function skyWave(){
  const s=S.sky,storm=skyDue(),end=s.i===SKY.length-1&&!storm
  const count=storm?Math.min(6,2+s.storms):skyRow()[6],j=storm?s.wave||0:s.round
- const a=(s.i+2*j+s.storms)%5
+ const a=(s.i+[2,1,4,3][s.storms%4]*j+s.storms)%5
  return {storm,end,count,j,a,label:end?strikes31[j]:elements31[a]+' kiếp',answer:(a+4)%5}
 }
 function skyAct(k=0){
  const s=S.sky,r=skyRow()
- if(!skyOpen()||!s||!r||F||E!=null)return
+ if(!skyOpen()||!s||!r||F||E!=null||s.hurt||!skyDue()&&(!s.ready||crossroads()))return
  const [,,story,verb,item,mode,p]=r
  if(skyDue()||mode==='trial'){
   const w=skyWave()
   if(!Number.isInteger(k)||k<0||k>4)return
   if(k!==w.answer){
-   S.hp=Math.max(1,S.hp-Math.ceil(hpMax()*.22));S.x=Math.floor(S.x*.9);S.tox=Math.min(100,S.tox+8)
-   return log('Sai trận vị · −22% máu tối đa, −10% tu vi, +8 độc. Dùng '+elements31[w.answer]+' khắc '+elements31[w.a]+'.')
+   s.miss++;S.hp-=Math.ceil(hpMax()*.22);S.x=Math.floor(S.x*.9);S.tox=Math.min(100,S.tox+8)
+   if(s.miss>=3||S.hp<=0)return injured(true)
+   return log('Trận vị bất ổn. Hãy đọc lại dấu hiệu của kiếp vân.')
   }
-  if(w.storm){
-   s.wave=w.j+1
-   if(s.wave===w.count){s.wave=0;s.storms++;s.next+=skyPeriod()*12;return log('Thiên kiếp đã tan. Chu kỳ kế tiếp dài '+skyPeriod()+' năm.')}
-  }else if(++s.round===w.count)return skyPass()
+  if(w.j+1===w.count)return resolveWave(w)
+  if(w.storm)s.wave=w.j+1;else s.round++
   return log('Đã hóa giải '+w.label+' bằng '+elements31[k]+'.')
  }
  if(mode==='gate')return skyBreak()
  if(mode==='battle'){
   tab=({ 'Sa Trùng Thú':'son','Băng Sát Yêu Vương':'cam','Minh Lôi Thú':'hai','Ma thú Ma Kim':'cam','Nguyên Sát':'son','Tu La Thù':'cam','Cổ Thụ Tổ Linh':'son','Mã Lương':'hai' })[p]||'hu';if(!busy)view=''
-  const hp=Math.round(stagePower(S.l)[0]*(7+s.i*.24)),a=Math.round(stagePower(S.l)[1]*(.14+s.i*.001))
+  const hp=Math.round(stagePower(S.l)[0]*(11+s.i*.10)),a=stagePower(S.l)[1]*(.20-s.i*.001)*(0.78+R(.44))*({1:1.07,3:1.004,7:1.05,8:1.20,12:1.05,20:1.04,22:1.08,25:1.04,30:.96,35:1.01,37:.96}[s.i]||1)
   F={n:p,sky:1,boss:1,pattern:I(4),hp,max:hp,a,focus:Math.min(3,(marks()>=4?1:0)+(S.nextFocus||0))}
   S.nextFocus=0;return
  }
@@ -143,14 +146,24 @@ function skyAuto(){
  const s=S.sky,r=skyRow()
  if(!s)return skyStart()
  if(!r)return
- if(skyDue()||r[5]==='trial'){if(!busy&&S.pauseMajor&&s.i===SKY.length-1){auto=0;tab='map';view='';return log('Tự vượt phi thăng chi kiếp tại Bản đồ.')}return skyAct(skyWave().answer)}
+ if(s.hurt)return skyRest()
+ if(!skyDue()&&!s.ready){
+  if(s.med<kitNeeds()[2]&&(S.tox>=6||s.ore>=kitNeeds()[0]&&s.herb>=kitNeeds()[1]))return skyRest()
+  if(shortage())return travel(bestTrail())
+  return pack()
+ }
+ if(!skyDue()&&crossroads()){
+  if(busy)return destiny(1)
+  auto=0;tab='map';view='';return log('Nhân duyên quan trọng · hãy tự chọn.')
+ }
+ if(skyDue()||r[5]==='trial'){if(!busy&&S.pauseMajor&&s.i===SKY.length-1&&!skyDue()){auto=0;tab='map';view='';return log('Tự vượt phi thăng chi kiếp tại Bản đồ.')}return skyAct(skyWave().answer)}
  if(S.hp<hpMax()*.95||S.tox>15)return skyRest()
  if(r[5]==='gate'){
-  if(S.l===24&&missingRoots().length)return joinRoot(EL.indexOf(missingRoots()[0]),S.stone>=350)
+  if(S.l===24&&missingRoots().length)return joinRoot(EL.indexOf(missingRoots()[0]),false)
   if(S.x<need())return skyRest()
   if(!busy&&S.pauseMajor&&skyMajor()){auto=0;tab='map';view='';return log('Đã tới cửa '+realm(S.l+1)+'. Tự phá quan tại Bản đồ.')}
  }
- if(r[5]==='battle'&&S.i.phu<5&&shop('phu'))return
+
  skyAct(!r[5]&&s.edge<=s.ward?1:0)
 }
 function skyLoad(t,o,check){
@@ -159,6 +172,29 @@ function skyLoad(t,o,check){
  for(const [key,max] of Object.entries({i:SKY.length,roots:31,edge:50,ward:50,next:1e11,storms:1e7,round:5,wave:6,tokens:108,mode:1})){
   s[key]=o.sky[key]??0;check(s[key],max,key!=='next')
  }
+ if(o.sky.mark==null){
+  if(o.schema===33)throw Error('Thiếu mốc thiên kiếp')
+  migrateLeg(s,!!o.enc?.fight?.sky)
+ }
+ else{
+  for(const [k,v] of Object.entries({origin:42,cover:1,retry:1,mark:99,ore:10,herb:10,med:5,hurt:2,scars:3,miss:2,flags:3,rescue:1,bao:2,uyen:2,learn:5,pulse:30,useSeal:1,ready:1})){
+   s[k]=o.sky[k]??0;check(s[k],v,true)
+  }
+  if(![...stormMarks,99].includes(s.mark))throw Error('Mốc thiên kiếp không hợp lệ')
+ }
+ const used=EL.reduce((v,e,j)=>t.e.some(x=>x[0]===e[0])?v|1<<j:v,0)
+ if(s.i<10&&s.roots||used&s.roots||s.i>10&&(used|s.roots)!==31)throw Error('Ngũ hành không khớp')
+ if(s.i<39&&s.tokens||s.i===39&&![0,27,54,81].includes(s.tokens)||s.i>39&&s.tokens!==108)throw Error('Đạo bài không khớp')
+ check(s.next,1e11,true)
+ const pending=t.m>=s.next||s.i>=s.mark
+ const first=stormMarks.find(n=>n>=s.i)||99,next=stormMarks.find(n=>n>s.i)||99
+ if(s.origin>s.i||![first,next].includes(s.mark)||s.storms<stormMarks.filter(k=>k>s.origin&&k<s.mark).length||s.storms>7+Math.floor(t.m/3600)||s.wave&&!pending||s.i===42&&(s.wave||s.miss||s.hurt)||s.round&&!s.ready||s.miss&&!pending&&SKY[s.i]?.[5]!=='trial')throw Error('Dữ liệu thiên kiếp sai')
+ if(s.i<23&&s.bao||s.i<35&&s.uyen||s.ready&&(s.ore||s.herb||s.med))throw Error('Chuẩn bị sai')
+ if(s.i<42){
+  const k=SKY[s.i][5]
+  if(s.ore>6+s.i%3+(k==='battle'?2:0)||s.herb>6+(s.i+1)%3+(k==='trial'?2:0)||s.med>3+s.i%2+(k==='gate'?1:0))throw Error('Vật tư vượt yêu cầu')
+ }
+ if(s.next>t.m+(t.l<25?3600:36000)||s.cover&&!pending||s.i>23&&s.origin<=23&&!s.bao||s.i>35&&s.origin<=35&&!s.uyen)throw Error('Mốc truyện sai')
  const done=SKY.slice(0,s.i),lv=s.i===SKY.length?TOP:22+done.filter(r=>r[5]==='gate').length
  if(t.q!==13||!s.i||!s.next||t.l!==lv||s.round>=(SKY[s.i]?.[5]==='trial'?SKY[s.i][6]:1)||s.wave>=Math.min(6,2+s.storms))throw Error('Sai mốc Linh Giới')
 }
@@ -172,33 +208,38 @@ for(const [idx,r] of SKY.entries())if(r[5]==='battle'){
 const skyArc=i=>['Vượt giới','Phi Linh tộc','Lôi Minh đại lục','Nhân ma đại chiến','Ma Giới','Đại Thừa','Trảm tiên','Phi thăng'][[5,11,18,23,29,36,39,42].findIndex(n=>i<n)]||'Tiên Giới'
 function skyBook(){
  const i=S.sky?.i||0
- return '<details data-panel="sky" class="skbook"><summary>Hành trình và bảo vật · '+i+'/'+SKY.length+'</summary>'+SKY.map((r,j)=>'<div><small>'+r[0]+'</small> '+(j<i?'◆ ':j===i?'▶ ':'◇ ')+r[1]+(j<i?' · '+r[4]:'')+'</div>').join('')+'</details>'
+ return '<details data-panel="sky" class="skbook"><summary>◆ Xong · ▶ Hiện tại · ◇ Chưa mở · '+i+'/'+SKY.length+'</summary>'+SKY.map((r,j)=>'<div><small>'+r[0]+'</small> '+(j<i?'◆ ':j===i?'▶ ':'◇ ')+r[1]+(j<i?' · '+r[4]:' · '+r[3]+' → '+r[4])+'</div>').join('')+'</details>'
 }
 function skyPanel(){
  if(!skyOpen())return ''
  const s=S.sky,r=skyRow(),i=s?.i||0
- const head='<section class="sky"><small>LINH GIỚI　/　'+skyArc(i)+'　·　'+i+'/'+SKY.length+'</small><progress aria-label="Hành trình Linh Giới" max="'+SKY.length+'" value="'+i+'"></progress>'+skyRoute(i)
- if(!r)return head+'<h2>Bắc Hàn Tiên Vực</h2><p>Chương 2446 · Thanh kiếm gỗ gãy dưới đạo lôi bảy màu. Qua màn sáng, ngươi kịp nhìn thấy Nam Cung Uyển lần cuối. Giải Đạo Nhân và Phệ Kim Trùng Vương cùng ngươi vượt qua cánh cửa. Khi mở mắt, ngươi gặp Cao Thăng, người đầu tiên chào đón ngươi ở Tiên Giới.</p><p>Đạo hiệu '+esc(S.name)+' · '+Math.floor(16+S.m/12)+' tuổi · '+s.storms+' lần vượt kiếp định kỳ.</p><small>Đã hoàn thành nguyên tác. Vẫn có thể trở về các vùng cũ và tiếp tục nhiệm vụ tông môn.</small>'+skyBook()+'</section>'
+ const head='<section class="sky"><small>'+(demonLeg(i)?'MA GIỚI':'LINH GIỚI')+'　/　'+skyArc(i)+'　·　'+i+'/'+SKY.length+'</small><progress aria-label="Hành trình Linh Giới" max="'+SKY.length+'" value="'+i+'"></progress>'+skyRoute(i)
+ if(!r)return head+'<h2>Bắc Hàn Tiên Vực</h2><p>Chương 2446 · Thanh kiếm gỗ gãy dưới đạo lôi bảy màu. Qua màn sáng, ngươi kịp nhìn thấy Nam Cung Uyển lần cuối. Giải Đạo Nhân và Phệ Kim Trùng Vương cùng ngươi vượt qua cánh cửa. Khi mở mắt, ngươi gặp Cao Thăng, người đầu tiên chào đón ngươi ở Tiên Giới.</p><p>Đạo hiệu '+esc(S.name)+' · '+Math.floor(16+S.m/12)+' tuổi · '+s.storms+' lần vượt kiếp định kỳ.</p><small>Đã hoàn thành nguyên tác. Vẫn có thể trở về các vùng cũ và tiếp tục nhiệm vụ tông môn.</small>'+epilogue(s)+skyBook()+'</section>'
  const [ref,name,desc,verb,item,mode,p]=r
- const info='<h2>'+name+'</h2><small>Chương '+ref+' · '+item+'</small><p>'+desc+'</p>'
+ const info='<h2>Chặng '+(i+1)+' · '+name+'</h2><small>Chương '+ref+' · '+item+' · +'+(250+i*45)+' linh thạch</small><p>'+desc+'</p>'
  if(!s)return head+info+btn('Vượt giới · bắt đầu phần II','skyStart()',0,'g')+'<p>Giữ nhân vật và hành trang. Auto sẽ theo chính tuyến mới sau khi vượt giới.</p>'+skyBook()+'</section>'
  let actions=''
- if(skyDue()||mode==='trial'){
+ if(s.hurt)actions='<b>Trọng thương · vận công hồi phục '+s.hurt+' lần, mỗi lần 1 năm.</b>'
+ else if(!skyDue()&&!s.ready)actions=preparation()
+ else if(!skyDue()&&crossroads())actions=s.i===23?btn('Kết giao Bảo Hoa · nhận trận kỳ và 2 hộ ấn trước Minh Trùng Mẫu','destiny(1)')+btn('Tự lực · +1 kiếm thế ngay','destiny(2)'):btn('Cùng Uyển nhi kết tâm ấn · giảm 8 điểm % rủi ro kiếp mốc 41','destiny(1)')+btn('Hộ đảo · +1 hộ ấn ngay','destiny(2)')
+ else if(skyDue()||mode==='trial'){
   const w=skyWave()
-  actions='<h3>'+(w.storm?skyTime():verb)+' · '+(w.j+1)+'/'+w.count+'</h3><p>'+w.label+' · Chọn hành khắc <b>'+elements31[w.a]+'</b>.</p><small>Kim → Mộc → Thổ → Thủy → Hỏa → Kim. Hành đứng trước khắc hành đứng sau. Sai mất máu, tu vi và tăng độc.</small><div>'+elements31.map((e,j)=>btn(e,'skyAct('+j+')')).join('')+'</div>'
+  actions=(w.storm?btn('Kết giới · 1 hộ ấn, giảm 10 điểm % nguy cơ vỡ trận','guardStorm()',!s.ward||s.cover||!riskSky()):'')+'<h3>'+(w.storm?skyTime():verb)+' · '+(w.j+1)+'/'+w.count+'</h3><p>'+w.label+' · Chọn hành khắc <b>'+elements31[w.a]+'</b>.</p>'+skyHints(w)+'<div>'+elements31.map((e,j)=>btn(e,'skyAct('+j+')')).join('')+'</div>'
  }else if(mode==='gate'){
-  actions=(S.l===24?rootPanel():'')+'<h3>'+realm()+' → '+realm(p)+'</h3>'+btn(verb+' · '+skyChance()+'%','skyBreak()',!!unready()||S.x<need(),'g')+'<p>'+(unready()||(S.x<need()?'Cần đầy tu vi.':'Đã đủ điều kiện.'))+' Thất bại mất 10 năm, 40% tu vi, tăng 15 độc và cộng 10 điểm % cho lần tới.</p>'
+  actions=rateText()+(S.l===24?rootPanel():'')+'<h3>'+realm()+' → '+realm(p)+'</h3>'+btn(verb+' · '+skyChance()+'%','skyBreak()',!!unready()||S.x<need(),'g')+'<p>'+(unready()||(S.x<need()?'Cần đầy tu vi.':'Đã đủ điều kiện.'))+' Thất bại mất 10 năm, 40% tu vi, tăng 15 độc và cộng 7 điểm % cho lần tới.</p>'
  }else if(mode==='tokens'){
   actions='<p>Đạo bài '+s.tokens+'/108</p>'+btn('Đấu đài +27 · 1 năm','skyAct()')+btn('Dùng 2 hộ ấn · +54','skyAct(1)',s.ward<2)
  }else if(!mode){
   actions=btn(verb+' · +1 hộ ấn','skyAct()',0,'g')+btn('Mạo hiểm · +1 kiếm thế, +8 độc','skyAct(1)')
  }else actions=btn(verb+(mode==='battle'?' · '+p:''),'skyAct()',0,'g')
- return head+(skyDue()?'':info)+'<div class="skchoice">'+actions+'</div><small>Hộ ấn '+s.ward+' · giảm '+Math.min(30,s.ward*3)+'% sát thương, +'+Math.min(10,s.ward)+' điểm % phá quan<br>Kiếm thế '+s.edge+' · +'+s.edge*5+'% công ở Linh Giới</small><div>'+btn('Vận công '+(S.l<25?3:S.l<28?20:S.l<31?40:80)+' năm · hồi máu, −15 độc','skyRest()',S.hp>=hpMax()&&!S.tox&&S.x>=need())+btn('Auto ưu tiên '+(s.mode?'Linh Giới':'tông môn')+' ⇄','S.sky.mode=1-S.sky.mode')+'</div>'+skyBook()+'</section>'
+ return head+(skyDue()?'':info)+(mode==='battle'&&!skyDue()?toneUI():'')+'<div class="skchoice">'+actions+'</div><small>Hộ ấn '+s.ward+' · giảm '+Math.min(30,s.ward*3)+'% sát thương, +'+Math.min(10,s.ward)+' điểm % phá quan<br>Kiếm thế '+s.edge+' · +'+s.edge*5+'% công ở Linh Giới</small><div>'+btn(s.hurt?'Dưỡng thương · 1 năm':'Vận công '+(S.l<25?3:S.l<28?20:S.l<31?40:80)+' năm · hồi máu, −15 độc','skyRest()',!s.hurt&&(skyDue()||mode==='trial'&&s.ready||S.hp>=hpMax()&&!S.tox&&S.x>=need()&&(s.ready||s.med>=kitNeeds()[2])))+btn('Auto ưu tiên '+(s.mode?'Linh Giới':'tông môn')+' ⇄','S.sky.mode=1-S.sky.mode')+'</div>'+skyShop()+skyBook()+'</section>'
 }
 JOURNAL.push(...[[25,'Ngũ hành hợp nhất'],[28,'Linh vân Húc Nhật'],[31,'Tam dương quán thể'],[32,'Cửa Tiên Giới']].map(([l,n])=>[n,'Đạt mốc '+realm(l),()=>S.l>=l,'Ghi tại chương '+({25:1467,28:1700,31:2186,32:2446})[l]+'.']))
 
 // Tactical rules unique to spirit-world battles. No extra random draws on redraw.
 const skyTraits={
+ 'Sa Trùng Thú':'Vùi cát · đòn thường giảm 25% khi giáp còn nguyên. Phản kích để phá.',
+ 'Ma thú Ma Kim':'Ma giáp · chém lúc lộ sơ hở để khóa hồi phục khi địch dùng độc.',
  'Ảnh tộc':'Ẩn hình · đòn thường chỉ gây 60% khi địch chưa lộ sơ hở. Dùng phù hoặc phản kích.',
  'Băng Sát Yêu Vương':'Băng giáp · Thủ đúng trọng kích để phá giáp. Trước đó địch giảm 25% sát thương.',
  'Minh Lôi Thú':'Dẫn lôi · Lôi Tiêu Phù chỉ gây nửa sát thương. Phản kích gây gấp đôi.',
@@ -209,10 +250,12 @@ const skyTraits={
  'Minh Trùng Mẫu':'Trùng sinh · hồi 4% máu sau mỗi đòn thường ở giai đoạn hai. Dùng kiếm quyết để kết liễu.',
  'Tu La Thù':'Tơ thời gian · khi trúng độc, mất toàn bộ kiếm ý.',
  'Cổ Thụ Tổ Linh':'Rễ cây · hồi 3% máu sau mỗi lượt bạn dùng phù.',
- 'Mã Lương':'Tiên vực · giai đoạn hai kháng 65% sát thương cho tới khi bị Kiếm quyết phá vực.'
+ 'Mã Lương':'Tiên vực · giai đoạn hai kháng 65% sát thương giảm còn 45% nếu có Canh Tinh, cho tới khi bị Kiếm quyết, phù hoặc Thanh Lôi phá vực.'
 }
 function skyDamage(k,move,d,parry){
  if(!F.sky)return d
+ if(F.n==='Sa Trùng Thú'&&parry||F.n==='Ma thú Ma Kim'&&move==='open'&&d)F.sundered=true
+ if(F.n==='Sa Trùng Thú'&&!F.sundered&&k==='a')d*=.75
  if(F.n==='Ảnh tộc'&&k==='a'&&move!=='open')d*=.6
  if(F.n==='Băng Sát Yêu Vương'&&!F.sundered){
   if(parry)F.sundered=true
@@ -222,8 +265,8 @@ function skyDamage(k,move,d,parry){
  if(F.n==='Phân thân thánh tổ'&&move==='open')d*=1.5
  if(F.n==='Tâm ma')d*=1-Math.min(.4,S.tox/100)
  if(F.n==='Mã Lương'&&F.shifted&&!F.sundered){
-  if(k==='s')F.sundered=true
-  else d*=.35
+  if(k==='s'||k==='r'||k==='p')F.sundered=true
+  else d*=S.canh?.55:.35
  }
  return d
 }
@@ -233,7 +276,7 @@ function skyResponse(k,move){
   if(F.n==='Tu La Thù')F.focus=0
   if(F.n==='Ma tôn công thành')F.focus=Math.max(0,F.focus-1)
  }
- const rate=F.n==='Minh Trùng Mẫu'&&F.shifted&&k==='a'?.04:F.n==='Cổ Thụ Tổ Linh'&&k==='p'?.03:0
+ const rate=F.n==='Ma thú Ma Kim'&&!F.sundered&&move==='venom'?.04:F.n==='Minh Trùng Mẫu'&&F.shifted&&k==='a'?.04:F.n==='Cổ Thụ Tổ Linh'&&k==='p'?.03:0
  if(rate)F.hp=Math.min(F.max,F.hp+Math.floor(F.max*rate))
 }
 function missingRoots(){

@@ -33,6 +33,7 @@ tales.forEach(([story,good,bad],i)=>EV.push([story,[
  ['Chính · '+good,()=>bindFate(i,1)],['Tà · '+bad+' (+80 linh thạch)',()=>bindFate(i,-1)]
 ]]))
 function bindFate(i,side){
+ if(S.fates?.[i]||!tales[i]||![1,-1].includes(side))return 'Duyên này đã định.'
  S.fates??=[];S.fates[i]=side
  if(side<0)S.stone+=80
  return (side>0?'Kết thiện duyên.':'Nhận 80 linh thạch, kết oán.')+' Lần sau trở lại vùng này sẽ rõ nhân quả.'
@@ -55,26 +56,28 @@ function resolveFate(){
   if(i%3===1){S.hp=Math.ceil(S.hp*.65);result='mất 35% máu hiện có'}
   if(i%3===2){S.tox=Math.min(100,S.tox+30);result='+30 đan độc'}
  }
- log(tales[i][good?3:4]+' · '+result+'.');return true
+ const o=S.npc?.[i]
+ if(o&&!o.dead){o.bond=Math.max(-3,Math.min(3,(o.bond||0)+(good?1:-1)));note(o,good?'Gặp lại ân nhân':'Tranh cơ duyên với cố nhân')}
+ log('Nhân quả · '+NAMES[i]+' · '+tales[i][good?3:4]+' · '+result+'.');return true
 }
 function regionEvent(){
  const ids=tales.map((_,i)=>i).filter(i=>zones[Math.floor(i/3)]===tab&&!S.fates?.[i])
  return ids.length&&R(1)<.8?5+ids[I(ids.length)]:I(5)
 }
-const forging=[['Phôi trúc',3,0,50],['Lôi văn',6,1,180],['Thanh Lôi Kiếm',10,3,480]]
+const forging=[['Phôi trúc',3,0,50,'tk'],['Lôi văn',6,1,180,'phu'],['Thanh Lôi Kiếm',10,3,480,'tl']]
 function forgeReady(){
  const r=forging[S.relic||0]
- return r&&!F&&E==null&&(S.ore||0)>=r[1]&&S.c.core>=r[2]&&S.stone>=r[3]
+ return r&&!F&&E==null&&(S.ore||0)>=r[1]&&S.c.core>=r[2]&&S.stone>=r[3]&&have(r[4])>=1
 }
 function forge(){
  if(!forgeReady())return
- const [,ore,core,cost]=forging[S.relic||0]
- S.stone-=cost;S.ore-=ore;S.c.core-=core;S.relic=(S.relic||0)+1
- log('Bản mệnh · '+forging[S.relic-1][0]+' tăng công '+S.relic*10+'%.')
+ const [,ore,core,cost,k]=forging[S.relic||0]
+ add(k,-1);S.stone-=cost;S.ore-=ore;S.c.core-=core;S.relic=(S.relic||0)+1
+ log('Bản mệnh · '+forging[S.relic-1][0]+' · mở Thanh Lôi, giảm nửa đòn khi kích hoạt.')
 }
 function forgeUI(){
  const l=S.relic||0,r=forging[l]
- return '<h3>Pháp bảo bản mệnh · '+(l?forging[l-1][0]:'Chưa rèn')+'</h3><div class="intent">Bậc '+l+'/3 · Công +'+l*10+'%<br><small>Linh khoáng ×'+(S.ore||0)+' · Nội đan ×'+S.c.core+' · Mỗi trận thường thắng nhận 1 quặng.</small><br>'+(r?btn('Rèn '+r[0],'forge()',!forgeReady(),'g')+'<br>'+r[1]+' quặng · '+r[2]+' nội đan · '+r[3]+' linh thạch':'Đã viên mãn')+'</div>'
+ return '<h3>Pháp bảo bản mệnh · '+(l?forging[l-1][0]:'Chưa rèn')+'</h3><div class="intent">Bậc '+l+'/3 · Công +'+l*10+'% ở Nhân Giới · +'+l+'% tại Linh Giới. Mỗi bậc giảm 2 điểm % vỡ trận. Thanh Lôi dùng một lần mỗi trận.<br><small>Linh khoáng ×'+(S.ore||0)+' · Nội đan ×'+S.c.core+' · Mỗi trận thường thắng nhận 1 quặng.</small><br>'+(r?btn('Rèn '+r[0],'forge()',!forgeReady(),'g')+'<br>'+r[1]+' quặng · '+r[2]+' nội đan · '+r[3]+' linh thạch · 1 '+IT[r[4]][0]+' (có '+have(r[4])+')':'Đã viên mãn')+'</div>'
 }
 
 function variantTint(){

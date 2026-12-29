@@ -1,15 +1,25 @@
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';S=DB[name];who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
+function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';S=DB[name];migrateLeg(S.sky,!!S.enc?.fight?.sky);who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
 function login(){const t=$('who').value.trim();if(!t||['__proto__','constructor','prototype'].includes(t)||t.length>20)return;if(Object.prototype.hasOwnProperty.call(DB,t))enter(t);else{who=t;resumeRoll()}}
 function logout(){auto=0;view='';save();S=null;who='';roll=null;F=E=null;tab='map'}
 function remove(i){const k=Object.keys(DB)[i];if(confirm('Xóa vĩnh viễn nhân vật '+k+'?')){delete DB[k];store()}}
 function loginView(){return btn('Nạp bản lưu',"$('restore').click()")+btn('Xuất bản lưu','backupGame()',!Object.keys(DB).length)+btn('📖 Hướng dẫn chung',"view=view?'':'help'")+(view?'<div class="card">'+GUIDE+'</div>':'')+`<div class="card" style="text-align:center"><h2>Đạo hữu, xin dừng bước</h2><input id="who" enterkeyhint="go" autocorrect="off" autocomplete="off" maxlength="20" placeholder="Tên nhân vật" onkeydown="if(event.key=='Enter'){login();draw()}"> ${btn('Vào game','login()',0,'g')}<p><small>Nhập đạo hiệu mới hoặc chọn nhân vật đã lưu trên máy.</small></p></div>`+Object.keys(DB).map((k,i)=>{const c=DB[k];return `<div class="card"><b>${esc(k)}</b> · ${realm(c.l)}<br><small>Chương ${Math.min(c.q+1,Q.length)}/${Q.length}${c.q>=Q.length?' (Nhân Giới hoàn tất, '+c.bn+' nhiệm vụ tông môn) · Linh Giới '+(c.sky?.i||0)+'/'+SKY.length+'':''} · Tuổi ${16+c.m/12|0} · ${money(c.stone)}${c.at?' · chơi lần cuối '+new Date(c.at).toLocaleString('vi-VN'):''}</small><br>${btn(c.dead?'Chuyển sinh':'Tiếp tục',`enter(Object.keys(DB)[${i}])`,0,'g')}${btn('Xóa',`remove(${i})`)}</div>`}).join('')}
-const log=t=>{S.log.unshift(t);S.log.length=Math.min(S.log.length,7)};
+function recordPage(t){
+ if(busy||!S||S.bot)return
+ S.pages??=[];S.pages.unshift(Math.floor(S.m/12)+16+' tuổi · '+t);S.pages.length=Math.min(36,S.pages.length)
+}
+const log=t=>{if(/Đột phá|Phá quan|thất bại|Đan thành|Nổ lò|Kết liễu|cơ duyên|kiếp|nhân quả|bại trận|◆ |Bại trận|chuyển sinh/i.test(t))recordPage(t);S.log.unshift(t);S.log.length=Math.min(S.log.length,7)};
 const realm=(l=S.l)=>l<13?'Luyện Khí tầng '+(l+1):l<19?(l<16?'Trúc Cơ ':'Kết Đan ')+['sơ','trung','hậu'][(l-13)%3]+' kỳ':l<22?'Nguyên Anh '+['sơ','trung','hậu'][l-19]+' kỳ':upperRealm(l);
-const need=()=>S.l>=22?8500+(S.l-22)*3500:S.l<13?40+S.l*15:S.l<16?500+(S.l-13)*250:S.l<19?1400+(S.l-16)*600:4000+(S.l-19)*1500;
+const needAt=l=>l>=22?8500+(l-22)*3500:l<13?40+l*15:l<16?500+(l-13)*250:l<19?1400+(l-16)*600:4000+(l-19)*1500;
+const need=()=>needAt(S.l)
 const life=()=>S.l>=25?Infinity:(S.l<13?100:S.l<16?200:S.l<19?500:S.l<22?1000:2000)+(S.bonus||0);
 const hpMax=()=>rawStats(S.l)[1], atk=()=>rawStats(S.l)[0];
-function time(m){S.m+=m;S.lu=Math.min(3,S.lu+m/6);S.plot.forEach(p=>p&&(p.age+=m/12));
+function time(m){
+ const warned=S.sky&&S.l<TOP&&!skyDue()
+ S.m+=m
+ if(warned&&skyDue())log('Thiên kiếp xuất hiện · trở về Bản đồ.')
+ else if(warned&&S.sky.next-S.m<=m&&S.sky.next-S.m>0)log('Kiếp vân kéo tới · còn '+Math.ceil((S.sky.next-S.m)/12)+' năm.')
+ S.lu=Math.min(3,S.lu+m/6);S.plot.forEach(p=>p&&(p.age+=m/12));
  if(16+S.m/12>=life()){if(S.bot){S.dead=1;return}auto=0;S.dead=1;S.enc=null;log('Thọ nguyên đã cạn. Có thể chuyển sinh ở màn hình đầu.');DB[S.name]=S;store();alert('Thọ nguyên đã cạn. Kiếp này dừng tại '+realm()+'. Hồ sơ vẫn được lưu.');S=null;who='';roll=null;F=E=null;tab='map'}}
 
 /* NHIỆM VỤ: [tên, lời dẫn, điều kiện, linh thạch, boss?] */

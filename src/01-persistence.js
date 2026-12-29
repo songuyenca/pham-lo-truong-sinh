@@ -13,14 +13,14 @@ try{
 }catch{storageBlocked=true;DB=Object.create(null);syncLabel('Không đọc được bộ nhớ • xuất JSON',true)}
 function save(){
  if(!S||busy)return
- S.at=Date.now();S.enc=F||E!=null?{fight:F,event:E,area:tab}:null
+ S.schema=33;S.at=Date.now();S.enc=F||E!=null?{fight:F,event:E,area:tab}:null
  DB[S.name]=S;store()
 }
 function backupGame(){
  if(S)save()
  const entries=S?[S]:Object.values(DB)
  if(!entries.length)return
- const url=URL.createObjectURL(new Blob([JSON.stringify({game:'PLTS',v:32,entries})],{type:'application/json'}))
+ const url=URL.createObjectURL(new Blob([JSON.stringify({game:'PLTS',v:33,entries})],{type:'application/json'}))
  const link=document.createElement('a');link.href=url;link.download='PLTS-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 function unpackGame(raw,bot=false){
@@ -29,7 +29,7 @@ function unpackGame(raw,bot=false){
  const list=data.game==='PLTS'&&Array.isArray(data.entries)?data.entries:typeof data.name==='string'?[data]:Object.values(data)
  if(!list.length||list.length>100)throw Error('Số hồ sơ không hợp lệ')
  const check=(x,max=1e10,int=false)=>{if(!Number.isFinite(x)||x<0||x>max||int&&!Number.isInteger(x))throw Error('Chỉ số ngoài phạm vi')}
- const table=(a,keys)=>{if(!a||typeof a!=='object'||Array.isArray(a))throw Error('Thiếu dữ liệu');let obj={};for(let k of keys){check(a[k]??0);obj[k]=a[k]??0}return obj}
+ const table=(a,keys)=>{if(!a||typeof a!=='object'||Array.isArray(a))throw Error('Thiếu dữ liệu');let obj={};for(let k of keys){check(a[k]??0,1e7,k!=='a');obj[k]=a[k]??0}return obj}
  const validSeeds=[...MAIN,'Cửu Khúc Linh Sâm']
  return list.map(o=>{
   if(typeof o?.name!=='string'||!o.name.trim()||o.name.length>20||['__proto__','constructor','prototype'].includes(o.name))throw Error('Tên không hợp lệ')
@@ -42,7 +42,24 @@ function unpackGame(raw,bot=false){
   for(const k of ['way','training','doses','visitAt']){check(o[k]??0,k==='way'?5:1e10,k==='way');t[k]=o[k]??0}
   t.legacy=Array.isArray(o.legacy)?[...new Set(o.legacy.filter(k=>Number.isInteger(k)&&k>=1&&k<=5))]:[]
   if(!bot&&Array.isArray(o.npc)&&o.npc.length===NAMES.length)t.npc=o.npc.map(readRival)
+  if(!o.schema&&data.v!==33&&Number.isInteger(t.fail)&&t.fail>8&&t.fail<=20)t.fail=8
+  const floor=[0,0,0,0,3,7,7,13,13,16,16,19,21,22]
+  if(t.l<floor[t.q])throw Error('Nhiệm vụ vượt cảnh giới')
+  for(const [k,max] of Object.entries({stone:1e9,tox:100,bn:1e7,bonus:1e7,fail:8,wins:1e8,dry:1e6,noCore:1e6,rebirth:1e6,doses:1e7,sea:1e8,training:1e10,visitAt:1e10,hp:1e7,m:1e10})){
+   check(t[k]??0,max,true)
+  }
+  check(t.x,needAt(t.l)+.001)
+  if(t.hp>Math.max(1000,stagePower(t.l)[1]*2))throw Error('Khí huyết vượt ngưỡng')
+  if(o.e!=null&&(!Array.isArray(o.e)||e.length!==o.e.length||new Set(e.map(v=>v[0])).size!==e.length||e.length>ROOT[t.r][4]))throw Error('Linh căn không hợp lệ')
+  t.kiln=o.kiln??0;check(t.kiln,1,true)
+  t.tone=o.tone??0;check(t.tone,5,true)
+  t.tips=o.tips??0;check(t.tips,255,true)
+  t.paid=o.paid??0;check(t.paid,4095,true)
+  t.pages=Array.isArray(o.pages)?o.pages.filter(v=>typeof v==='string').slice(0,36).map(v=>v.slice(0,240)):[]
+  if(o.bond!=null&&(!Number.isInteger(o.bond)||Math.abs(o.bond)>3))throw Error('Quan hệ sai')
+  if(o.nextFind!=null)check(o.nextFind,1e11,true)
   check(t.lu,3.0001);check(t.marks||0,10000,true);check(t.chests||0,20000,true)
+  for(const k of ['sword','khien','canh','si','ma','lo','dead','favor','awake','firstPill','repaid','pauseMajor'])if(o[k]!=null&&![0,1,false,true].includes(o[k]))throw Error('Cờ vật phẩm không hợp lệ')
   t.g=o.g==='nu'?'nu':'nam';t.path=[0,1,2,3].includes(o.path)?o.path:0
   for(const k of ['sword','khien','canh','si','ma','lo','dead','favor','awake'])t[k]=o[k]?1:0
   t.counters=o.counters??0;check(t.counters,1e9,true)
@@ -57,30 +74,48 @@ function unpackGame(raw,bot=false){
   for(const [key,max] of Object.entries({relic:3,ore:1e8,rivalTime:1e14,rivalMonths:1e7})){
    if(o[key]!=null){check(o[key],max,true);t[key]=o[key]}
   }
-  t.fates=Array.isArray(o.fates)?o.fates.slice(0,12).map(x=>[-2,-1,1,2].includes(x)?x:0):[]
+  if(o.fates!=null&&(!Array.isArray(o.fates)||o.fates.length>12||o.fates.some(x=>x!=null&&![0,1,2,-1,-2].includes(x))))throw Error('Sai nhân quả')
+  t.fates=(o.fates||[]).map(x=>x||0)
+  for(let j=0;j<12;j++)if((t.paid>>j&1)&&t.fates[j]!==-2)throw Error('Nợ không khớp')
   t.nextFocus=o.nextFocus===3?3:0
   t.i=table(o.i,Object.keys(t.i));t.c=table(o.c,Object.keys(t.c));check(t.c.main,3,true)
   t.inv=table(o.inv||{},['hl','dt','tl','tho']);t.master=table(o.master||{},Object.keys(REC));t.pity=table(o.pity||{},Object.keys(REC))
+  for(const k of Object.keys(REC)){
+   if(t.pity[k]>t.master[k]||t.pity[k]>5)throw Error('Nổ lò không khớp')
+   if(t.pity[k]>4){if(data.v===33||o.schema===33)throw Error('Quá giới hạn trợ lực');t.pity[k]=4}
+  }
+  t.schema=33
   t.firstPill=!!(o.firstPill??(o.c.brew>0))
   if(!Array.isArray(o.seed)||!Array.isArray(o.plot)||o.plot.length!==3)throw Error('Dược viên không hợp lệ')
-  t.seed=o.seed.filter(x=>validSeeds.includes(x))
+  if(o.seed.length>5000||o.seed.some(x=>!validSeeds.includes(x)))throw Error('Mầm không hợp lệ');t.seed=o.seed.slice()
   t.plot=o.plot.map(p=>{if(!p)return null;if(![...validSeeds,'Linh thảo'].includes(p.n))throw Error('Cây không hợp lệ');check(p.age);return {n:p.n,age:p.age}})
   if(o.b&&['son','cam','hai','hu'].includes(o.b.p)){t.b={p:o.b.p,...table(o.b,['done','k','r'])}}
-  for(let [k,v] of Object.entries(o.got||{}))if(/^\d+/.test(k)&&k.length<55&&Number.isFinite(v))t.got[k]=v
+  if(o.b&&(!t.b||t.q!==13||!t.b.k||t.b.k>1000||t.b.r>1e6))throw Error('Nhiệm vụ tông môn sai')
+  for(let [k,v] of Object.entries(o.got||{})){check(v,5,true);if(/^\d+/.test(k)&&k.length<55)t.got[k]=v}
   t.log=Array.isArray(o.log)?o.log.filter(x=>typeof x==='string').slice(0,7).map(x=>x.slice(0,260)):[]
   skyLoad(t,o,check)
+  if(t.tone&&!hasElement(t,t.tone-1))throw Error('Hệ chưa mở')
+  if(t.fail&&t.l<22&&!MAJ[t.l])throw Error('Trợ lực sai cảnh giới')
+  if(t.fail&&t.l>=22&&SKY[t.sky?.i]?.[5]!=='gate')throw Error('Trợ lực sai chặng')
   const a=o.enc
+  if(a?.fight&&(!['son','cam','hai','hu','dong'].includes(a.area)||!Object.hasOwn(MOB,a.fight.n)))throw Error('Trận đấu không xác định')
+  if(a?.event!=null&&(!Number.isInteger(a.event)||!EV[a.event]||a.fight||a.event>=5&&t.fates[a.event-5]))throw Error('Kỳ ngộ sai')
   if(a&&['son','cam','hai','hu','dong'].includes(a.area)){
    if(a.fight&&Object.prototype.hasOwnProperty.call(MOB,a.fight.n)){
     const f=a.fight
-    if(f.sky?(!f.boss||f.elite||SKY[t.sky?.i]?.[6]!==f.n):f.boss&&!Q[t.q]?.[4])throw Error('Trận đấu không khớp')
+    if(!f.sky&&!f.boss&&!f.elite&&!f.lured&&![PLACE[a.area]?.[4],...(SPECIES[a.area]||[])].includes(f.n))throw Error('Sai vùng quái')
+    if(f.lured&&(a.area!=='hai'||t.l<13))throw Error('Sai mồi dẫn')
+    if(f.sky?(!f.boss||f.elite||SKY[t.sky?.i]?.[6]!==f.n):f.boss&&Q[t.q]?.[4]?.[0]!==f.n)throw Error('Trận đấu không khớp')
     t.enc={area:a.area,fight:{n:f.n,...table(f,['hp','max','a','turn','focus']),blocked:!!f.blocked,elite:!!f.elite,calm:!!f.calm,boss:!!f.boss,lured:!!f.lured}}
     const battle=t.enc.fight
-    if(f.sky){battle.sky=1;battle.sundered=!!f.sundered;battle.pattern=0}
+    if(!battle.hp||battle.hp>battle.max||!battle.a||f.sky&&(!t.sky.ready||t.sky.hurt||t.sky.i>=t.sky.mark||t.m>=t.sky.next))throw Error('Trạng thái chiến đấu sai')
+    battle.sundered=!!f.sundered;battle.dodged=!!f.dodged;battle.cast=!!f.cast
+    if(f.sky){battle.sky=1;battle.used=!!f.used}
     check(battle.focus,3,true);check(battle.turn,1e9,true)
     battle.sealSpent=!!f.sealSpent;battle.primed=!!f.primed
     battle.heals=Math.min(t.way===3?3:2,Math.floor(f.heals||0));check(battle.heals,3,true)
-    if(Number.isInteger(f.pattern)&&f.pattern>=0&&f.pattern<4)battle.pattern=f.pattern
+    if(f.pattern!=null)check(f.pattern,3,true)
+    if(f.sky||f.pattern!=null)battle.pattern=Number.isInteger(f.pattern)&&f.pattern>=0&&f.pattern<4?f.pattern:0
     battle.shifted=Number.isInteger(f.shifted)&&f.shifted>0&&f.shifted<=battle.turn?f.shifted:0
    }else if(Number.isInteger(a.event)&&EV[a.event])t.enc={area:a.area,event:a.event}
   }
@@ -100,6 +135,7 @@ async function restoreGame(input){
    t.name=name;copy[name]=t
   }
   if(!confirm('Nạp '+rows.length+' hồ sơ? Tên trùng được thêm số. Giữ hành trình đồng đạo nếu bản lưu có dữ liệu.'))return
-  DB=copy;store();draw()
+  if(storageBlocked)throw Error('Bộ nhớ máy bị khóa')
+  localStorage.setItem(DBKEY,JSON.stringify(copy));DB=copy;draw()
  }catch(e){alert('Không thể nạp. Hãy chọn JSON sao lưu của game. '+e.message)}
 }

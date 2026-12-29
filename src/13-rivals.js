@@ -2,7 +2,7 @@ const Q_LV={3:3,9:16};
 /* 12 đối thủ do máy điều khiển, tiến theo thời gian của người chơi */
 const NAMES=['Lý Thanh Vân','Trần Mặc','Hạ Tiểu Nhu','Vương Lâm Phong','Đổng Như Yên','Phương Bất Bại','Lâm Tịch','Tô Vãn','Cố Trường An','Mộ Dung Tuyết','Diệp Khinh Chu','Hàn Thiết Sơn'];
 const fresh=(name,r,p,e)=>({name,r,p,e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],inv:{},got:{},i:{tk:0,tc:0,ht:0,ka:0,htd:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:[]});
-function asBot(o,fn){const save0=[S,F,E,tab,stall];S=o;F=o.F||null;E=o.E??null;tab=o.area||'dong';busy=1;try{fn()}finally{startFight();o.F=F;o.E=E;o.area=tab;[S,F,E,tab,stall]=save0;busy=0}}
+function asBot(o,fn){const save0=[S,F,E,tab,stall];S=o;migrateLeg(S.sky,!!o.F?.sky);F=o.F||null;E=o.E??null;tab=o.area||'dong';busy=1;try{fn()}finally{startFight();o.F=F;o.E=E;o.area=tab;[S,F,E,tab,stall]=save0;busy=0}}
 function rivals(){S.npc??=NAMES.map((n,i)=>{const g=gen(),o=Object.assign(fresh(n,g.r,i,g.e),{bot:1});o.hp=60*(PER[i][2].hp||1)|0;return o});
  const stamp=Date.now(),base=S.rivalTime??S.t??S.at??stamp
  const hours=Math.min(12,Math.max(0,Math.floor((stamp-base)/3600000)))
@@ -17,13 +17,17 @@ function note(o,event){
 }
 function recordRival(o,old){
  if(o.l>=7&&!o.sect){o.sect=sects[o.p%sects.length];note(o,o.sect==='Tán tu'?'Chọn đời tán tu':'Bái nhập '+o.sect)}
- if(o.l>old&&o.l>=13)note(o,'Đột phá '+realm(o.l))
- if(o.dead){note(o,'Thọ nguyên đã cạn');return}
+ if(o.l>old&&o.l>=13){note(o,'Đột phá '+realm(o.l));if([13,16,19,22,25,28,31,32].includes(o.l))recordPage(o.name+' · '+realm(o.l))}
+ if(o.dead){note(o,'Kiếp này đã khép');recordPage(o.name+' tọa hóa');return}
  if(o.m>=(o.nextFind??120)){
   const gain=25+o.l*6
   o.nextFind=o.m+240;o.stone+=gain
   const tale=['Mở động phủ cổ','Hộ tống thương đoàn','Đoạt linh khoáng','Bán đan ở phường thị'][Math.floor(o.m/240+o.p)%4]
   note(o,tale+' · +'+gain+' linh thạch')
+  if(o.sect==='Hoàng Phong Cốc'||o.sect==='Yểm Nguyệt Tông')o.tox=Math.max(0,o.tox-5)
+  else if(o.sect==='Cự Kiếm Môn'||o.sect==='Thanh Hư Môn')o.i.phu++
+  else if(o.sect==='Linh Thú Sơn')o.c.core++
+  else if(o.sect==='Tán tu')o.stone+=25
   if(o.bond>0){S.i.phu++;note(o,'Gửi tặng bạn 1 Lôi Tiêu Phù');log(o.name+' gửi tặng 1 Lôi Tiêu Phù.')}
   if(o.bond<0){o.i.phu+=2;note(o,'Trữ thêm 2 phù để tranh cơ duyên')}
  }

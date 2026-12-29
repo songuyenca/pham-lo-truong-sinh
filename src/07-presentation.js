@@ -13,7 +13,7 @@ const sexPick=()=>'<div>'+[['nam','Nam'],['nu','Nữ']].map(([k,t])=>btn('<img s
 const ICONS=['phu','tk','hl','dt','tl','Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả','core','tc','ht','ka','Cửu Khúc Linh Sâm','ma','sword','khien','canh','si','tho','binh','s1','s2','s3','s4','Linh thảo'];
 const ic=k=>{if(k=='htd')return art('pill-htd','Hóa Thần Đan')||'<i class="pill29" aria-hidden="true"></i>';const i=ICONS.indexOf(k);return `<i class="ic" style="background-position:${i%5*25}% ${(i/5|0)*25}%"></i>`};
 const POS={dong:[58,86],cho:[50,45],son:[14,73],cam:[15,23],hai:[79,69],hu:[82,13]};
-function worldMap(){return '<div class="map"><img src="'+MAPIMG+'" alt="Bản đồ">'+Object.entries(POS).map(([k,[x,y]])=>{const p=PLACE[k],lock=S.l<(p[3]||0);return `<button class="pin ${k==tab?'g':''}" style="left:${x}%;top:${y}%" ${lock?'disabled title="Cần '+realm(p[3])+'"':''} onclick="home('${k}');draw()">${lock?'🔒 ':''}${p[0]}</button>`}).join('')+'</div>'}
+function worldMap(){if(S.sky&&S.l<TOP)return spiritMap();return '<div class="map"><img src="'+MAPIMG+'" alt="Bản đồ">'+Object.entries(POS).map(([k,[x,y]])=>{const p=PLACE[k],lock=S.l<(p[3]||0);return `<button class="pin ${k==tab?'g':''}" style="left:${x}%;top:${y}%" ${lock?'disabled title="Cần '+realm(p[3])+'"':''} onclick="home('${k}');draw()">${lock?'🔒 ':''}${p[0]}</button>`}).join('')+'</div>'}
 
 // Navigation and exports never interrupt Auto. A cancelled action keeps it running.
 function manual(fn){
@@ -45,7 +45,7 @@ const nav=(txt,dest,active=false)=>btn(txt,"home('"+dest+"')",false,active?'sele
 const toggle=v=>"view=view=='"+v+"'?'':'"+v+"'"
 function journey(){
  const q=Q[S.q]
- if(!q)return skyPanel()+quest()
+ if(!q)return skyPanel()+(S.sky?'<details data-panel="sect"><summary>Tông môn · Nhân Giới</summary>'+quest()+'</details>':quest())
  const route=['dong','dong','dong','dong','dong','cam','dong','hai','dong','hu','dong','dong','dong'][S.q]
  const ready=q[2]()
  let line=quest()
@@ -65,15 +65,17 @@ function hud(){
  <small>${S.l>=TOP?'Đã đến Bắc Hàn Tiên Vực':S.l>=22?'Bản đồ · '+skyStatus():S.x>=need()?'Đã đầy tu vi • '+(unready()||'Về Động phủ để đột phá'):'Tĩnh tu +'+irate().toFixed(1)+'/giờ · khoảng '+dur((need()-S.x)/irate())+' nữa đầy'}</small>${growth()}</section>`
 }
 function fightUI(){
- const key=intent(),pow=enemyPower()*(stance()===1?1.1:1),v=F.focus||0
- const hint=key==='break'?'Phá thủ xuyên thế đỡ. Hãy tấn công, dùng phù hoặc kiếm quyết.':key==='heavy'&&!F.blocked?'Thủ ngay để phản kích và tích 2 kiếm ý.':key==='open'?'Đòn gây sát thương được nhân 1,5.':key==='venom'?'Nếu không thủ, nhận thêm 5 đan độc.':'Đánh thường tích 1 kiếm ý. Không thể thủ hai lượt liền.'
+ const key=intent(),pow=enemyPower()*(tuned(5)?.95:1)*(stance()===1?1.1:1),v=F.focus||0
+ const hint=key==='break'?'Phá thủ xuyên thế đỡ. Hãy tấn công, dùng phù hoặc kiếm quyết.':key==='heavy'&&!F.blocked?'Thủ ngay để phản kích và tích 2 kiếm ý.':key==='open'?'Đòn gây sát thương được nhân 1,5.':key==='venom'?'Nếu không thủ hoặc né, nhận thêm '+(tuned(3)?1:5)+' đan độc.':'Đánh thường tích 1 kiếm ý. Không thể thủ hai lượt liền.'
  return `<section class="paper duel"><div class="spread"><small>${F.elite?'TÀN ĐỒ · '+TRAIL[part()][1]:F.boss?'QUYẾT CHIẾN · GIAI ĐOẠN '+phase()+'/2':'GIAO TRANH'}</small><small>Lượt ${(F.turn||0)+1}</small></div>
  <div class="spread"><h2>${F.n}</h2><b>${F.hp} / ${F.max}</b></div><progress class="hp" aria-label="Máu địch" max="${F.max}" value="${F.hp}"></progress>
+ ${F.n==='Mặc đại phu'?'<small>Độc châm hút 2% máu tối đa của địch nếu trúng. Thủ hoặc Né để chặn.</small>':F.n==='Cực Âm lão tổ'?'<small>Hàn giáp giảm 10% đòn thường. Phản kích Trọng kích để phá giáp.</small>':''}
+ ${F.sky?'<small>Hệ địch · '+elements31[S.sky.i%5]+' · '+tunes[S.tone||0]+'</small>':''}
  ${F.sky&&skyTraits[F.n]?"<p class=\"lore\">"+(F.sundered?"Đã phá phòng ngự.":skyTraits[F.n])+"</p>":""}
  <div class="intent ${key}">${art('move-'+key,MOVES[key][0])}<b>${MOVES[key][0]} · ${Math.floor(pow*.9)}–${Math.floor(pow*1.1)} sát thương</b><br>${hint}</div>
  <p class="spread"><span class="qi">${'◆'.repeat(v)+'◇'.repeat(3-v)}　Kiếm ý</span><small>${PATHS[stance()][0]}</small></p>
- <div class="actions">${btn('Tấn công','fight(\'a\')',0,'g')+btn('Kiếm quyết ×'+swordRate().toString().replace('.',','),"fight('s')",v<3,v===3?'g':'')+btn(F.blocked?'Thủ · nghỉ 1 lượt':key==='heavy'?'Thủ & phản kích':'Thủ & điều tức',"fight('g')",F.blocked,key==='heavy'?'selected':'')+btn(freeSeal()?'Phù trận miễn phí':'Lôi Tiêu Phù ×'+S.i.phu,"fight('p')",!S.i.phu&&!freeSeal())+btn('Dưỡng Tinh ×'+have('dt'),"fight('d')",!usable('dt'))+btn('Độn tẩu '+(S.si?'100':'75')+'%',"fight('f')")}</div>
- <small>Thủ còn ${healMax()-(F.heals||0)} lần hồi máu. Phù gây gấp 3 công. Hồi máu mất một lượt. Bại trận mất ${F.elite?15:50}% linh thạch và 2 năm.</small></section>`
+ <div class="actions">${btn('Tấn công','fight(\'a\')',0,'g')+btn('Kiếm quyết ×'+swordRate().toString().replace('.',','),"fight('s')",v<3,v===3?'g':'')+btn(F.blocked?'Thủ · nghỉ 1 lượt':key==='heavy'?'Thủ & phản kích':'Thủ & điều tức',"fight('g')",F.blocked,key==='heavy'?'selected':'')+btn(freeSeal()?'Phù trận miễn phí':'Lôi Tiêu Phù ×'+S.i.phu,"fight('p')",!S.i.phu&&!freeSeal())+btn('Dưỡng Tinh ×'+have('dt'),"fight('d')",!usable('dt'))+btn('Né · 1 lần',"fight('e')",F.dodged)+(S.relic?btn('Thanh Lôi ×'+(1+.4*S.relic).toFixed(1)+' · giảm nửa đòn',"fight('r')",F.cast):'')+btn('Độn tẩu '+(S.si?'100':'75')+'%',"fight('f')")}</div>
+ <small>Thủ còn ${healMax()-(F.heals||0)} lần hồi máu. ${F.sky?'Phù ×1,65 công và +1 kiếm ý. Thua mất 10% linh thạch và 35% tu vi, dưỡng thương 2 lần. Mỗi lần thua +6% công khi tái đấu, tối đa 30%.':'Phù ×3 công. Hồi máu mất một lượt. Thua mất '+(F.elite?15:50)+'% linh thạch và 2 năm.'}</small></section>`
 }
 function trailUI(){
  const t=TRAIL[part()],p=PLACE[t[0]],ready=readyTrail(),req=S.q===0?'Hoàn thành chương 1':cycle()&&S.l<22?'Vòng kế tiếp mở tại Hóa Thần':'Cần '+realm(p[3])
@@ -100,11 +102,11 @@ function farm(){
 }
 function oven(){
  let rows={tk:'Linh thảo 100 năm',tc:MAIN.map(n=>n+' '+(ripe(n,300)>=0?'✓':'300 năm')).join(' · '),ht:S.c.core+'/5 nội đan · Linh thảo 500 năm',ka:'Linh Sâm 1.000 năm · Mã Não Giác '+(S.ma?'✓':'✗')+' · Thiên Diệp Lộ '+(S.lo?'✓':'✗'),htd:S.c.core+'/8 nội đan · Linh Sâm 1.500 năm'}
- return '<h3>Lò đan</h3><small>Mỗi lò tốn 2 tháng. Mỗi lần luyện thêm 2,5 điểm % tới +15. Nổ lò thêm 10 điểm % mỗi lần cho đến khi thành công.</small>'+Object.entries(REC).map(([k,r])=>`<div class="plot"><div class="spread"><b>${ic(k)}${r[0]} ×${S.i[k]}</b>${btn('Luyện '+Number((brewRate(k)*100).toFixed(1))+'%',"brew('"+k+"')",!r[1](),'g')}</div><small>${rows[k]} · Đã luyện ${S.master?.[k]||0} lò</small></div>`).join('')
+ return '<h3>Lò đan</h3><small>Mỗi lò tốn 2 tháng. Mỗi lần luyện thêm 2,5 điểm % tới +15. Nổ lò +10 điểm % mỗi lần, trần 97%. Trượt 4 lần thì lò sau chắc chắn thành. Trợ lực +12 điểm %, mạo hiểm −15 điểm %, được hai viên nếu thành, không hoàn thêm nguyên liệu. Auto chỉ dùng lò thường theo cấp hiện có.</small>'+ (S.kiln?'<p>Lò cao cấp · +5 điểm %, thu hồi một phần nguyên liệu.</p>':btn('Lò cao cấp · 1.200 linh thạch','kiln()',S.stone<1200))+''+Object.entries(REC).map(([k,r])=>`<div class="plot"><div class="spread"><b>${ic(k)}${r[0]} ×${S.i[k]}</b>${btn('Luyện '+Number((brewRate(k)*100).toFixed(1))+'%',"brew('"+k+"')",!r[1](),'g')}</div><small>${rows[k]} · Đã luyện ${S.master?.[k]||0} lò · Nổ liên tiếp ${S.pity?.[k]||0}/4</small><details data-panel="brew-${k}"><summary>Chọn cách luyện</summary>${btn('Trợ lực '+fuel(k)+' thạch · '+Math.round(brewRate(k,1)*100)+'%',"brew('"+k+"',1)",!r[1]()||S.stone<fuel(k)||brewRate(k)===1)}${btn('Mạo hiểm · '+Math.round(brewRate(k,2)*100)+'%',"brew('"+k+"',2)",!r[1]()||S.pity?.[k]>=4)}</details></div>`).join('')
 }
 function house(){
  const m=MAJ[S.l]
- return '<div class="spread"><h3>Động phủ</h3><small>Đan độc '+S.tox+' / 100</small></div><div class="actions">'+btn('Bế quan 6 tháng','sit()')+btn('Bế quan tới đầy · ≤3 năm','retreat()',S.l>=TOP||S.x>=need())+btn('Uống Tụ Khí ×'+S.i.tk,'eat()',!usable('tk'))+btn(S.l>=TOP?'Đã viên mãn':'Đột phá '+chance()+'%','safeUp()',S.x<need()||S.l>=TOP||!!unready(),'g')+'</div><small>Bế quan nửa năm hồi đầy máu, giảm 5 đan độc. Thất bại mất '+(S.l>=22?'10 năm, +15 độc':m?penalty()+' năm, +25 độc':'2 năm')+'. </small>'+(S.l>=22?'<div>'+nav('Linh Giới · '+skyStatus(),'map')+'</div>':'')+(m?'<div class="intent">'+REC[m[0]][0]+' ×'+S.i[m[0]]+' · '+(unready()||(S.i[m[0]]?'Tự dùng 1 viên khi phá quan.':'Thiếu đan, chỉ 1% thành công.'))+'</div>':'')+farm()+oven()
+ return '<div class="spread"><h3>Động phủ</h3><small>Đan độc '+S.tox+' / 100</small></div><div class="actions">'+btn('Bế quan 6 tháng','sit()')+btn('Bế quan tới đầy · ≤3 năm','retreat()',S.l>=TOP||S.x>=need())+btn('Uống Tụ Khí ×'+S.i.tk,'eat()',!usable('tk'))+btn(S.l>=TOP?'Đã viên mãn':'Đột phá '+chance()+'%','safeUp()',S.x<need()||S.l>=TOP||!!unready(),'g')+'</div><small>Bế quan nửa năm hồi đầy máu, giảm 5 đan độc. Thất bại mất '+(S.l>=22?'10 năm, +15 độc':m?penalty()+' năm, +25 độc':'2 năm')+'. </small>'+(S.l>=22?'<div>'+nav('Linh Giới · '+skyStatus(),'map')+'</div>':'')+(m?'<div class="intent">'+REC[m[0]][0]+' ×'+S.i[m[0]]+' · '+(unready()||(S.i[m[0]]?'Tự dùng 1 viên khi phá quan.':'Thiếu đan, chỉ 1% thành công.'))+'</div>':'')+rateText()+farm()+oven()
 }
 function expedition(){
  const p=PLACE[tab]

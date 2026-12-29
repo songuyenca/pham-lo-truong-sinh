@@ -42,7 +42,7 @@ for(let j=1;j<4;j++){
 }
 ok('!readyTrail()');setup("S.l=22;S.hp=hpMax();S.q=13;home()");ok('readyTrail()')
 tap('Tàn đồ');tap('Dùng lục dịch');ok('F.elite&&F.max>100')
-setup("F=null;S.l=12;S.q=6;S.x=need();S.hp=hpMax();S.i.tc=0;S.tox=0;S.i.tk=2;S.lu=3;S.seed=[...MAIN];S.plot=[null,null,null];home('dong')")
+setup("F=null;S.b=null;S.l=12;S.q=6;S.x=need();S.hp=hpMax();S.i.tc=0;S.tox=0;S.i.tk=2;S.lu=3;S.seed=[...MAIN];S.plot=[null,null,null];home('dong')")
 run('eat()');ok('S.i.tk===2&&S.tox===0')
 ctx.confirm=()=>false;tap('Đột phá');ok('S.l===12&&!S.fail');ctx.confirm=()=>true
 for(let i=0;i<3;i++){tap('Trồng '+['Ngọc','Tử','Thiên'][i]);tap('Thúc tới 300');if(i<2)run('S.lu=3;draw()')}
@@ -50,7 +50,7 @@ ok('REC.tc[1]()');run('let rng=Math.random;Math.random=()=>.999;brew("tc");Math.
 ok('S.pity.tc===1&&S.master.tc===1&&S.seed.length===3&&brewRate("tc")>.6')
 run('S.i.tc=1;Math.random=()=>.999;up();Math.random=rng')
 ok('S.l===12&&S.fail===1&&S.i.tc===0&&chance()===1')
-run("S.l=13;S.q=7;S.c.core=3;claim()");ok("S.q===7")
+run("S.l=13;S.q=7;S.fail=0;S.c.core=3;claim()");ok("S.q===7")
 run("S.c.core=5;claim()");ok("S.q===8")
 setup("S.hp=hpMax();tab='hai';S.favor=1;S.noCore=2;S.sea=2;win()");ok("S.c.core===9&&!S.favor&&S.noCore===0")
 setup("S.x=0;S.t=Date.now()-3600000;idle()");ok('S.x>=irate()*.999')

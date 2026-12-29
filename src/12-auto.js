@@ -7,7 +7,7 @@ function step(){
   if(intent()==='heavy'&&!F.blocked)return fight('g')
   if(F.focus>=3)return fight('s')
   if(F.sky&&F.n==='Mã Lương'&&F.shifted&&!F.sundered)return fight('a')
-  if((S.i.phu||freeSeal())&&(F.boss||c.p>2))return fight('p')
+  if((!F.sky||freeSeal()||S.sky.useSeal&&!F.used)&&(S.i.phu||freeSeal())&&(F.boss||c.p>2))return fight('p')
   return fight('a')
  }
  if(E>=5)return choose(S.p===7?1:0)

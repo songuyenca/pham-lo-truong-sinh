@@ -53,11 +53,11 @@ for(let i=0;i<12;i++)for(const j of [0,1]){
  run("S.fates=[];tab=zones[Math.floor("+i+"/3)];E="+(5+i)+";choose("+j+");S=unpackGame(JSON.stringify(S))[0]")
  yes('pending(tab)==='+i+'&&resolveFate()&&!resolveFate()')
 }
-run("S.ore=19;S.stone=710;S.c.core=4;forge();forge();forge();forge()")
+run("S.i.tk=1;S.i.phu=1;S.inv.tl=1;S.ore=19;S.stone=710;S.c.core=4;forge();forge();forge();forge()")
 yes("S.relic===3&&!S.ore&&!S.c.core&&!S.stone")
 run("tab='hai';reef().stored=1;marine('lure')")
 yes("F.hp>420&&F.a>65")
-run("F=null;S.l=3;S.q=3;tab='dong';S.hp=hpMax();boss();F.hp=F.max*.54;fight('a');save()")
+run("F=null;S.b=null;S.x=0;S.l=3;S.q=3;tab='dong';S.hp=hpMax();boss();F.hp=F.max*.54;fight('a');save()")
 yes("intent()==='break'&&phase()===2")
 run("S=unpackGame(JSON.stringify(S))[0];F=S.enc.fight")
 yes("intent()==='break'&&F.pattern>=0")
