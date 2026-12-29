@@ -18,7 +18,7 @@ const GUIDE=`<h3>Nhân quả · Vân Khê</h3>
 <h3>Hướng dẫn từ A đến Z</h3>
 <p><b>Mục tiêu.</b> Từ một phàm nhân, tu lên Hóa Thần qua 13 chương nhiệm vụ.</p>
 <p><b>Màn hình.</b> Bản đồ để chọn nơi đến (ổ khóa là chưa đủ cảnh giới), thẻ nhân vật ghi tu vi, máu, tuổi, đan độc, linh thạch, bên dưới là nhiệm vụ và nhật ký.</p>
-<p><b>1. Tạo nhân vật.</b> Nhập tên, trắc linh căn tối đa 5 lần mỗi lần tạo nhân vật, giữ kết quả lần cuối. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Tính cách được chia ngẫu nhiên, mỗi loại có thiên phú riêng.</p>
+<p><b>1. Tạo nhân vật.</b> Nhập tên, trắc linh căn tối đa 5 lần cho mỗi tên nhân vật, giữ kết quả lần cuối. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Tính cách được chia ngẫu nhiên, mỗi loại có thiên phú riêng.</p>
 <p><b>2. Năm đầu tiên.</b> Vào Động phủ, bế quan một lần, gieo linh thảo, nhỏ lục dịch một lần (đủ 100 năm), luyện Tụ Khí Đan. Về bản đồ lĩnh thưởng nhiệm vụ.</p>
 <p><b>3. Tu vi và đột phá.</b> Đầy thanh tu vi thì bấm Đột phá. Đan độc làm giảm tỉ lệ thành công, bế quan hoặc dùng Thanh Linh Tán để giải.</p>
 <p><b>4. Chiến đấu.</b> Tấn công, dùng Lôi Tiêu Phù (đòn gấp ba), Thủ hồi máu tối đa hai lần mỗi trận. Trùm dưới 55% máu chuyển giai đoạn, gặp Phá thủ hãy đánh, hoặc Độn tẩu. Thua trận thường hoặc trùm mất nửa linh thạch. Thua ở Tàn đồ mất 15%. Trước khi gặp trùm nên đầy máu và có vài lá phù.</p>

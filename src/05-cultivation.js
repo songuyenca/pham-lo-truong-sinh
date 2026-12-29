@@ -58,10 +58,11 @@ function safeUp(){
 function eat(){if(!S.i.tk||S.x>=need()||S.l>=TOP)return;S.i.tk--;S.x=Math.min(need(),S.x+need()*.3*boost());S.tox=Math.min(100,S.tox+12);log('Dùng Tụ Khí Đan. Đan độc tích lại.')}
 /* LINH CĂN */
 function gen(){let v=R(100),r=0;while((v-=ROOT[r][1])>=0&&r<5)r++;const k=ROOT[r][4];return{r,e:r==4?[DI[I(3)]]:[...EL].sort(()=>R(1)-.5).slice(0,k)}}
-const draftKey=()=>DBKEY+'.roll'
-let draft=null
+// v30 stored one unnamed roll. Leave it untouched and start per-name drafts.
+const draftKey=()=>DBKEY+'.roll.'+who
+const drafts=new Map()
 function resumeRoll(){
- let d=draft
+ let d=drafts.get(draftKey())
  try{const saved=JSON.parse(localStorage.getItem(draftKey()));if(saved?.n>(d?.n||0))d=saved}catch{}
  n=d?.n||0;roll=d?.roll||null
 }
@@ -70,10 +71,10 @@ function reroll(){
  resumeRoll()
  if(n>=5)return
  n++;roll=gen()
- draft={roll,n}
+ drafts.set(draftKey(),{roll,n})
  try{localStorage.setItem(draftKey(),JSON.stringify({roll,n}))}catch{}
  draw()}
-function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;draft=null;try{localStorage.removeItem(draftKey())}catch{}view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;S.hp=hpMax();draw()}
+function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;drafts.delete(draftKey());try{localStorage.removeItem(draftKey())}catch{}view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;S.hp=hpMax();draw()}
 const OPEN={
  7:'Huyết Sắc Cấm Địa đã mở. Sưu tầm ba mầm chủ dược.',
  13:'Vượt biển tới Loạn Tinh Hải. Thử mở rạn san hô để nuôi Phệ Kim Trùng.',

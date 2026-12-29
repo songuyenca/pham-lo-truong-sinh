@@ -6,11 +6,30 @@ function click(t){
  const b=[...game.D.app.innerHTML.matchAll(/<button ([^>]*?)onclick="([^"]+)">([^<]*)/g)].find(m=>!m[1].includes('disabled')&&m[3].startsWith(t))
  assert(b,t);run(b[2])
 }
-run("$('who').value='A'");click('Vào game');click('Trắc linh căn');click('Trắc lại');click('←')
-run("$('who').value='B'");click('Vào game');yes('n===2')
-run('for(let j=0;j<8;j++)reroll()');yes("n===5&&!$('app').innerHTML.includes('Trắc đến')")
-game=engine(file,false,game.db)
-run("$('who').value='B'");click('Vào game');yes("n===5&&!!roll");click('Nhập đạo')
+function openName(name){
+ game.D.who={value:name}
+ click('Vào game')
+}
+function testDrafts(blocked){
+ game=engine(file,false,{'pltsv29.roll':'{"n":5,"roll":{"r":1}}'})
+ if(blocked)game.ctx.localStorage=null
+ openName('A');yes('n===0&&!roll')
+ click('Trắc linh căn')
+ for(let j=0;j<4;j++)click('Trắc lại')
+ const first=run('JSON.stringify(roll)')
+ run('reroll()');yes("n===5&&!$('app').innerHTML.includes('Trắc đến')")
+ click('←');openName('B');yes('n===0&&!roll')
+ click('Trắc linh căn');click('Trắc lại');click('←')
+ if(!blocked)game=engine(file,false,game.db)
+ openName(' A ');yes('n===5');assert.equal(run('JSON.stringify(roll)'),first)
+ click('←');openName('B');yes('n===2&&!!roll')
+ run('for(let j=0;j<8;j++)reroll()');yes('n===5')
+ click('Nhập đạo');yes('S.name==="B"')
+ run('logout();draw()');openName('A');yes('n===5');assert.equal(run('JSON.stringify(roll)'),first)
+ click('←');openName('B');yes('S.name==="B"')
+}
+testDrafts(true)
+testDrafts(false)
 click('Auto tu luyện')
 for(const label of ['Hướng dẫn','Đóng','Tu Tiên Bảng','Đóng','Hành trang','Đóng','Động phủ']){click(label);yes('auto')}
 click('Bế quan 6');yes('!auto')
