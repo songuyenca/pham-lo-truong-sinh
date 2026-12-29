@@ -8,8 +8,9 @@ const SPECIES={}
  [['Vệ binh đồng','heavy break normal open'],['Khôi lỗi song ấn','break heavy open venom']]
 ].forEach((rows,i)=>{
  const z=zones[i]
- SPECIES[z]=rows.map(([name,seq])=>{
-  MOB[name]=MOB[PLACE[z][4]]
+ SPECIES[z]=rows.map(([name,seq],index)=>{
+  const sprite=EXTRA['mob-'+z+'-0'+(index+1)]
+  MOB[name]=sprite?[sprite,448,448]:MOB[PLACE[z][4]]
   BEHAVIOR[name]=seq.split(' ')
   return name
  })
@@ -78,5 +79,6 @@ function forgeUI(){
 
 function variantTint(){
  const i=SPECIES[tab]?.indexOf(F.n)
+ if(i>=0&&EXTRA['mob-'+tab+'-0'+(i+1)])return 'none'
  return i===0?'hue-rotate(48deg) saturate(1.55)':i===1?'hue-rotate(-65deg) brightness(1.2)':'none'
 }

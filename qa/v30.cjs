@@ -39,10 +39,16 @@ run('S.b=null');game.timers[4000]();yes('auto&&!!S.b')
 run("auto=0;S.awake=1;S.rivalTime=Date.now()-100*36e5;S.rivalMonths=0;draw();draw()")
 yes('S.rivalMonths===72&&S.npc.every(o=>o.m>0)')
 yes("unpackGame(JSON.stringify(S))[0].awake===1")
-yes("Object.keys(EXTRA).length===16&&Object.keys(MOVES).every(k=>EXTRA['move-'+k])")
+yes("Object.keys(EXTRA).length>=20&&Object.keys(MOVES).every(k=>EXTRA['move-'+k])")
 yes("zones.every(z=>EXTRA['seal-'+z].startsWith('data:image/webp;base64,')||EXTRA['seal-'+z]==='art/extra/seal-'+z+'.webp')")
 yes("['normal','heavy','venom','open'].every(k=>{const img=EXTRA['move-'+k];return img.startsWith('data:image/webp;base64,')||img==='art/extra/move-'+k+'.webp'})&&EXTRA['move-break'].startsWith('data:image/svg+xml')")
 yes("Object.values(SPECIES).flat().length===8&&new Set(Object.values(SPECIES).flat().map(k=>BEHAVIOR[k].join())).size===8")
+for(const zone of ['son','cam'])for(const i of [0,1]){
+ const id='mob-'+zone+'-0'+(i+1)
+ run(`tab='${zone}';F={n:SPECIES[tab][${i}],hp:20};scene()`)
+ yes(`!!EXTRA['${id}']&&MOB[F.n][0]===EXTRA['${id}']&&variantTint()==='none'&&SC.v.includes('href="'+EXTRA['${id}']+'"')`)
+}
+run("F=null;tab='son'")
 for(let i=0;i<12;i++)for(const j of [0,1]){
  run("S.fates=[];tab=zones[Math.floor("+i+"/3)];E="+(5+i)+";choose("+j+");S=unpackGame(JSON.stringify(S))[0]")
  yes('pending(tab)==='+i+'&&resolveFate()&&!resolveFate()')
