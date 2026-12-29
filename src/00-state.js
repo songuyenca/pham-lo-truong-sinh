@@ -30,6 +30,7 @@ const emblems={
  'move-venom':['#ca80ff','M3 57L48 4L58 14Z M47 28Q25 56 47 59Q68 56 47 28Z']
 }
 for(const [id,[color,path]] of Object.entries(emblems)){
+ if(EXTRA[id])continue
  const seal=id.startsWith('seal')
  const frame=seal?'<path d="M32 2L59 17V47L32 62L5 47V17Z" fill="'+color+'" stroke="#f5cc83" stroke-width="3"/>':''
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+frame+'<path fill-rule="evenodd" fill="'+(seal?'#fff2bd':color)+'" stroke="'+(seal?'#583d22':'#fff3cf')+'" stroke-width="2" stroke-linejoin="round" d="'+path+'"/></svg>'

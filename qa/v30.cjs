@@ -40,6 +40,7 @@ run("auto=0;S.awake=1;S.rivalTime=Date.now()-100*36e5;S.rivalMonths=0;draw();dra
 yes('S.rivalMonths===72&&S.npc.every(o=>o.m>0)')
 yes("unpackGame(JSON.stringify(S))[0].awake===1")
 yes("Object.keys(EXTRA).length===16&&Object.keys(MOVES).every(k=>EXTRA['move-'+k])")
+yes("zones.every(z=>EXTRA['seal-'+z].startsWith('data:image/webp;base64,')||EXTRA['seal-'+z]==='art/extra/seal-'+z+'.webp')")
 yes("Object.values(SPECIES).flat().length===8&&new Set(Object.values(SPECIES).flat().map(k=>BEHAVIOR[k].join())).size===8")
 for(let i=0;i<12;i++)for(const j of [0,1]){
  run("S.fates=[];tab=zones[Math.floor("+i+"/3)];E="+(5+i)+";choose("+j+");S=unpackGame(JSON.stringify(S))[0]")
