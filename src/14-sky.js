@@ -111,6 +111,7 @@ function skyAct(k=0){
  if(skyDue()||mode==='trial'){
   const w=skyWave()
   if(!Number.isInteger(k)||k<0||k>4)return
+  cue351(w.end?13:S.l<25?11:12)
   if(k!==w.answer){
    s.miss++;S.hp-=Math.ceil(hpMax()*.22);S.x=Math.floor(S.x*.9);S.tox=Math.min(100,S.tox+8)
    if(s.miss>=3||S.hp<=0)return injured(true)

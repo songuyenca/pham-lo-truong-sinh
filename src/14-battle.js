@@ -39,7 +39,7 @@ const cooldown=i=>Math.max(0,(F.cd?.[i]||0)-(F.turn||0))
 function skillPanel(){
  return '<small>Địch hệ '+EL[enemyRoot()]?.[0]+' · Khắc +35%, bị khắc −25%. Lôi/Băng/Phong tính theo Kim/Thủy/Mộc. Nghỉ 3 lượt mỗi chiêu.</small><div class="actions">'+roots343().map(i=>{
   const [name,d,guard,h]=skillSet[i]
-  return btn([...EL,...DI][i][0]+' · '+name+' '+(cooldown(i)?'⏳ '+cooldown(i):'×'+(d*affinity(i)).toFixed(2)+(h?' hồi 16%':guard<1?' đỡ '+Math.round(100-guard*100)+'%':'')),"fight('x"+i+"')",cooldown(i))
+  return btn(art(skillIds351[i],"","sigil351")+[...EL,...DI][i][0]+' · '+name+' '+(cooldown(i)?'⏳ '+cooldown(i):'×'+(d*affinity(i)).toFixed(2)+(h?' hồi 16%':guard<1?' đỡ '+Math.round(100-guard*100)+'%':'')),"fight('x"+i+"')",cooldown(i))
  }).join('')+'</div>'
 }
 const mindMoves=[['Vọng niệm','Trảm niệm'],['Oán khí','Thủ tâm'],['Ảo ảnh','Chiếu phá']]

@@ -47,6 +47,7 @@ function step(){
    if(!busy&&S.pauseMajor){auto=0;tab='dong';return log('Đã chuẩn bị xong '+REC[m[0]][0]+'. Hãy tự phá quan.')}
    // Run the same three telegraphs, with a chance of misreading each.
    beginMind()
+   cue351(8+S.mind.move)
    for(let j=0;j<3;j++)faceMind(R(1)<.72?S.mind.move:-1)
    return
   }

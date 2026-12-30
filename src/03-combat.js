@@ -68,7 +68,7 @@ function fight(k){
  if(tuned(4)&&k==='s')d*=1.12
  if(F.sky&&S.tone&&EL[S.tone-1][0]===elements31[(S.sky.i+4)%5])d*=1.05
  if(move==='open'&&d){d*=1.5;sign+='Đánh trúng sơ hở! '}
- d=Math.floor(skyDamage(k,move,d,parry));F.hp-=d;combatFx(d,0);F.focus=Math.min(3,F.focus+bonus);S.hp+=heal
+ d=Math.floor(skyDamage(k,move,d,parry));F.hp-=d;combatFx(d,0);if(skill>=0)cue351(skill,heal);F.focus=Math.min(3,F.focus+bonus);S.hp+=heal
  if(F.hp<=0){
   const fallen=F
   log(sign+'Kết liễu '+fallen.n+' (−'+d+').')

@@ -9,10 +9,10 @@ function draw(){
   S.p??=I(PER.length);S.i.htd??=0;S.g??='nam';S.hp=Math.min(S.hp,hpMax());S.inv??={};pruneMarket(S);S.firstPill??=S.c.brew>0
   startFight();rivals();gift343();idle();chronicle()
  }
- scene();const a=$('app'),side=$('side')
+ scene();animate351();const a=$('app'),side=$('side')
  $('layout').className=!S?'guest':F?'combat':''
  if(!S){side.innerHTML='';view=view==='help'?'help':''}
- if(!S){if(!who){a.innerHTML=showPreview()?preview342():cloud35.screen();return}resumeRoll();const r=roll&&ROOT[roll.r];a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${r?roll.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · Còn ${5-n} lượt chung trên ${cloud35.active?'tài khoản':'trình duyệt'}. ${n?'Hồi đủ lúc '+new Date(allowance.end).toLocaleString('vi-VN')+'.':'Hồi đủ sau 24 giờ từ lượt đầu.'} Nhập đạo sẽ giữ kết quả trắc gần nhất.</small><div>${btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?`${btn('Nhập đạo','begin()',0,'g')}`:''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
+ if(!S){if(!who){a.innerHTML=demo351()?menu351():showPreview()?preview342():cloud35.screen();return}resumeRoll();const r=roll&&ROOT[roll.r];a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${r?roll.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · Còn ${5-n} lượt chung trên ${cloud35.active?'tài khoản':'trình duyệt'}. ${n?'Hồi đủ lúc '+new Date(allowance.end).toLocaleString('vi-VN')+'.':'Hồi đủ sau 24 giờ từ lượt đầu.'} Nhập đạo sẽ giữ kết quả trắc gần nhất.</small><div>${btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?`${btn('Nhập đạo','begin()',0,'g')}`:''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
  let lock=!!F||E!=null||!!S.mind
  if(lock)view=''
  

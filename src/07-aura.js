@@ -59,7 +59,7 @@ let previewStage=0,previewSex='nu'
 function preview342(){
  return '<section class="card"><h2>'+auraNames[previewStage]+'</h2><p>Xem thử tại Động phủ · Không dùng bản lưu</p>'+
  ['nu','nam'].map((g,i)=>btn(i?'Nam':'Nữ',"previewSex='"+g+"'",false,previewSex===g?'g':'')).join('')+
- '<div class="fx-grid">'+auraNames.map((v,i)=>btn(v,'previewStage='+i,false,previewStage===i?'g':'')).join('')+'</div>'+btn('Về màn hình đầu',"location.hash=''")+'</section>'
+ '<div class="fx-grid">'+auraNames.map((v,i)=>btn(v,'previewStage='+i,false,previewStage===i?'g':'')).join('')+'</div>'+btn('Xem thần thông và thiên kiếp',"location.hash='#than-thong'")+btn('Về màn hình đầu',"location.hash=''")+'</section>'
 }
 const showPreview=()=>!S&&!who&&typeof location!=='undefined'&&location.hash==='#linh-canh'
 addEventListener('hashchange',()=>{if(!S&&!who)draw()})

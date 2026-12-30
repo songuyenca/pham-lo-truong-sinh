@@ -1,5 +1,5 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v35.0
+Phàm Lộ Trường Sinh · v35.1
 
 Sau khi hoàn thành 13 chương Nhân Giới, vào Bản đồ và chọn Vượt giới. Phần II tóm lược các mốc của chương 1209–2446 thành 42 chặng. Các số chương theo bản tiếng Việt do người chơi cung cấp. Phần thưởng, chỉ số và cơ chế chiến đấu được thiết kế cho game.
 
@@ -44,3 +44,9 @@ Dùng `node qa/balance343.cjs index.html` để đo lại. Mỗi khu dùng 600 c
 Mô phỏng 150 nhân vật mới với linh căn và tính cách ngẫu nhiên, mỗi nhân vật có 12 đối thủ. Chạy bước Auto và cảnh báo thọ nguyên, tiếp tục nếu dừng, giới hạn 4.500 bước mỗi ván. Cả 150 tới Hóa Thần, 0 chết già, 0 kẹt, một ván bật lại Auto một lần. Bài đo bỏ qua thời gian chờ thực và không trả lời thư.
 
 Xem [hai prompt bản đồ](Ban-do-v34.3.md) để thay hình vector Linh Giới và Ma Giới.
+
+## v35.1 · Thần thông và thiên kiếp
+
+Từ màn hình đăng nhập, chọn Xem thần thông hoặc mở đường dẫn [xem thử](https://songuyenca.github.io/pham-lo-truong-sinh/?v=35.1#than-thong). Chọn lại một chiêu để phát lại. Tám thần thông sử dụng cùng hiệu ứng với chiến đấu. Ba Tâm Ma thay đổi theo ý đồ. Cảnh Tiểu thiên kiếp dùng cho Hóa Thần, Đại thiên kiếp từ Luyện Hư, tiên môn cho thử thách cuối. Tắt rung và âm thanh bằng nút âm, giảm chuyển động bằng cài đặt hệ điều hành.
+
+Sau khi dựng bản offline, chạy CHROME_PATH=/path/to/chromium node qa/effects351.cjs Pham-Lo-Truong-Sinh-v35.1.html với Playwright. Thử nghiệm dùng trang tệp riêng, không ghi Firebase.

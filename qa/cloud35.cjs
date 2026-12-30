@@ -11,6 +11,8 @@ async function test(){
  try{
  const freshPage=async (mobile=false)=>{
   const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:850},isMobile:mobile})
+  const cdp=await page.context().newCDPSession(page)
+  await cdp.send('Browser.setPermission',{permission:{name:'loopback-network'},setting:'granted',origin:'http://127.0.0.1:8181',browserContextId:(await cdp.send('Target.getTargetInfo')).targetInfo.browserContextId}).catch(()=>{})
   page.setDefaultTimeout(9500)
   page.on('pageerror',e=>console.log('Browser error',e.message))
   page.on('console',m=>{if(m.type()==='error')console.log('Console',m.text().slice(0,420))})
@@ -29,7 +31,8 @@ async function test(){
   return page
  }
  async function login(page,register=false,mail=email){
-  await page.waitForSelector('#email35');await page.waitForTimeout(250);await page.click('#email35');await page.keyboard.type(mail);await page.click('#pass35');await page.keyboard.type('demo-only-35')
+  await page.locator('#email35').fill(mail);await page.locator('#pass35').fill('demo-only-35')
+  assert.equal(await page.inputValue('#email35'),mail);assert.equal(await page.inputValue('#pass35'),'demo-only-35')
   await button(page,register?'Đăng ký':'Đăng nhập')
   await page.waitForFunction(()=>cloud35.active)
  }
