@@ -8,8 +8,9 @@ let tick=0;setInterval(()=>{if(!S||busy)return;idle();if(++tick%30==0&&!auto)dra
 const HEROES={nu5:['@@nu5.png@@',299,332,16],nam5:['@@nam5.png@@',299,332,16],nu4:['@@nu4.png@@',277],nam4:['@@nam4.png@@',269],nu3:['@@nu3.png@@',288],nam3:['@@nam3.png@@',269],nu2:['@@nu2.png@@',239],nam2:['@@nam2.png@@',269],nam1:[HERO,269],nu1:['@@nu1.png@@',240]};
 let sex='nam';
 const highRobes=['nam-lh-01','nam-lh-02','nam-lh-03','nam-hop-01','nam-hop-02','nam-hop-03','nam-dt','nam-pt']
-function hero(g=S.g||'nam',t=S.l<13?1:S.l<16?2:S.l<19?3:S.l<22?4:5){
- const robe=highRobes[S.l-25]
+function hero(g=S.g||'nam',t,l=S.l){
+ t??=l<13?1:l<16?2:l<19?3:l<22?4:5
+ const robe=highRobes[l-25]
  const art=t===5&&robe&&EXTRA[robe.replace('nam-',g+'-')]
  if(art&&g==='nu')return [art,298,345,16]
  if(art)return [art,328,345,16]
@@ -36,13 +37,13 @@ function btn(t,f,off,c){
  return `<button class="${c||''}" ${off?'disabled':''} onclick="idle();${command};${/reroll|begin/.test(f)?'':'draw()'}">${t}</button>`
 }
 const SC={set h(v){if(v!==this.v){this.v=v;$('scene').innerHTML=v}}};
-function scene(){if(S&&!F&&tab=='map'){SC.h=worldMap();return}if(!S){SC.h='<div class="title"><img src="'+(roll?HALLIMG:TITLEIMG)+'" alt="">'+(roll?'':'<h1>Phàm Lộ Trường Sinh</h1>')+'</div>';return}const p=PLACE[S?tab:'dong'],e=S?S.e:roll?roll.e:[];
+function scene(){if(showPreview()){SC.h=auraScene(auraLevels[previewStage],previewSex,[],auraNames[previewStage]);return}if(S&&!F&&tab=='map'){SC.h=worldMap();return}if(!S){SC.h='<div class="title"><img src="'+(roll?HALLIMG:TITLEIMG)+'" alt="">'+(roll?'':'<h1>Phàm Lộ Trường Sinh</h1>')+'</div>';return}const p=PLACE[S?tab:'dong'],e=S?S.e:roll?roll.e:[];
  const hill=(y,c,s)=>{let d='M0 260';for(let x=0;x<=800;x+=20)d+=`L${x} ${y+Math.sin(x*.017+s)*30+Math.sin(x*.07+s)*9}`;return `<path fill="${c}" d="${d}V260Z"/>`};
  if(S&&!F&&tab=='cho'){const pins={dan:['Đan Dược Các',175,470],thao:['Linh Thảo Trai',420,465],dau:['Đấu giá hội',545,215],tan:['Quầy tán tu',595,590],phu:['Phù Khí Phường',1165,385],ban:['Thu mua',1150,600]};
  SC.h=`<svg viewBox="0 0 1344 756"><image href="${CHOIMG}" width="1344" height="756"/>`+Object.entries(pins).map(([k,[t,x,y]])=>`<g style="cursor:pointer" onclick="view='';stall='${k}';draw()"><rect x="${x-135}" y="${y-34}" width="270" height="58" rx="29" fill="${k==stall?'#f3d198':'#0b2227'}" fill-opacity=".92" stroke="#f3d198" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="30" font-weight="600" fill="${k==stall?'#162c2d':'#f2ecd6'}">${t}</text></g>`).join('')+'</svg>';return}
  if(S&&F&&MOB[F.n]){const [base,w,ht]=MOB[F.n],u=(F.elite&&EXTRA['elite-'+tab])||base,k=Math.min(540/ht,720/w),img=F.sky&&F.n==='Sa Trùng Thú'?PIC.m13:PIC[tab]||(tab=='cho'?CHOIMG:BG.dong[0]);SC.h=`<svg viewBox="0 0 1344 756"><image style="filter:${landTint(tab)}" href="${img}" width="1344" height="756"/><ellipse cx="672" cy="690" rx="${w*k*.4}" ry="24" fill="#0007"/><image class="mob" style="filter:${variantTint()}" data-hp="${F.hp|0}" href="${u}" x="${672-w*k/2}" y="${700-ht*k}" width="${w*k}" height="${ht*k}"/><text x="40" y="72" font-family="Georgia" font-size="46" fill="#fff" stroke="#123" stroke-width="1">${F.n}</text></svg>`;return}
  if(S&&PIC[tab]){SC.h=`<svg viewBox="0 0 1344 756"><image style="filter:${landTint(tab)}" href="${PIC[tab]}" width="1344" height="756"/><text x="40" y="72" font-family="Georgia" font-size="46" fill="#fff" stroke="#123" stroke-width="1">${p[0]}</text></svg>`;return}
- const bg=S&&BG[tab];if(bg){SC.h=`<svg viewBox="0 0 1344 756"><image href="${bg[0]}" width="1344" height="756"/><ellipse cx="${bg[1]}" cy="${bg[2]+44}" rx="80" ry="14" fill="#0006"/><image href="${hero()[0]}" x="${bg[1]-hero()[1]/2}" y="${578+(hero()[3]||0)-(hero()[2]||300)}" width="${hero()[1]}" height="${hero()[2]||300}"/><g transform="translate(${bg[1]} ${bg[2]-55}) scale(2.3) translate(-400 -190)"><g id="ring">${e.map((x,j)=>{const a=j/e.length*6.283;return `<circle cx="${400+62*Math.cos(a)}" cy="${190+62*Math.sin(a)}" r="6" fill="${x[1]}" stroke="#173c42"/>`}).join('')}</g></g><text x="40" y="72" font-family="Georgia" font-size="46" fill="#fff" stroke="#123" stroke-width="1">${p[0]}</text></svg>`;return}
+ if(S&&BG[tab]){SC.h=auraScene(S.l,S.g||'nam',e,p[0]);return}
  SC.h=`<svg viewBox="0 0 800 260"><linearGradient id="s" x2="0" y2="1"><stop stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient><rect width="800" height="260" fill="url(#s)"/><circle cx="610" cy="70" r="42" fill="#ffeabb"/>${hill(130,'#0004',1)}${hill(170,'#0006',4)}${hill(225,'#102b30',2)}
  <g fill="#071a1d"><circle cx="400" cy="170" r="13"/><path d="M400 180q-22 4-22 34l-20 14q42 14 84 0l-20-14q0-30-22-34"/></g><g id="ring">${e.map((x,j)=>{const a=j/e.length*6.283;return `<circle cx="${400+62*Math.cos(a)}" cy="${190+62*Math.sin(a)}" r="8" fill="${x[1]}"/>`}).join('')}</g>
  <text x="24" y="42" font-family="Georgia" font-size="28" fill="#fff" stroke="#123" stroke-width=".8">${S?p[0]:'Phàm Lộ Trường Sinh'}</text></svg>`}

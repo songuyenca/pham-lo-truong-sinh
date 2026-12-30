@@ -87,3 +87,27 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 .spirit svg{display:block;width:100%;border-radius:12px}.skchoice button:focus-visible{outline:2px solid #f2ce82}.skchoice small,.skbook,details{overflow-wrap:anywhere}.skchoice button{white-space:normal;max-width:100%}
 .groups34{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0}.groups34 button{font-size:12px;padding:7px 1px;min-height:40px;margin:0}.land34{display:flex;gap:12px;align-items:center;border-top:1px solid #8e80654d;padding:12px 0}.land34 img{width:30%;aspect-ratio:1.2;object-fit:cover;border-radius:8px}.zone34{padding:12px;margin:14px 0;border:1px solid #97836370;border-radius:10px}.zone34 h3{margin:5px 0}.zone34 details{padding-top:10px}
 .way-art{width:42px;height:42px;vertical-align:middle;object-fit:contain;margin-right:7px}
+.aura g[class^="fx-"]{transform-origin:0 0}
+.fx-grid{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0}
+.fx-grid button{padding:9px 1px;font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+.fx-breathe{animation:qiBreath 4.6s ease-in-out infinite alternate}
+.fx-rise{animation:qiRise 5s ease-in-out infinite}
+.fx-orbit{animation:qiSpin 20s linear infinite}
+.fx-spin{animation:qiSpin 4s linear infinite}
+.fx-float{animation:qiFloat 2.4s ease-in-out infinite alternate}
+.fx-pulse{animation:qiPulse 2s ease-in-out infinite alternate}
+.fx-wave{animation:qiWave 6s ease-out infinite}
+.fx-warp{animation:qiWarp 3.6s ease-in-out infinite alternate}
+.fx-gather{animation:qiGather 4.2s ease-in-out infinite}
+@keyframes qiBreath{to{transform:translateY(-4px)}}
+@keyframes qiSpin{to{transform:rotate(360deg)}}
+@keyframes qiPulse{from{opacity:.54}to{opacity:1}}
+@keyframes qiRise{0%,100%{opacity:0}28%,72%{opacity:1}50%{transform:translate(20px,-127px)}100%{transform:translate(-8px,-262px)}}
+@keyframes qiWave{0%{transform:scale(.55);opacity:0}34%{opacity:1}100%{transform:scale(1.68);opacity:0}}
+@keyframes qiFloat{to{transform:translateY(-21px)}}
+@keyframes qiWarp{from{transform:rotate(-18deg) scale(.88,1)}to{transform:rotate(18deg) scale(1.12,.92)}}
+@keyframes qiGather{0%{opacity:0;transform:translate(224px,0)}40%{opacity:1;transform:translate(74px,-24px)}75%{opacity:1;transform:translate(-49px,17px)}100%{opacity:0;transform:translate(-180px,34px)}}
+}
+.fx-offscreen .aura g{animation-play-state:paused}
+@media(max-width:420px){.guest #app>.card:has(.fx-grid){padding:12px}.fx-grid button{min-height:44px}}
