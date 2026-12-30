@@ -18,7 +18,7 @@ const GUIDE=`<p><b>Sơn hà · 30 vùng.</b> Chọn cảnh giới rồi mở vù
 <h3>Hướng dẫn từ A đến Z</h3>
 <p><b>Mục tiêu.</b> Hoàn thành 13 chương Nhân Giới, rồi chọn Vượt giới ở Bản đồ. 42 chặng Linh Giới dẫn đến chương 2446. Chỉ số, chi phí, cơ chế lựa chọn và trận đấu là quy ước của game.</p>
 <p><b>Màn hình.</b> Bản đồ để chọn nơi đến (ổ khóa là chưa đủ cảnh giới), thẻ nhân vật ghi tu vi, máu, tuổi, đan độc, linh thạch, bên dưới là nhiệm vụ và nhật ký.</p>
-<p><b>1. Tạo nhân vật.</b> Nhập tên, trắc linh căn tối đa 5 lần dùng chung cho mọi tên trong cùng trình duyệt và địa chỉ game, giữ kết quả lần cuối. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Tính cách được chia ngẫu nhiên, mỗi loại có thiên phú riêng.</p>
+<p><b>1. Tạo nhân vật.</b> Mỗi nhân vật mới có 5 lượt trắc riêng. Quay lại đúng tên đang tạo trên trình duyệt này để tiếp tục số lượt còn lại. Nhập đạo giữ kết quả gần nhất. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Tính cách được chia ngẫu nhiên, mỗi loại có thiên phú riêng.</p>
 <p><b>2. Năm đầu tiên.</b> Vào Động phủ, bế quan một lần, gieo linh thảo, nhỏ lục dịch một lần (đủ 100 năm), luyện Tụ Khí Đan. Về bản đồ lĩnh thưởng nhiệm vụ.</p>
 <p><b>3. Tu vi và đột phá.</b> Đầy thanh tu vi thì bấm Đột phá. Đan độc làm giảm tỉ lệ thành công, bế quan hoặc dùng Thanh Linh Tán để giải.</p>
 <p><b>4. Chiến đấu.</b> Tấn công, dùng Lôi Tiêu Phù (đòn gấp ba), Thủ hồi máu tối đa hai lần mỗi trận. Trùm dưới 55% máu chuyển giai đoạn, gặp Phá thủ hãy đánh, hoặc Độn tẩu. Tại Nhân Giới thua trận thường hoặc trùm mất nửa linh thạch. Tại Linh Giới, thua mất 10% thạch và 35% tu vi, cần dưỡng thương hai lượt. Thua ở Tàn đồ mất 15%. Trước khi gặp trùm nên đầy máu và có vài lá phù.</p>

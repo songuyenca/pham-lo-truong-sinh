@@ -89,35 +89,34 @@ function safeUp(){
 function eat(){if(!S.i.tk||S.x>=need()||S.l>=TOP)return;S.i.tk--;S.doses=(S.doses||0)+1;S.x=Math.min(need(),S.x+need()*.3*boost());S.tox=Math.min(100,S.tox+12);log('Dùng Tụ Khí Đan. Đan độc tích lại.')}
 /* LINH CĂN */
 function gen(){let v=R(100),r=0;while((v-=ROOT[r][1])>=0&&r<5)r++;const k=ROOT[r][4];return{r,e:r==4?[DI[I(3)]]:[...EL].sort(()=>R(1)-.5).slice(0,k)}}
-// One budget across all character names in this browser profile and origin.
-const rollKey=DBKEY+'.deviceRoll32'
-let deviceDraft=null
+// A draft belongs to one character. The old device-wide result has no owner.
+const rollDrafts=new Map()
+const draftKey=name=>DBKEY+'.draft34.'+name
 function resumeRoll(){
+ let draft=rollDrafts.get(who)
  try{
-  let saved=JSON.parse(localStorage.getItem(rollKey))
-  if(!saved&&!deviceDraft){
-   let count=0,last=null
-   for(let j=0;j<localStorage.length;j++){
-    const key=localStorage.key(j)
-    if(!key?.startsWith(DBKEY+'.roll.'))continue
-    const d=JSON.parse(localStorage.getItem(key))
-    if(d?.roll?.e&&Number.isInteger(d.n)){count+=d.n;last=d.roll}
-   }
-   if(last){saved={n:Math.min(5,count),roll:last};localStorage.setItem(rollKey,JSON.stringify(saved))}
+  const saved=JSON.parse(localStorage.getItem(draftKey(who)))
+  if(Number.isInteger(saved?.n)&&saved.n>0&&saved.n<=5&&saved.n>=(draft?.n||0)&&Number.isInteger(saved.roll?.r)&&ROOT[saved.roll.r]&&Array.isArray(saved.roll.e)){
+   draft=saved;rollDrafts.set(who,draft)
   }
-  if(saved?.roll&&Array.isArray(saved.roll.e)&&ROOT[saved.roll.r]&&Number.isInteger(saved.n)&&saved.n>=(deviceDraft?.n||0))deviceDraft=saved
  }catch{}
- n=Math.min(5,deviceDraft?.n||0);roll=deviceDraft?.roll||null
+ n=draft?.n||0;roll=draft?.roll||null
 }
 function reroll(){
- if(!who)return
+ if(!who||S)return
  resumeRoll()
  if(n>=5){draw();return}
- n++;roll=gen();deviceDraft={roll,n}
- try{localStorage.setItem(rollKey,JSON.stringify(deviceDraft))}catch{}
+ n++;roll=gen()
+ const draft={roll,n}
+ rollDrafts.set(who,draft)
+ try{localStorage.setItem(draftKey(who),JSON.stringify(draft))}catch{}
  draw()
 }
-function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;S.hp=hpMax();draw()}
+function finishDraft(name){
+ rollDrafts.delete(name)
+ try{localStorage.removeItem(draftKey(name))}catch{}
+}
+function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;S.hp=hpMax();draw();finishDraft(name)}
 const OPEN={
  7:'Huyết Sắc Cấm Địa đã mở. Sưu tầm ba mầm chủ dược.',
  13:'Vượt biển tới Loạn Tinh Hải. Thử mở rạn san hô để nuôi Phệ Kim Trùng.',

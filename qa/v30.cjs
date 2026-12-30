@@ -11,21 +11,21 @@ function openName(name){
  click('Vào game')
 }
 function testDrafts(blocked){
- game=engine(file,false,{'pltsv29.roll':'{"n":5,"roll":{"r":1}}'})
+ game=engine(file,false,{'pltsv29.deviceRoll32':JSON.stringify({n:5,roll:{r:1,e:[]}}),'pltsv29.roll':'{"n":5,"roll":{"r":1}}'})
  if(blocked)game.ctx.localStorage=null
  openName('A');yes('n===0&&!roll')
  click('Trắc linh căn')
  for(let j=0;j<4;j++)click('Trắc lại')
  const first=run('JSON.stringify(roll)')
  run('reroll()');yes("n===5&&!$('app').innerHTML.includes('Trắc đến')")
- click('←');openName('B');yes('n===5&&!!roll')
- run('reroll()');yes('n===5');click('←')
+ click('←');openName('B');yes('n===0&&!roll')
+ click('Trắc linh căn');yes('n===1');click('←')
  if(!blocked)game=engine(file,false,game.db)
  openName(' A ');yes('n===5');assert.equal(run('JSON.stringify(roll)'),first)
- click('←');openName('B');yes('n===5&&!!roll')
+ click('←');openName('B');yes('n===1&&!!roll')
  run('for(let j=0;j<8;j++)reroll()');yes('n===5')
  click('Nhập đạo');yes('S.name==="B"')
- run('logout();draw()');openName('A');yes('n===5');assert.equal(run('JSON.stringify(roll)'),first)
+ run('logout();draw()');openName('C');yes('n===0&&!roll');click('←');openName('A');yes('n===5');assert.equal(run('JSON.stringify(roll)'),first)
  click('←');openName('B');yes('S.name==="B"')
 }
 testDrafts(true)

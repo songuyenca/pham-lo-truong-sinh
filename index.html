@@ -591,35 +591,34 @@ function safeUp(){
 function eat(){if(!S.i.tk||S.x>=need()||S.l>=TOP)return;S.i.tk--;S.doses=(S.doses||0)+1;S.x=Math.min(need(),S.x+need()*.3*boost());S.tox=Math.min(100,S.tox+12);log('Dùng Tụ Khí Đan. Đan độc tích lại.')}
 /* LINH CĂN */
 function gen(){let v=R(100),r=0;while((v-=ROOT[r][1])>=0&&r<5)r++;const k=ROOT[r][4];return{r,e:r==4?[DI[I(3)]]:[...EL].sort(()=>R(1)-.5).slice(0,k)}}
-// One budget across all character names in this browser profile and origin.
-const rollKey=DBKEY+'.deviceRoll32'
-let deviceDraft=null
+// A draft belongs to one character. The old device-wide result has no owner.
+const rollDrafts=new Map()
+const draftKey=name=>DBKEY+'.draft34.'+name
 function resumeRoll(){
+ let draft=rollDrafts.get(who)
  try{
-  let saved=JSON.parse(localStorage.getItem(rollKey))
-  if(!saved&&!deviceDraft){
-   let count=0,last=null
-   for(let j=0;j<localStorage.length;j++){
-    const key=localStorage.key(j)
-    if(!key?.startsWith(DBKEY+'.roll.'))continue
-    const d=JSON.parse(localStorage.getItem(key))
-    if(d?.roll?.e&&Number.isInteger(d.n)){count+=d.n;last=d.roll}
-   }
-   if(last){saved={n:Math.min(5,count),roll:last};localStorage.setItem(rollKey,JSON.stringify(saved))}
+  const saved=JSON.parse(localStorage.getItem(draftKey(who)))
+  if(Number.isInteger(saved?.n)&&saved.n>0&&saved.n<=5&&saved.n>=(draft?.n||0)&&Number.isInteger(saved.roll?.r)&&ROOT[saved.roll.r]&&Array.isArray(saved.roll.e)){
+   draft=saved;rollDrafts.set(who,draft)
   }
-  if(saved?.roll&&Array.isArray(saved.roll.e)&&ROOT[saved.roll.r]&&Number.isInteger(saved.n)&&saved.n>=(deviceDraft?.n||0))deviceDraft=saved
  }catch{}
- n=Math.min(5,deviceDraft?.n||0);roll=deviceDraft?.roll||null
+ n=draft?.n||0;roll=draft?.roll||null
 }
 function reroll(){
- if(!who)return
+ if(!who||S)return
  resumeRoll()
  if(n>=5){draw();return}
- n++;roll=gen();deviceDraft={roll,n}
- try{localStorage.setItem(rollKey,JSON.stringify(deviceDraft))}catch{}
+ n++;roll=gen()
+ const draft={roll,n}
+ rollDrafts.set(who,draft)
+ try{localStorage.setItem(draftKey(who),JSON.stringify(draft))}catch{}
  draw()
 }
-function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;S.hp=hpMax();draw()}
+function finishDraft(name){
+ rollDrafts.delete(name)
+ try{localStorage.removeItem(draftKey(name))}catch{}
+}
+function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;S.hp=hpMax();draw();finishDraft(name)}
 const OPEN={
  7:'Huyết Sắc Cấm Địa đã mở. Sưu tầm ba mầm chủ dược.',
  13:'Vượt biển tới Loạn Tinh Hải. Thử mở rạn san hô để nuôi Phệ Kim Trùng.',
@@ -930,7 +929,7 @@ function draw(){
  scene();const a=$('app'),side=$('side')
  $('layout').className=!S?'guest':F?'combat':''
  if(!S){side.innerHTML='';view=view==='help'?'help':''}
- if(!S){if(!who){a.innerHTML=loginView();return}const r=roll&&ROOT[roll.r];a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${r?roll.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · 5 lượt dùng chung trên trình duyệt này. Đổi tên hoặc nhập đạo vẫn giữ kết quả cuối.</small><div>${btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?`${btn('Nhập đạo','begin()',0,'g')}`:''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
+ if(!S){if(!who){a.innerHTML=loginView();return}const r=roll&&ROOT[roll.r];a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${r?roll.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · Còn ${5-n} lượt cho nhân vật này. Nhập đạo sẽ giữ kết quả trắc gần nhất.</small><div>${btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?`${btn('Nhập đạo','begin()',0,'g')}`:''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
  let lock=!!F||E!=null
  if(lock)view=''
  
@@ -1327,7 +1326,7 @@ const GUIDE=`<p><b>Sơn hà · 30 vùng.</b> Chọn cảnh giới rồi mở vù
 <h3>Hướng dẫn từ A đến Z</h3>
 <p><b>Mục tiêu.</b> Hoàn thành 13 chương Nhân Giới, rồi chọn Vượt giới ở Bản đồ. 42 chặng Linh Giới dẫn đến chương 2446. Chỉ số, chi phí, cơ chế lựa chọn và trận đấu là quy ước của game.</p>
 <p><b>Màn hình.</b> Bản đồ để chọn nơi đến (ổ khóa là chưa đủ cảnh giới), thẻ nhân vật ghi tu vi, máu, tuổi, đan độc, linh thạch, bên dưới là nhiệm vụ và nhật ký.</p>
-<p><b>1. Tạo nhân vật.</b> Nhập tên, trắc linh căn tối đa 5 lần dùng chung cho mọi tên trong cùng trình duyệt và địa chỉ game, giữ kết quả lần cuối. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Tính cách được chia ngẫu nhiên, mỗi loại có thiên phú riêng.</p>
+<p><b>1. Tạo nhân vật.</b> Mỗi nhân vật mới có 5 lượt trắc riêng. Quay lại đúng tên đang tạo trên trình duyệt này để tiếp tục số lượt còn lại. Nhập đạo giữ kết quả gần nhất. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Tính cách được chia ngẫu nhiên, mỗi loại có thiên phú riêng.</p>
 <p><b>2. Năm đầu tiên.</b> Vào Động phủ, bế quan một lần, gieo linh thảo, nhỏ lục dịch một lần (đủ 100 năm), luyện Tụ Khí Đan. Về bản đồ lĩnh thưởng nhiệm vụ.</p>
 <p><b>3. Tu vi và đột phá.</b> Đầy thanh tu vi thì bấm Đột phá. Đan độc làm giảm tỉ lệ thành công, bế quan hoặc dùng Thanh Linh Tán để giải.</p>
 <p><b>4. Chiến đấu.</b> Tấn công, dùng Lôi Tiêu Phù (đòn gấp ba), Thủ hồi máu tối đa hai lần mỗi trận. Trùm dưới 55% máu chuyển giai đoạn, gặp Phá thủ hãy đánh, hoặc Độn tẩu. Tại Nhân Giới thua trận thường hoặc trùm mất nửa linh thạch. Tại Linh Giới, thua mất 10% thạch và 35% tu vi, cần dưỡng thương hai lượt. Thua ở Tàn đồ mất 15%. Trước khi gặp trùm nên đầy máu và có vài lá phù.</p>

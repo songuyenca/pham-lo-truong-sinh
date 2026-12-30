@@ -18,7 +18,7 @@ Bộ kiểm thử trình duyệt tùy chọn dùng Playwright và Chromium. Có 
 
 ## Bản lưu
 
-Dùng lại khóa pltsv29 trên cùng trình duyệt, cùng địa chỉ. Nên xuất JSON trước khi đổi máy hoặc mở tệp khác. Khi nạp JSON, bảng 12 đối thủ tạo lại, nhân vật trùng tên được thêm số. Không có đồng bộ tài khoản. Giới hạn trắc áp dụng với một lượt tạo nhân vật trong cùng bộ nhớ trình duyệt. Lượt mới sau khi nhập đạo. Không dùng nhiều tab cùng lúc.
+Dùng lại khóa pltsv29 trên cùng trình duyệt, cùng địa chỉ. Nên xuất JSON trước khi đổi máy hoặc mở tệp khác. Khi nạp JSON, bảng 12 đối thủ tạo lại, nhân vật trùng tên được thêm số. Không có đồng bộ tài khoản. Mỗi tên đang tạo có 5 lượt trắc riêng trên trình duyệt này. Nhập đạo xong sẽ dọn bản nháp của tên đó. Không dùng nhiều tab cùng lúc.
 
 ## Kiểm thử cân bằng
 
