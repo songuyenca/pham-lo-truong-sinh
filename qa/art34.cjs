@@ -6,10 +6,14 @@ yes("F.sky&&tab==='m13'&&PIC.m13===EXTRA['map-13']&&PIC.m12===EXTRA['map-12']&&S
 run("S.enc.area='son';S=unpackGame(JSON.stringify(S))[0];tab=S.enc.area;F=S.enc.fight;draw()")
 yes("tab==='son'&&SC.v.includes(PIC.m13)&&SC.v.includes(EXTRA['mob-13-01'])&&MOB[F.n]===MOB['Sa trùng']")
 run("F=null;tab='dong';S.l=24")
-yes("hero()===HEROES.nam5")
+yes("hero()===HEROES.nam5&&hero('nu')===HEROES.nu5")
 for(let i=25;i<=32;i++){
  run('S.l='+i+';scene()')
- yes("hero()[0]&&hero()[0]===EXTRA[highRobes[S.l-25]]&&SC.v.includes(hero()[0])&&hero('nu')===HEROES.nu5")
+ yes("hero()[0]&&hero()[0]===EXTRA[highRobes[S.l-25]]&&SC.v.includes(hero()[0])")
+ run("S.g='nu';S.awake=1;view='';scene()")
+ yes("hero()[0]===EXTRA[['nu-lh-01','nu-lh-02','nu-lh-03','nu-hop-01','nu-hop-02','nu-hop-03','nu-dt','nu-pt'][S.l-25]]&&SC.v.includes(hero()[0])&&hero()[0]!==hero('nam')[0]")
+ if([25,28,31].includes(i))yes('ascension().includes(hero()[0])')
+ run("S.g='nam'")
 }
 yes("['sword','alchemy','body','formation','wanderer'].every((k,i)=>wayArt(i+1).includes(EXTRA['path-'+k])&&wayPanel().includes(wayArt(i+1)))")
 console.log('Art bindings passed',process.argv[2])

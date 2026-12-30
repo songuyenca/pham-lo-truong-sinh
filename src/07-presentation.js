@@ -9,7 +9,9 @@ const HEROES={nu5:['@@nu5.png@@',299,332,16],nam5:['@@nam5.png@@',299,332,16],nu
 let sex='nam';
 const highRobes=['nam-lh-01','nam-lh-02','nam-lh-03','nam-hop-01','nam-hop-02','nam-hop-03','nam-dt','nam-pt']
 function hero(g=S.g||'nam',t=S.l<13?1:S.l<16?2:S.l<19?3:S.l<22?4:5){
- const art=g==='nam'&&t===5&&EXTRA[highRobes[S.l-25]]
+ const robe=highRobes[S.l-25]
+ const art=t===5&&robe&&EXTRA[robe.replace('nam-',g+'-')]
+ if(art&&g==='nu')return [art,298,345,16]
  if(art)return [art,328,345,16]
  while(t>1&&!HEROES[g+t])t--;return HEROES[g+t]}
 const sexPick=()=>'<div>'+[['nam','Nam'],['nu','Nữ']].map(([k,t])=>btn('<img src="'+HEROES[k+1][0]+'" alt="" style="display:block;height:110px;margin:auto">'+t,"sex='"+k+"'",0,sex==k?'g':'')).join('')+'</div>';
