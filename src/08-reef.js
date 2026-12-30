@@ -35,7 +35,7 @@ function reefUI(){
  ${a.bed?btn('Mở lá · 1 giọt',"marine('grow')",S.lu<1):btn('Đặt cây · 60 linh thạch',"marine('start')",S.stone<60)}
  ${btn('Dẫn yêu · 1 lá · '+(420+65*(S.l-13))+' máu / '+(65+7*(S.l-13))+' công',"marine('lure')",!a.stored ,'g')}
  <p><small>Trận 3 tháng · địch mạnh hơn bình thường · thắng nhận 2 nội đan thay cho lượt rơi ngẫu nhiên.</small></p>
- <div class="intent"><b>${art("swarm","Phệ Kim Trùng")}Phệ Kim Trùng　${'◆'.repeat(a.brood)+'◇'.repeat(3-a.brood)}</b><br>
+ <div class="intent"><b>${art(a.brood>=2?"pet-beetle-0"+a.brood:"swarm","Phệ Kim Trùng")}Phệ Kim Trùng　${'◆'.repeat(a.brood)+'◇'.repeat(3-a.brood)}</b><br>
  ${!a.catch?'Thắng trận dẫn yêu đầu tiên để tìm trứng.':(a.brood?'Khi thủ đúng trọng kích, đàn trùng gây thêm '+a.brood*40+'% công.':'Đã có trứng. Ấp trứng trên rạn để nhận chủ.')+(a.brood<3?'<br>'+btn((a.brood?'Tiến giai':'Ấp trứng')+' · '+req+' lá + 1 nội đan',"marine('feed')",a.stored<req||S.c.core<1):'')}</div>
  <details data-panel="reef"><summary>Đọc Tàng thư · Chương 391</summary><p>Trong truyện, Nghê Thường Thảo mọc trên san hô, có 13 lá cuộn, khoảng hơn trăm năm mở một lá. Hương tỏa trong 6–7 ngày, có thể dẫn dụ yêu thú biển.</p><small>Trong game, giữ lá trong kho, đổi nội đan để nuôi trùng và hiệu ứng phản kích là quy ước cân bằng riêng.</small></details>`
 }

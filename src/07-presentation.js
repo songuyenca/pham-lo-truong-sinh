@@ -18,7 +18,17 @@ function hero(g=S.g||'nam',t,l=S.l){
 const sexPick=()=>'<div>'+[['nam','Nam'],['nu','Nữ']].map(([k,t])=>btn('<img src="'+HEROES[k+1][0]+'" alt="" style="display:block;height:110px;margin:auto">'+t,"sex='"+k+"'",0,sex==k?'g':'')).join('')+'</div>';
 /* HIỂN THỊ */
 const ICONS=['phu','tk','hl','dt','tl','Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả','core','tc','ht','ka','Cửu Khúc Linh Sâm','ma','sword','khien','canh','si','tho','binh','s1','s2','s3','s4','Linh thảo'];
-const ic=k=>{if(k=='htd')return art('pill-htd','Hóa Thần Đan')||'<i class="pill29" aria-hidden="true"></i>';const i=ICONS.indexOf(k);return `<i class="ic" style="background-position:${i%5*25}% ${(i/5|0)*25}%"></i>`};
+const itemArt342={tc:'pill-tc',ht:'pill-ht',ka:'pill-ka',tk:'pill-04',hl:'pill-05',dt:'pill-06',si:'artifact-wings',binh:'artifact-bottle'}
+function showCatalog342(panel){
+ if(!panel.open||panel.lastElementChild.childElementCount)return
+ const groups=[
+  ['Đan dược',['tc','ht','ka','tk','hl','dt'].map(k=>[itemArt342[k],IT[k][0]])],
+  ['Linh thú & linh trùng',[['pet-hun','Đề Hồn Thú'],['pet-frost','Lục Dực Sương Công'],['pet-fox','Ngân Nguyệt'],['pet-leopard','Báo Lân Thú'],['pet-beetle-02','Phệ Kim Trùng · II'],['pet-beetle-03','Phệ Kim Trùng · III']]],
+  ['Pháp bảo',[['artifact-cauldron','Hư Thiên Đỉnh'],['artifact-wings','Phong Lôi Sí'],['artifact-mountain','Nguyên Từ Thần Sơn'],['artifact-ruler','Bát Linh Xích'],['artifact-bottle','Chưởng Thiên Bình'],['artifact-heaven-sword','Huyền Thiên Trảm Linh Kiếm']]]
+ ]
+ panel.lastElementChild.innerHTML='<small>Bộ tranh tham khảo gồm cả những linh thú và pháp bảo chưa thể thu thập. Xem vật phẩm đang có ở cuối Hành trang.</small>'+groups.map(([title,list])=>'<h3>'+title+'</h3><div class="catalog342">'+list.map(([id,name])=>'<figure><img loading="lazy" decoding="async" alt="" src="'+EXTRA[id]+'"><figcaption>'+name+'</figcaption></figure>').join('')+'</div>').join('')
+}
+const ic=k=>{if(itemArt342[k]&&EXTRA[itemArt342[k]])return art(itemArt342[k],"");if(k=='htd')return art('pill-htd','Hóa Thần Đan')||'<i class="pill29" aria-hidden="true"></i>';const i=ICONS.indexOf(k);return `<i class="ic" style="background-position:${i%5*25}% ${(i/5|0)*25}%"></i>`};
 const POS={dong:[58,86],cho:[50,45],son:[14,73],cam:[15,23],hai:[79,69],hu:[82,13]};
 function worldMap(){if(S.sky&&S.l<TOP)return spiritMap();return '<div class="map"><img src="'+MAPIMG+'" alt="Bản đồ">'+Object.entries(POS).map(([k,[x,y]])=>{const p=PLACE[k],lock=S.l<(p[3]||0);return `<button class="pin ${k==tab?'g':''}" style="left:${x}%;top:${y}%" ${lock?'disabled title="Cần '+realm(p[3])+'"':''} onclick="home('${k}');draw()">${lock?'🔒 ':''}${p[0]}</button>`}).join('')+'</div>'}
 
@@ -97,7 +107,7 @@ function trailUI(){
 }
 function bag(){
  const items=Object.keys(IT).filter(k=>have(k)>0).map(k=>'<div class="option"><div>'+ic(k)+IT[k][0]+' × '+have(k)+'<br><small>'+IT[k][2]+'</small></div>'+(['tk','hl','dt','tl','tho'].includes(k)?btn('Dùng',"use('"+k+"')",!usable(k)):GEAR.includes(k)&&k!=='ma'?'Đang dùng':'')+'</div>').join('')
- return wayPanel()+depot34()+forgeUI()+'<h3>Thế tu luyện</h3><small>'+PER[S.p][0]+' · '+PER[S.p][1]+'</small>'+PATHS.map(([k,d],i)=>'<div class="option">'+btn(k,'setPath('+i+')',!unlocked(i),stance()===i?'selected':'')+'<small>'+(unlocked(i)?d:'Cần '+TRAIL[i-2][6])+'</small></div>').join('')+'<h3>Hành trang</h3>'+(items||'Chưa có vật phẩm.')+(S.lo?'<p>Thiên Diệp Lộ · Có thể luyện đan Kết Anh.</p>':'')+'<small>Chiến thắng thường '+(S.wins||0)+'　·　Luyện thành '+S.c.brew+' lò　·　Tông môn '+S.bn+' nhiệm vụ</small>'
+ return '<details data-panel="catalog342" ontoggle="showCatalog342(this)"><summary>Đồ giám · 18 minh họa</summary><div></div></details>'+wayPanel()+depot34()+forgeUI()+'<h3>Thế tu luyện</h3><small>'+PER[S.p][0]+' · '+PER[S.p][1]+'</small>'+PATHS.map(([k,d],i)=>'<div class="option">'+btn(k,'setPath('+i+')',!unlocked(i),stance()===i?'selected':'')+'<small>'+(unlocked(i)?d:'Cần '+TRAIL[i-2][6])+'</small></div>').join('')+'<h3>Hành trang</h3>'+(items||'Chưa có vật phẩm.')+(S.lo?'<p>Thiên Diệp Lộ · Có thể luyện đan Kết Anh.</p>':'')+'<small>Chiến thắng thường '+(S.wins||0)+'　·　Luyện thành '+S.c.brew+' lò　·　Tông môn '+S.bn+' nhiệm vụ</small>'
 }
 function farm(){
  const target=n=>n==='Linh thảo'?(S.l>=13&&S.q>=3?500:100):n==='Cửu Khúc Linh Sâm'?(S.l>=19?1500:1000):300
