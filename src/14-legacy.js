@@ -8,7 +8,7 @@ const WAYS=[
  ['Tán tu','Tỉ lệ gặp kỳ ngộ tăng từ 20% lên 30%. Mỗi 4 trận săn thắng nhận thêm 1 nội đan.']
 ]
 const way=k=>S.way===k
-const penalty=()=>({12:12,15:26,18:75,21:155})[S.l]||2
+const penalty=()=>({12:2,15:5,18:14,21:30})[S.l]||2
 const practice=()=>Math.min(6,Math.floor((S.training||0)/24))
 const combatXP=()=>Math.min(6,Math.floor((S.wins||0)/5))
 const insight=()=>Math.min(5,Math.floor((S.doses||0)/3))

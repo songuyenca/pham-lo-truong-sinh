@@ -15,12 +15,12 @@ D.app.querySelectorAll=q=>q==='details[open]'?[section]:[section={dataset:{panel
 run('draw()')
 assert(section.open)
 run('Math.random=()=>.99999')
-for(const [l,years] of [[12,12],[15,26],[18,75],[21,155]]){
+for(const [l,years] of [[12,2],[15,5],[18,14],[21,30]]){
  run("S=fresh('Thi',0,0,EL.slice());S.l="+l+";S.hp=hpMax();S.x=need();S.i[MAJ[S.l][0]]=1;up()")
  ok('S.fail===1&&S.m==='+years*12)
 }
 ok('stagePower(14)[0]>stagePower(13)[0]*1.13')
-run('S.x=need();S.m=(life()-116)*12;auto=1')
+run('S.x=need();S.m=(life()-36)*12;auto=1')
 ok('autoWarning()&&!auto')
 run('S.m=(life()-20)*12;auto=1')
 ok('autoWarning()&&!auto')

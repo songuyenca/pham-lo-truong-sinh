@@ -8,10 +8,11 @@ function step(){
  }
  if(F){
   if(!F.field&&!F.sky&&hr<(F.boss?.2:c.f)&&!F.elite&&F.hp>force()*(F.focus===3?swordRate():.9)&&!S.i.phu)return fight('f')
-  if(intent()==='heavy'&&!F.blocked)return fight('g')
+  if(guardMove(intent())&&!F.blocked)return fight('g')
+  if(F.trick!=null&&!F.turn&&!guardMove(intent())){const i=roots343()[0];if(i!=null)return fight('x'+i)}
   if(F.focus>=3)return fight('s')
   if(F.sky&&F.n==='Mã Lương'&&F.shifted&&!F.sundered)return fight('a')
-  if(!F.field&&(!F.sky||freeSeal()||S.sky.useSeal&&!F.used)&&(S.i.phu||freeSeal())&&(F.boss||c.p>2))return fight('p')
+  if(!sealLocked()&&!F.field&&(!F.sky||freeSeal()||S.sky.useSeal&&!F.used)&&(S.i.phu||freeSeal())&&(F.boss||c.p>2))return fight('p')
   return fight('a')
  }
  if(E>=5)return choose(S.p===7?1:0)
@@ -23,7 +24,7 @@ function step(){
  if(hr<.7)return sit()
  if(!q){if(!S.b)return quest();reroute34();return hunt34(S.b.p)}
  if(q[4]&&q[2]()){
-  if(S.i.phu<3&&shop('phu'))return
+  if(S.i.phu<1&&shop('phu'))return
   if(hr<1)return sit()
   tab=S.q===3?'dong':'hu';return boss()
  }
@@ -44,7 +45,10 @@ function step(){
   if(S.i[m[0]]){
    if(unready())return sit()
    if(!busy&&S.pauseMajor){auto=0;tab='dong';return log('Đã chuẩn bị xong '+REC[m[0]][0]+'. Hãy tự phá quan.')}
-   return up()
+   // Run the same three telegraphs, with a chance of misreading each.
+   beginMind()
+   for(let j=0;j<3;j++)faceMind(R(1)<.72?S.mind.move:-1)
+   return
   }
  }
  if(S.q===5&&S.c.main<3&&!S.i.tc&&S.l<13)return hunt('cam')
@@ -67,7 +71,7 @@ function step(){
    if(S.plot.some(p=>p&&p.n===h))continue
    if(h!=='Linh thảo'&&!S.seed.includes(h)){
     if(shop(h))return
-    if(MAIN.includes(h)&&S.c.main>=3){S.c.main=MAIN.indexOf(h);return hunt('cam')}
+    if(MAIN.includes(h))return S.stone<price(h)?hunt('cam'):wait()
     return hunt('hai')
    }
    let j=S.plot.indexOf(null)

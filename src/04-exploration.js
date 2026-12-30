@@ -7,7 +7,7 @@ function go(){if(!PLACE[tab]?.[4]||S.l<PLACE[tab][3]||F||E!=null)return;time(3);
  if(tab=='cam'&&S.c.main<3)S.dry=(S.dry||0)+1;
  if(r<(way(5)?.30:.20)){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
  if(r<.4+luck()){const g=15+I(20);S.stone+=g;return log('Hái được linh vật, bán '+g+' linh thạch.')}
- const k=.8+R(.4);const enemy=[p[4],...SPECIES[tab]][I(3)];log('Chạm trán '+enemy+' tại '+p[0]+'.');F={n:enemy,hp:p[5]*k|0,max:p[5]*k|0,a:p[6]*k|0}}
+ const k=.8+R(.4);const enemy=[p[4],...SPECIES[tab]][I(3)];log('Chạm trán '+enemy+' tại '+p[0]+'.');F={n:enemy,hp:p[5]*k|0,max:p[5]*k|0,a:p[6]*k|0};trainEnemy(tab,k)}
 // Original optional campaign. Four chapters per cycle, preserving all main-story rewards.
 const TRAIL=[
  ['son','Vết mực dưới trăng','Trên tấm da cũ, dấu chân sói vòng quanh một gốc tùng. Bên dưới là nét bút còn ướt.','Dùng lục dịch hiện chữ','1 giọt', 'Giữ bình, lần theo dấu chân','Mộc ấn','Mở thế Hồi Xuân. Khi thủ, hồi 12% thay cho 7% máu.'],

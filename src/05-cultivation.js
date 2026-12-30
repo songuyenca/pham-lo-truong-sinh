@@ -14,7 +14,7 @@ function odds33(){
 }
 const chance=()=>odds33()[0]
 function rateText(){const [v,why]=odds33();return '<p class="lore">'+why+' → <b>'+v+'%</b></p>'}
-function up(){if(S.l>=22)return skyBreak();if(S.l>=TOP||S.x<need())return;if(unready())return log(unready()+' mới được đột phá đại cảnh giới.');const c=chance(),m=MAJ[S.l];if(m&&S.i[m[0]])S.i[m[0]]--;const [a,h]=rawStats(S.l);
+function up(extra=0){if(S.l>=22)return skyBreak();if(S.l>=TOP||S.x<need())return;if(unready())return log(unready()+' mới được đột phá đại cảnh giới.');const c=chance()===1?1:Math.min(100,chance()+extra),m=MAJ[S.l];if(m&&S.i[m[0]])S.i[m[0]]--;const [a,h]=rawStats(S.l);
  if(R(100)<c){S.l++;S.awake=OPEN[S.l]&&!busy?1:0;S.x=0;S.fail=0;S.hp=hpMax();E=null;log('⚡ Đột phá! Ngươi đã là '+realm()+' · Công +'+(atk()-a)+' · Máu +'+(hpMax()-h));if(!busy)document.body.insertAdjacentHTML('beforeend','<div class="flash" style="position:fixed;inset:0;background:radial-gradient(circle,#ffeabb63,transparent);pointer-events:none" onanimationend="this.remove()"></div>')}
  else{S.x*=m?.4:.8;S.hp=hpMax()*.3|0;if(m){if(c>1)S.fail=Math.min(8,(S.fail||0)+1);S.tox=Math.min(100,S.tox+25);log(c>1?'Phá quan thất bại. Tích lũy thêm 7 điểm phần trăm khi dùng đan, tối đa 8 lần.':'Không có đan, cơ hội chỉ 1%. Không tích lũy trợ lực.')}else log('Đột phá thất bại, kinh mạch tổn thương.');time(12*penalty())}}
 function plant(j,nm){if(j<0||j>=3||S.plot[j]||(nm&&!S.seed.includes(nm)))return;if(nm){S.seed.splice(S.seed.indexOf(nm),1)}else{if(S.stone<5)return;S.stone-=5}S.plot[j]={n:nm||'Linh thảo',age:1};log('Đã gieo '+S.plot[j].n+' ở ô '+(j+1)+'.')}
@@ -83,31 +83,55 @@ function retreat(){
 function safeUp(){
  if(MAJ[S.l]&&chance()>1&&16+S.m/12+penalty()>=life()&&!confirm('Phá quan thất bại sẽ hết thọ nguyên. Vẫn tiếp tục?'))return
  if(MAJ[S.l]&&chance()===1&&!confirm('Chưa có '+REC[MAJ[S.l][0]][0]+'. Chỉ 1% thành công, thất bại mất '+penalty()+' năm và không cộng trợ lực. Vẫn thử?'))return
+ if(MAJ[S.l]&&S.x>=need()&&!unready())return beginMind()
  up()
 }
 
 function eat(){if(!S.i.tk||S.x>=need()||S.l>=TOP)return;S.i.tk--;S.doses=(S.doses||0)+1;S.x=Math.min(need(),S.x+need()*.3*boost());S.tox=Math.min(100,S.tox+12);log('Dùng Tụ Khí Đan. Đan độc tích lại.')}
 /* LINH CĂN */
 function gen(){let v=R(100),r=0;while((v-=ROOT[r][1])>=0&&r<5)r++;const k=ROOT[r][4];return{r,e:r==4?[DI[I(3)]]:[...EL].sort(()=>R(1)-.5).slice(0,k)}}
-// A draft belongs to one character. The old device-wide result has no owner.
+// Character drafts share a fixed 24-hour allowance on this origin.
+const budgetKey=DBKEY+'.roll343'
+let allowance={count:0,end:0}
+function readBudget(){
+ try{
+  const a=JSON.parse(localStorage.getItem(budgetKey))
+  if(Number.isInteger(a?.count)&&a.count>=0&&a.count<=5&&Number.isFinite(a.end))allowance=a
+ }catch{}
+ if(Date.now()>=allowance.end)allowance={count:0,end:0}
+ n=allowance.count
+}
+addEventListener('storage',e=>{if(e.key===budgetKey&&!S&&who)draw()})
+setInterval(()=>{if(!S&&who&&allowance.end&&Date.now()>=allowance.end)draw()},1000)
+
 const rollDrafts=new Map()
 const draftKey=name=>DBKEY+'.draft34.'+name
 function resumeRoll(){
  let draft=rollDrafts.get(who)
  try{
   const saved=JSON.parse(localStorage.getItem(draftKey(who)))
-  if(Number.isInteger(saved?.n)&&saved.n>0&&saved.n<=5&&saved.n>=(draft?.n||0)&&Number.isInteger(saved.roll?.r)&&ROOT[saved.roll.r]&&Array.isArray(saved.roll.e)){
+  if(Number.isInteger(saved?.n)&&saved.n>0&&saved.n<=5&&(saved.at||0)>=(draft?.at||0)&&Number.isInteger(saved.roll?.r)&&ROOT[saved.roll.r]&&Array.isArray(saved.roll.e)){
    draft=saved;rollDrafts.set(who,draft)
   }
  }catch{}
- n=draft?.n||0;roll=draft?.roll||null
+ readBudget();roll=draft?.roll||null
 }
 function reroll(){
+ if(globalThis.navigator?.locks?.request){
+  const owner=who
+  return navigator.locks.request(budgetKey,()=>{if(owner===who)spendRoll343()})
+ }
+ spendRoll343()
+}
+function spendRoll343(){
  if(!who||S)return
  resumeRoll()
  if(n>=5){draw();return}
- n++;roll=gen()
- const draft={roll,n}
+ if(!n)allowance.end=Date.now()+86400000
+ allowance.count=++n
+ try{localStorage.setItem(budgetKey,JSON.stringify(allowance))}catch{}
+ roll=gen()
+ const draft={roll,n,at:Date.now()}
  rollDrafts.set(who,draft)
  try{localStorage.setItem(draftKey(who),JSON.stringify(draft))}catch{}
  draw()

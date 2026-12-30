@@ -72,6 +72,7 @@ function hunt34(key,h=0){
  const j=h?h+2:I(3),n=p.names[j],base=stagePower(p.l)
  const hp=Math.round(base[0]*[4.8,8,12][h]*(.92+R(.16))),a=Math.max(1,Math.round(base[1]*[.105,.138,.158][h]))
  F={field:key,campaign:!!(S.sky?.mode&&(auto||busy)&&S.l<TOP),n,hp,max:hp,a,boss:h===2,pattern:I(4),focus:Math.min(3,marks()>=4?1:0)}
+ if(!h)trainEnemy(key,hp/(base[0]*4.8))
  if(w.focus){F.focus=3;w.focus=0}
  log(p.name+' · '+n+' · '+realm(p.l))
 }

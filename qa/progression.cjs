@@ -40,7 +40,7 @@ run("bid(1.5);let balance=S.stone;bid(1.5)");yes("S.stone===balance&&balance<100
 run("let before=per();wait()");yes("per()===before+1")
 run("let xdb=JSON.stringify(DB);let original=JSON.stringify(S);let recovered=unpackGame(xdb);")
 yes("recovered[0].earned[9]>0")
-run("S.m=0;S.l=18;S.q=9;S.x=0;S.b=null;S.hp=hpMax();S.i.phu=9;home();boss();draw();while(F) fight('p');draw()")
+run("S.m=0;S.l=18;S.q=9;S.x=0;S.b=null;S.hp=hpMax();S.i.phu=9;home();boss();draw();fight('p');for(let i=0;F&&i<25;i++)step();draw()")
 yes("S.q===10&&S.lo===1")
 run("S.ma=1;S.pity={ka:4};S.master={ka:4};S.plot[0]={n:'Cửu Khúc Linh Sâm',age:1000};brew('ka')")
 yes("S.i.ka>=1&&S.plot[0]===null")

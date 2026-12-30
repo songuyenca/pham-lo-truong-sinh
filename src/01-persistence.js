@@ -92,6 +92,7 @@ function unpackGame(raw,bot=false){
   if(o.b&&Object.hasOwn(lands,o.b.p)){t.b={p:o.b.p,...table(o.b,['done','k','r'])}}
   if(o.b&&(!t.b||t.q!==13||!t.b.k||t.b.k>1000||t.b.r>1e6))throw Error('Nhiệm vụ tông môn sai')
   for(let [k,v] of Object.entries(o.got||{})){check(v,5,true);if(/^\d+/.test(k)&&k.length<55)t.got[k]=v}
+  pruneMarket(t)
   t.log=Array.isArray(o.log)?o.log.filter(x=>typeof x==='string').slice(0,7).map(x=>x.slice(0,260)):[]
   skyLoad(t,o,check)
   stockLoad(t,o,check)
@@ -99,6 +100,18 @@ function unpackGame(raw,bot=false){
   if(t.tone&&!hasElement(t,t.tone-1))throw Error('Hệ chưa mở')
   if(t.fail&&t.l<22&&!MAJ[t.l])throw Error('Trợ lực sai cảnh giới')
   if(t.fail&&t.l>=22&&SKY[t.sky?.i]?.[5]!=='gate')throw Error('Trợ lực sai chặng')
+  if(o.mind&&MAJ[t.l]&&!o.enc&&t.x>=needAt(t.l)){
+   const {round,hits,move}=o.mind
+   check(round,2,true);check(hits,round,true);check(move,2,true)
+   t.mind={round,hits,move}
+  }
+  if(!bot){
+   for(const k of ['mailAt','mailCount'])if(o[k]!=null){check(o[k],1e11,true);t[k]=o[k]}
+   if(o.returnGift){
+    check(o.returnGift.i,11,true);check(o.returnGift.at,1e11,true)
+    t.returnGift={i:o.returnGift.i,at:o.returnGift.at}
+   }
+  }
   const a=o.enc
   if(a?.fight&&(![...keys34,'dong'].includes(a.area)||!Object.hasOwn(MOB,a.fight.n)))throw Error('Trận đấu không xác định')
   if(a?.event!=null&&(!Number.isInteger(a.event)||!EV[a.event]||a.fight||a.event>=5&&t.fates[a.event-5]))throw Error('Kỳ ngộ sai')
@@ -118,7 +131,10 @@ function unpackGame(raw,bot=false){
     battle.sundered=!!f.sundered;battle.dodged=!!f.dodged;battle.cast=!!f.cast
     if(f.sky){battle.sky=1;battle.used=!!f.used}
     check(battle.focus,3,true);check(battle.turn,1e9,true)
-    battle.sealSpent=!!f.sealSpent;battle.primed=!!f.primed
+    if(f.trick!=null){check(f.trick,3,true);battle.trick=f.trick}
+    battle.broken=!!f.broken
+    if(f.cd){battle.cd={};for(let i=0;i<8;i++)if(f.cd[i]!=null){check(f.cd[i],battle.turn+4,true);battle.cd[i]=f.cd[i]}}
+    battle.used=!!f.used;battle.sealSpent=!!f.sealSpent;battle.primed=!!f.primed
     battle.heals=Math.min(t.way===3?3:2,Math.floor(f.heals||0));check(battle.heals,3,true)
     if(f.pattern!=null)check(f.pattern,3,true)
     if(f.sky||f.pattern!=null)battle.pattern=Number.isInteger(f.pattern)&&f.pattern>=0&&f.pattern<4?f.pattern:0

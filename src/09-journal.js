@@ -41,7 +41,7 @@ function objective(){
  return '<div class="ribbon"><b>'+ (S.q+1)+' · '+q[0]+'</b>　'+(ready?(q[4]?btn('Về bản đồ quyết chiến',"home()"):btn('Lĩnh thưởng','claim()',false,'g')):'<small>'+advice()+'</small>')+'</div>'
 }
 function setAuto(){
- if(F?.elite)return
+ if(F?.elite||S.mind)return
  auto=!auto;view=''
  if(auto&&S.l>=TOP&&!S.b&&S.q>=Q.length)quest()
 }

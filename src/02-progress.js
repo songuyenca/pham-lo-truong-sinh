@@ -16,7 +16,7 @@ const life=()=>S.l>=25?Infinity:(S.l<13?100:S.l<16?200:S.l<19?500:S.l<22?1000:20
 const hpMax=()=>rawStats(S.l)[1], atk=()=>rawStats(S.l)[0];
 function time(m){
  const warned=S.sky&&S.l<TOP&&!skyDue()
- S.m+=m
+ S.m+=m;pruneMarket(S)
  if(warned&&skyDue())log('Thiên kiếp xuất hiện · trở về Bản đồ.')
  else if(warned&&S.sky.next-S.m<=m&&S.sky.next-S.m>0)log('Kiếp vân kéo tới · còn '+Math.ceil((S.sky.next-S.m)/12)+' năm.')
  S.lu=Math.min(3,S.lu+m/6);S.plot.forEach(p=>p&&(p.age+=m/12));
