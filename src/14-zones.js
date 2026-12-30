@@ -41,7 +41,7 @@ land34.forEach(([l,leg,bg,name,mat,list],j)=>{
  keys34.push(key);lands[key]={id,key,l,leg,bg,name,mat,names,g}
  if(!old34[id]){
   const src=['son','cam','hai','hu','hai','hu','cam','hai'][bg]
-  PIC[key]=PIC[src];PLACE[key]=[name,'#215649','#e6c289',l,names[0]];SPECIES[key]=names.slice(1,3)
+  PIC[key]=EXTRA['map-'+id]||PIC[src];PLACE[key]=[name,'#215649','#e6c289',l,names[0]];SPECIES[key]=names.slice(1,3)
  }
  names.forEach((n,h)=>{
   if(h<3&&old34[id])return
@@ -121,6 +121,8 @@ function recommend34(){
 }
 function landTint(k){
  const p=lands[k]
- if(!p||old34[p.id])return 'none'
+ if(!p||old34[p.id]||EXTRA['map-'+p.id])return 'none'
  return ['hue-rotate(18deg)','saturate(1.4)','hue-rotate(-20deg)','sepia(.4)','brightness(1.25) saturate(.5)','sepia(.65)','hue-rotate(-28deg) brightness(.76)','hue-rotate(24deg) brightness(1.15)'][p.bg]
 }
+// Use the same creature on the road to An Viễn and in the local hunting grounds.
+if(EXTRA['mob-13-01'])MOB['Sa Trùng Thú']=MOB['Sa trùng']=[EXTRA['mob-13-01'],540,540]

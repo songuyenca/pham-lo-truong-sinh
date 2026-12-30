@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict')
+const {run}=require('./engine.cjs')(process.argv[2],true)
+const yes=s=>assert(run(s),s)
+run("S=fresh('An',0,0,EL.slice());S.npc=[];S.l=22;S.q=13;S.hp=hpMax();S.g='nam';skyStart();while(shortage()){if(S.sky.med<kitNeeds()[2])skyRest();else travel(bestTrail())}pack();skyAct();draw()")
+yes("F.sky&&tab==='m13'&&PIC.m13===EXTRA['map-13']&&PIC.m12===EXTRA['map-12']&&SC.v.includes(PIC.m13)&&SC.v.includes(EXTRA['mob-13-01'])&&variantTint()==='none'")
+run("S.enc.area='son';S=unpackGame(JSON.stringify(S))[0];tab=S.enc.area;F=S.enc.fight;draw()")
+yes("tab==='son'&&SC.v.includes(PIC.m13)&&SC.v.includes(EXTRA['mob-13-01'])&&MOB[F.n]===MOB['Sa trùng']")
+run("F=null;tab='dong';S.l=24")
+yes("hero()===HEROES.nam5")
+for(let i=25;i<=32;i++){
+ run('S.l='+i+';scene()')
+ yes("hero()[0]&&hero()[0]===EXTRA[highRobes[S.l-25]]&&SC.v.includes(hero()[0])&&hero('nu')===HEROES.nu5")
+}
+yes("['sword','alchemy','body','formation','wanderer'].every((k,i)=>wayArt(i+1).includes(EXTRA['path-'+k])&&wayPanel().includes(wayArt(i+1)))")
+console.log('Art bindings passed',process.argv[2])

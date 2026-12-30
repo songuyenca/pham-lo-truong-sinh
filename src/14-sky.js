@@ -122,7 +122,7 @@ function skyAct(k=0){
  }
  if(mode==='gate')return skyBreak()
  if(mode==='battle'){
-  tab=({ 'Sa Trùng Thú':'son','Băng Sát Yêu Vương':'cam','Minh Lôi Thú':'hai','Ma thú Ma Kim':'cam','Nguyên Sát':'son','Tu La Thù':'cam','Cổ Thụ Tổ Linh':'son','Mã Lương':'hai' })[p]||'hu';if(!busy)view=''
+  tab=({ 'Sa Trùng Thú':'m13','Băng Sát Yêu Vương':'cam','Minh Lôi Thú':'hai','Ma thú Ma Kim':'cam','Nguyên Sát':'son','Tu La Thù':'cam','Cổ Thụ Tổ Linh':'son','Mã Lương':'hai' })[p]||'hu';if(!busy)view=''
   const hp=Math.round(stagePower(S.l)[0]*(11+s.i*.10)),a=stagePower(S.l)[1]*(.20-s.i*.001)*(0.78+R(.44))*({1:1.07,3:1.004,7:1.05,8:1.20,12:1.05,20:1.04,22:1.08,25:1.04,30:.96,35:1.01,37:.96}[s.i]||1)
   F={n:p,sky:1,boss:1,pattern:I(4),hp,max:hp,a,focus:Math.min(3,(marks()>=4?1:0)+(S.nextFocus||0))}
   S.nextFocus=0;return

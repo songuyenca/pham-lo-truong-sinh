@@ -24,10 +24,14 @@ function pickWay(k){
  S.way=k;if(full)S.hp=hpMax()
  log('Đạo kiếp này · '+WAYS[k][0]+' · '+WAYS[k][1])
 }
+function wayArt(i){
+ const key=['','sword','alchemy','body','formation','wanderer'][i]
+ return key?'<img class="way-art" src="'+EXTRA['path-'+key]+'" alt="">':''
+}
 function wayPanel(){
  const prev=(S.legacy||[]).map(i=>WAYS[i][0])
- return toneUI()+'<h3>Đạo tu · '+WAYS[S.way||0][0]+'</h3><small>'+WAYS[S.way||0][1]+'</small>'+
- (!S.way?WAYS.slice(1).map(([n,d],i)=>'<div class="option">'+btn(n,'pickWay('+(i+1)+')')+'<small>'+d+'</small></div>').join(''):'')+
+ return toneUI()+'<h3>'+wayArt(S.way)+'Đạo tu · '+WAYS[S.way||0][0]+'</h3><small>'+WAYS[S.way||0][1]+'</small>'+
+ (!S.way?WAYS.slice(1).map(([n,d],i)=>'<div class="option">'+btn(wayArt(i+1)+n,'pickWay('+(i+1)+')')+'<small>'+d+'</small></div>').join(''):'')+
  '<p>Truyền thừa · '+(prev.join(' · ')||'chưa có')+'</p><small>Mỗi đạo từng tu đến Trúc Cơ ở kiếp trước cộng 1 điểm % phá đại cảnh giới Nhân Giới khi có đan. Tối đa 5.</small>'
 }
 function growth(){

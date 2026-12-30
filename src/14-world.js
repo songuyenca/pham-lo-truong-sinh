@@ -81,6 +81,7 @@ function forgeUI(){
 }
 
 function variantTint(){
+ if(MOB[F.n]?.[0]===EXTRA['mob-13-01'])return 'none'
  if(F.field)return 'hue-rotate('+((lands[F.field].id*31)%135-60)+'deg)'
  const i=SPECIES[tab]?.indexOf(F.n)
  if(i>=0&&EXTRA['mob-'+tab+'-0'+(i+1)])return 'none'
