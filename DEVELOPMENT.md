@@ -1,6 +1,6 @@
 # Phàm Lộ Trường Sinh v34.1
 
-Dùng Python 3.9+ và Node 20+. Thư mục art chứa các ảnh WebP đã nén, src chứa mã game và SVG. Tệp đầu ra đơn có thể mở trực tiếp bằng trình duyệt trên máy tính. Để dùng trên iPhone, đưa nội dung của dist lên một máy chủ web.
+Dùng Python 3.9+ và Node 20+. Thư mục art chứa các ảnh WebP đã nén, src chứa mã game và SVG. Tệp HTML offline tối đa 10 MB (10.000.000 byte) có thể mở trực tiếp bằng trình duyệt trên máy tính. Để dùng trên iPhone, đưa nội dung của dist lên một máy chủ web.
 
 ```sh
 python build.py
