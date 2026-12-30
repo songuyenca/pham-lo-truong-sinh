@@ -72,7 +72,7 @@ function spiritMap(){
  const s=S.sky,m=+demonLeg(s.i),color=m?'#ffb487':'#90f3dc'
  const picture=EXTRA[m?'world-ma':'world-linh']
  const ridge=m?'M0 180L95 20 134 126 200 48 321 190 430 14 500 108 600 38V240H0Z':'M0 180Q95 15 186 132T358 104T600 89V240H0Z'
- return '<div class="map spirit">'+(picture?'<img src="'+picture+'" alt="'+(m?'Ma Giới':'Linh Giới')+'">':'<svg viewBox="0 0 600 240" role="img" aria-label="'+(m?'Ma Giới':'Linh Giới')+'"><rect width="600" height="240" fill="'+(m?'#371726':'#123549')+'"/><circle cx="430" cy="64" r="40" fill="'+color+'"/><path d="'+ridge+'" fill="'+(m?'#652e30':'#22585a')+'"/><path d="M0 171Q90 120 188 187T370 156T600 163V240H0" fill="#081d2b"/><path d="M106 166L300 74 495 166Z" fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="6 6"/></svg>')+fields[m].map((f,j)=>'<button class="pin" style="left:'+[19,50,81][j]+'%;top:'+[69,31,69][j]+'%" onclick="routeFocus('+j+')">'+f+'</button>').join('')+'</div>'
+ return '<div class="map spirit">'+(picture?'<img src="'+picture+'" alt="'+(m?'Ma Giới':'Linh Giới')+'">':'<svg viewBox="0 0 600 240" role="img" aria-label="'+(m?'Ma Giới':'Linh Giới')+'"><rect width="600" height="240" fill="'+(m?'#371726':'#123549')+'"/><circle cx="430" cy="64" r="40" fill="'+color+'"/><path d="'+ridge+'" fill="'+(m?'#652e30':'#22585a')+'"/><path d="M0 171Q90 120 188 187T370 156T600 163V240H0" fill="#081d2b"/><path d="M106 166L300 74 495 166Z" fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="6 6"/></svg>')+fields[m].map((f,j)=>'<button class="pin" style="left:'+[20,50,81][j]+'%;top:'+(picture?[80,32,82]:[69,31,69])[j]+'%" onclick="routeFocus('+j+')">'+f+'</button>').join('')+'</div>'
 }
 function preparation(){
  const s=S.sky,[a,b,c]=kitNeeds(),m=+demonLeg(s.i)
