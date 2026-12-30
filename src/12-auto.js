@@ -1,23 +1,27 @@
 // Player and NPC use the same goals. Prioritize a completed objective before buying supplies.
 function step(){
  const c=PER[S.p||0][3],hr=S.hp/hpMax()
- const hunt=k=>{tab=k;return go()}
+ const hunt=k=>{
+  if(S.l>=16&&k!=='cam')return hunt34(pick34(S))
+  if(S.l>=13&&k==='son')return hunt34(pick34(S))
+  tab=k;return go()
+ }
  if(F){
-  if(!F.sky&&hr<(F.boss?.2:c.f)&&!F.elite&&F.hp>force()*(F.focus===3?swordRate():.9)&&!S.i.phu)return fight('f')
+  if(!F.field&&!F.sky&&hr<(F.boss?.2:c.f)&&!F.elite&&F.hp>force()*(F.focus===3?swordRate():.9)&&!S.i.phu)return fight('f')
   if(intent()==='heavy'&&!F.blocked)return fight('g')
   if(F.focus>=3)return fight('s')
   if(F.sky&&F.n==='Mã Lương'&&F.shifted&&!F.sundered)return fight('a')
-  if((!F.sky||freeSeal()||S.sky.useSeal&&!F.used)&&(S.i.phu||freeSeal())&&(F.boss||c.p>2))return fight('p')
+  if(!F.field&&(!F.sky||freeSeal()||S.sky.useSeal&&!F.used)&&(S.i.phu||freeSeal())&&(F.boss||c.p>2))return fight('p')
   return fight('a')
  }
  if(E>=5)return choose(S.p===7?1:0)
  if(E!=null)return choose(E>=2?1:Math.min(c.e,EV[E][1].length-1))
- if(skyOpen()&&S.l<TOP&&(busy||S.sky?.mode||skyDue()))return skyAuto()
+ if(skyOpen()&&S.l<TOP&&(busy||S.sky?.mode||S.sky?.hurt||skyDue()))return skyAuto()
  const q=Q[S.q]
  if(q&&!q[4]&&q[2]())return claim()
  if(!q&&S.b?.done>=S.b?.k){bounty();quest();return}
  if(hr<.7)return sit()
- if(!q){if(!S.b)return quest();return hunt(S.b.p)}
+ if(!q){if(!S.b)return quest();reroute34();return hunt34(S.b.p)}
  if(q[4]&&q[2]()){
   if(S.i.phu<3&&shop('phu'))return
   if(hr<1)return sit()
@@ -44,7 +48,7 @@ function step(){
   }
  }
  if(S.q===5&&S.c.main<3&&!S.i.tc&&S.l<13)return hunt('cam')
- if(S.q===7&&S.c.core<5&&!S.i.ht&&S.l<16)return hunt('hai')
+ if(S.q===7&&low34()<5&&!S.i.ht&&S.l<16)return hunt('hai')
  if(c.sell){for(const k of ['tk','hl','dt'])if(have(k)>3)return sell(k)}
  if(!S.sword&&S.stone>600&&shop('sword'))return
  if(!S.khien&&S.stone>1800&&shop('khien'))return
@@ -55,7 +59,7 @@ function step(){
  if(key&&!S.i[key]){
   const herbs=key==='tc'?MAIN:key==='ht'?['Linh thảo']:['Cửu Khúc Linh Sâm']
   const age={tc:300,ht:500,ka:1000,htd:1500}[key]
-  if(key==='htd'&&S.c.core<8||key==='ht'&&S.c.core<5)return hunt('hai')
+  if(key==='htd'&&!enough34()||key==='ht'&&low34()<5)return hunt('hai')
   if(key==='tc'&&S.c.main<3)return hunt('cam')
   if(key==='ka'&&!S.ma){if(shop('ma'))return;return hunt('hai')}
   if(key==='tc'&&availableSet().length){plantSet();if(S.lu>=1)waterSet();return}

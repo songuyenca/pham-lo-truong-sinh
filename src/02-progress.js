@@ -1,5 +1,5 @@
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';S=DB[name];migrateLeg(S.sky,!!S.enc?.fight?.sky);who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
+function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';book34=-1;S=DB[name];migrateLeg(S.sky,!!S.enc?.fight?.sky);who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
 function login(){const t=$('who').value.trim();if(!t||['__proto__','constructor','prototype'].includes(t)||t.length>20)return;if(Object.prototype.hasOwnProperty.call(DB,t))enter(t);else{who=t;resumeRoll()}}
 function logout(){auto=0;view='';save();S=null;who='';roll=null;F=E=null;tab='map'}
 function remove(i){const k=Object.keys(DB)[i];if(confirm('Xóa vĩnh viễn nhân vật '+k+'?')){delete DB[k];store()}}
@@ -31,7 +31,7 @@ const Q=[
 ['Bái nhập Hoàng Phong Cốc','Con đường tiên môn mở ra. Tu đến Luyện Khí tầng 8.',()=>S.l>=7,80],
 ['Huyết sắc thí luyện','Tìm trong Cấm Địa đủ ba mầm chủ dược: Ngọc Tủy Chi, Tử Hầu Hoa, Thiên Linh Quả.',()=>(S.c.main>=3||S.l>=13||S.i.tc>0),100],
 ['Trúc Cơ','Thúc ba chủ dược đủ 300 năm, luyện Trúc Cơ Đan, đột phá từ tầng 13.',()=>S.l>=13,200],
-['Viễn độ Loạn Tinh Hải','Săn yêu thú, thu 5 nội đan để luyện Hàng Trần Đan.',()=>S.c.core>=5||S.i.ht>0||S.l>=16,200],
+['Viễn độ Loạn Tinh Hải','Săn yêu thú, thu 5 nội đan để luyện Hàng Trần Đan.',()=>low34()>=5||S.i.ht>0||S.l>=16,200],
 ['Kết Đan','Đạt Trúc Cơ hậu kỳ, dùng Hàng Trần Đan ngưng kết kim đan.',()=>S.l>=16,400],
 ['Đỉnh báu dưới điện','Vào Hư Thiên Điện, vượt qua kẻ canh giữ để đoạt Thiên Diệp Lộ.',()=>S.l>=16,300,['Cực Âm lão tổ',720,111]],
 ['Kết Anh','Gom Cửu Khúc Linh Sâm (1000 năm), Mã Não Giác, Thiên Diệp Lộ. Phá đan thành anh.',()=>S.l>=19,1000],
@@ -41,8 +41,8 @@ const Q=[
 function questDone(){const q=Q[S.q];S.stone+=q[3];log('✔ Hoàn thành “'+q[0]+'”, nhận '+q[3]+' linh thạch.');S.q++;}
 function quest(){
  if(S.q<Q.length){const q=Q[S.q],ok=q[2]();return `<h3>Chương ${S.q+1}: ${q[0]}</h3><div>${q[1]}</div><p><small>Thưởng • ${money(q[3])}</small></p>`+(q[4]?btn('Quyết chiến '+q[4][0],'boss()',!ok,'g'):btn('Lĩnh thưởng','claim()',!ok,'g'))}
- const b=S.b||(S.b={k:3+I(4),done:0,p:['son','cam','hai','hu'][I(4)],r:0});b.r=b.r||b.k*(20+S.l*8);
- return `<h3>Tông môn nhiệm vụ #${S.bn+1}</h3>Trừ ${b.k} yêu vật tại ${PLACE[b.p][0]} (${b.done}/${b.k}). Thưởng ${b.r} linh thạch.${btn('Lĩnh thưởng','bounty()',b.done<b.k,'g')}`}
+ reroute34();const b=S.b||(S.b=newJob34());b.r=b.r||b.k*(20+S.l*8);
+ return `<h3>Tông môn nhiệm vụ #${S.bn+1}</h3>Trừ ${b.k} yêu vật tại ${PLACE[b.p][0]} (${b.done}/${b.k}). Thưởng ${b.r} linh thạch.${nav('Đến vùng săn',b.p)}${btn('Lĩnh thưởng','bounty()',b.done<b.k,'g')}`}
 function claim(){const q=Q[S.q];if(q&&!q[4]&&q[2]())questDone()}
 function bounty(){if(!S.b||S.b.done<S.b.k)return;S.stone+=S.b.r;S.bn++;S.b=null;log('Xong tông môn nhiệm vụ.')}
 function boss(){if(F||E!=null||!Q[S.q]?.[4]||!Q[S.q][2]())return;const b=Q[S.q][4];if(tab=='map')tab=b[0]=='Mặc đại phu'?'dong':'hu';F={n:b[0],hp:Math.round(b[1]*stagePower(Q_LV[S.q])[0]/(10+5*Q_LV[S.q])),max:Math.round(b[1]*stagePower(Q_LV[S.q])[0]/(10+5*Q_LV[S.q])),a:b[2]*stagePower(Q_LV[S.q])[1]/(60+25*Q_LV[S.q]),boss:1,pattern:I(4)}}

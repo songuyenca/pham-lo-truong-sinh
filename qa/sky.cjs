@@ -20,10 +20,10 @@ for(const seed of [1,2,3,4,5,6]){
   timers[4000]()
   yes("S&&S.l<=TOP&&Number.isFinite(S.x+S.hp+S.stone+S.m)&&S.hp>0")
   levels.add(run('S.l'))
-  if(run('!!F'))battles.add(run('F.n'))
+  if(run('!!F?.sky'))battles.add(run('F.n'))
   if(i%3===0||run('F?.shifted')){
    run('S=unpackGame(JSON.stringify(S))[0];S.npc=[];F=S.enc?.fight||null;draw()')
-   yes('!F||F.sky&&F.boss&&F.n===skyRow()[6]')
+   yes('!F||F.field||F.sky&&F.boss&&F.n===skyRow()[6]')
   }
   if(!run('auto')&&run('S.l<TOP'))run('setAuto()')
  }

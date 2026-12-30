@@ -13,14 +13,14 @@ try{
 }catch{storageBlocked=true;DB=Object.create(null);syncLabel('Không đọc được bộ nhớ • xuất JSON',true)}
 function save(){
  if(!S||busy)return
- S.schema=33;S.at=Date.now();S.enc=F||E!=null?{fight:F,event:E,area:tab}:null
+ S.schema=34;S.at=Date.now();S.enc=F||E!=null?{fight:F,event:E,area:tab}:null
  DB[S.name]=S;store()
 }
 function backupGame(){
  if(S)save()
  const entries=S?[S]:Object.values(DB)
  if(!entries.length)return
- const url=URL.createObjectURL(new Blob([JSON.stringify({game:'PLTS',v:33,entries})],{type:'application/json'}))
+ const url=URL.createObjectURL(new Blob([JSON.stringify({game:'PLTS',v:34,entries})],{type:'application/json'}))
  const link=document.createElement('a');link.href=url;link.download='PLTS-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 function unpackGame(raw,bot=false){
@@ -42,7 +42,7 @@ function unpackGame(raw,bot=false){
   for(const k of ['way','training','doses','visitAt']){check(o[k]??0,k==='way'?5:1e10,k==='way');t[k]=o[k]??0}
   t.legacy=Array.isArray(o.legacy)?[...new Set(o.legacy.filter(k=>Number.isInteger(k)&&k>=1&&k<=5))]:[]
   if(!bot&&Array.isArray(o.npc)&&o.npc.length===NAMES.length)t.npc=o.npc.map(readRival)
-  if(!o.schema&&data.v!==33&&Number.isInteger(t.fail)&&t.fail>8&&t.fail<=20)t.fail=8
+  if(!o.schema&&!(data.v>=33)&&Number.isInteger(t.fail)&&t.fail>8&&t.fail<=20)t.fail=8
   const floor=[0,0,0,0,3,7,7,13,13,16,16,19,21,22]
   if(t.l<floor[t.q])throw Error('Nhiệm vụ vượt cảnh giới')
   for(const [k,max] of Object.entries({stone:1e9,tox:100,bn:1e7,bonus:1e7,fail:8,wins:1e8,dry:1e6,noCore:1e6,rebirth:1e6,doses:1e7,sea:1e8,training:1e10,visitAt:1e10,hp:1e7,m:1e10})){
@@ -82,32 +82,38 @@ function unpackGame(raw,bot=false){
   t.inv=table(o.inv||{},['hl','dt','tl','tho']);t.master=table(o.master||{},Object.keys(REC));t.pity=table(o.pity||{},Object.keys(REC))
   for(const k of Object.keys(REC)){
    if(t.pity[k]>t.master[k]||t.pity[k]>5)throw Error('Nổ lò không khớp')
-   if(t.pity[k]>4){if(data.v===33||o.schema===33)throw Error('Quá giới hạn trợ lực');t.pity[k]=4}
+   if(t.pity[k]>4){if(data.v>=33||o.schema>=33)throw Error('Quá giới hạn trợ lực');t.pity[k]=4}
   }
-  t.schema=33
+  t.schema=34
   t.firstPill=!!(o.firstPill??(o.c.brew>0))
   if(!Array.isArray(o.seed)||!Array.isArray(o.plot)||o.plot.length!==3)throw Error('Dược viên không hợp lệ')
   if(o.seed.length>5000||o.seed.some(x=>!validSeeds.includes(x)))throw Error('Mầm không hợp lệ');t.seed=o.seed.slice()
   t.plot=o.plot.map(p=>{if(!p)return null;if(![...validSeeds,'Linh thảo'].includes(p.n))throw Error('Cây không hợp lệ');check(p.age);return {n:p.n,age:p.age}})
-  if(o.b&&['son','cam','hai','hu'].includes(o.b.p)){t.b={p:o.b.p,...table(o.b,['done','k','r'])}}
+  if(o.b&&Object.hasOwn(lands,o.b.p)){t.b={p:o.b.p,...table(o.b,['done','k','r'])}}
   if(o.b&&(!t.b||t.q!==13||!t.b.k||t.b.k>1000||t.b.r>1e6))throw Error('Nhiệm vụ tông môn sai')
   for(let [k,v] of Object.entries(o.got||{})){check(v,5,true);if(/^\d+/.test(k)&&k.length<55)t.got[k]=v}
   t.log=Array.isArray(o.log)?o.log.filter(x=>typeof x==='string').slice(0,7).map(x=>x.slice(0,260)):[]
   skyLoad(t,o,check)
+  stockLoad(t,o,check)
+  if(t.b&&!open34(t,lands[t.b.p]))throw Error('Vùng nhiệm vụ chưa mở')
   if(t.tone&&!hasElement(t,t.tone-1))throw Error('Hệ chưa mở')
   if(t.fail&&t.l<22&&!MAJ[t.l])throw Error('Trợ lực sai cảnh giới')
   if(t.fail&&t.l>=22&&SKY[t.sky?.i]?.[5]!=='gate')throw Error('Trợ lực sai chặng')
   const a=o.enc
-  if(a?.fight&&(!['son','cam','hai','hu','dong'].includes(a.area)||!Object.hasOwn(MOB,a.fight.n)))throw Error('Trận đấu không xác định')
+  if(a?.fight&&(![...keys34,'dong'].includes(a.area)||!Object.hasOwn(MOB,a.fight.n)))throw Error('Trận đấu không xác định')
   if(a?.event!=null&&(!Number.isInteger(a.event)||!EV[a.event]||a.fight||a.event>=5&&t.fates[a.event-5]))throw Error('Kỳ ngộ sai')
-  if(a&&['son','cam','hai','hu','dong'].includes(a.area)){
+  if(a&&[...keys34,'dong'].includes(a.area)){
    if(a.fight&&Object.prototype.hasOwnProperty.call(MOB,a.fight.n)){
     const f=a.fight
-    if(!f.sky&&!f.boss&&!f.elite&&!f.lured&&![PLACE[a.area]?.[4],...(SPECIES[a.area]||[])].includes(f.n))throw Error('Sai vùng quái')
+    if(f.field){
+     const p=lands[a.area],j=p?.names.indexOf(f.n)
+     if(f.field!==a.area||!open34(t,p)||j<0||!!f.boss!==(j===4)||f.sky||f.elite||f.lured||(j===4&&(t.stock34?.kills[a.area]||0)<3))throw Error('Sai trận săn vùng')
+    }
+    if(!f.field&&!f.sky&&!f.boss&&!f.elite&&!f.lured&&![PLACE[a.area]?.[4],...(SPECIES[a.area]||[])].includes(f.n))throw Error('Sai vùng quái')
     if(f.lured&&(a.area!=='hai'||t.l<13))throw Error('Sai mồi dẫn')
-    if(f.sky?(!f.boss||f.elite||SKY[t.sky?.i]?.[6]!==f.n):f.boss&&Q[t.q]?.[4]?.[0]!==f.n)throw Error('Trận đấu không khớp')
+    if(!f.field&&(f.sky?(!f.boss||f.elite||SKY[t.sky?.i]?.[6]!==f.n):f.boss&&Q[t.q]?.[4]?.[0]!==f.n))throw Error('Trận đấu không khớp')
     t.enc={area:a.area,fight:{n:f.n,...table(f,['hp','max','a','turn','focus']),blocked:!!f.blocked,elite:!!f.elite,calm:!!f.calm,boss:!!f.boss,lured:!!f.lured}}
-    const battle=t.enc.fight
+    const battle=t.enc.fight;if(f.field){battle.field=f.field;battle.campaign=!!f.campaign}
     if(!battle.hp||battle.hp>battle.max||!battle.a||f.sky&&(!t.sky.ready||t.sky.hurt||t.sky.i>=t.sky.mark||t.m>=t.sky.next))throw Error('Trạng thái chiến đấu sai')
     battle.sundered=!!f.sundered;battle.dodged=!!f.dodged;battle.cast=!!f.cast
     if(f.sky){battle.sky=1;battle.used=!!f.used}

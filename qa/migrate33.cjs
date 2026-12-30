@@ -13,12 +13,12 @@ for(const f of process.argv.slice(3)){
  if(!base.run("typeof skyStart==='function'")){console.log(f,'Human OK');continue}
  base.run("S.l=22;S.q=13;S.hp=hpMax();S.stone=30000;S.npc=[];skyStart();S.m=S.sky.next;skyAct(skyWave().answer);draw()")
  let i=0,count=0
- for(;i<650;i++){
+ for(;i<1250;i++){
   test()
   if(base.run('S.l===32'))break
   if(base.run('!!F'))count++
-  base.run('auto=1;step();draw()')
+  base.run('auto=1;if(typeof crossroads==="function"&&!F&&crossroads()&&!skyDue())destiny(1);step();draw()')
  }
- assert(i<650&&count>13)
+ assert(i<1250&&count>13)
  console.log(f,i+2,'states',count,'mid-battle')
 }

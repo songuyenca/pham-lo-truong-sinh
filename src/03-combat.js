@@ -29,7 +29,7 @@ function intent(){
  let seq=BEHAVIOR[F.n]||['normal'];return seq[(F.turn||0)%seq.length]}
 const stance=()=>S.path||0
 const spiritForce=()=>Math.floor(stagePower(S.l)[0]*(P().at||1)*(1+combatXP()/100)*(1+(S.sword?.025:0)+(S.canh?.015:0)+.01*(S.relic||0)+.06*S.sky.learn+.05*S.sky.edge)*(stance()===1?1.1:1))
-const force=()=>F?.sky?spiritForce():Math.max(1,atk()*(1+.1*(S.relic||0))*(stance()==1?1.1:1)|0)
+const force=()=>F?.field&&lands[F.field].g>=4?Math.floor(stagePower(S.l)[0]*(P().at||1)*(1+combatXP()/100)*(1+(S.sword?.15:0)+(S.canh?.1:0)+.05*(S.relic||0))*(stance()===1?1.1:1)):F?.sky?spiritForce():Math.max(1,atk()*(1+.1*(S.relic||0))*(stance()==1?1.1:1)|0)
 const enemyPower=()=>F.a*(F.sky&&F.n==='Nguyên Sát'&&S.tox>30?1.25:1)*(F.sky?1-Math.min(.3,S.sky.ward*.03):1)*(F.shifted?1.15:1)*MOVES[intent()][1]*(S.khien?(F.sky?.96:.75):1)
 function fight(k){
  if(!F||!['a','s','p','g','f','d','e','r'].includes(k))return
@@ -59,7 +59,8 @@ function fight(k){
  if(F.hp<=0){
   const fallen=F
   log(sign+'Kết liễu '+fallen.n+' (−'+d+').')
-  if(fallen.sky)skyPass()
+  if(fallen.field)fieldWin(fallen)
+  else if(fallen.sky)skyPass()
   else if(fallen.elite)finishTrial()
   else if(fallen.boss){questDone();if(S.q===10){S.lo=1;log('Đoạt được Thiên Diệp Lộ!')}}
   else win(fallen.lured)
@@ -73,6 +74,10 @@ function fight(k){
  if(F.boss&&!F.shifted&&F.hp<=F.max*.55){F.shifted=F.turn;sign+='Trùm vào giai đoạn 2, công +15%! '}
  log(sign+'Gây '+d+' • nhận '+hit+(heal?' • hồi '+heal:'')+' máu.')
  if(S.hp<=0){
+  if(F.field){
+   F=null;S.hp=1;S.stone-=Math.ceil(S.stone*.08);if(!busy)auto=0
+   log('Săn thất bại · mất 8% thạch và 6 tháng. Hãy dưỡng thương.');return time(6)
+  }
   const loss=Math.ceil(S.stone*(F.elite?.15:.5))
   if(F.sky){S.stone-=Math.ceil(S.stone*.1);F=null;return injured(false)}
   S.hp=1;S.stone-=loss;F=null;if(!busy)auto=0
@@ -80,7 +85,7 @@ function fight(k){
  }
 }
 
-function win(lured=false){S.ore=(S.ore||0)+1;seaLoot();S.wins=(S.wins||0)+1;if(way(5)&&S.wins%4===0)S.c.core++;const g=(10+I(20)+S.l*3)*(S.l<13?1:S.l<16?3:6);S.stone+=g;log('Thắng! Được '+g+' linh thạch.');
+function win(lured=false){S.ore=(S.ore||0)+1;seaLoot();S.wins=(S.wins||0)+1;if(way(5)&&S.wins%4===0)S.c.core++;const lv=lured?S.l:Math.min(S.l,({son:6,cam:12,hai:15,hu:18})[tab]??S.l),g=(10+I(20)+lv*3)*(lv<13?1:lv<16?3:6);S.stone+=g;log('Thắng! Được '+g+' linh thạch.');
  if(lured)reefLoot();else if(tab=='hai'&&(R(1)<.55||(S.noCore||0)>=2)){S.noCore=0;S.c.core++;log('Lấy được một viên nội đan.')}
  else if(tab=='hai')S.noCore=(S.noCore||0)+1;
  if(S.b&&S.b.p==tab)S.b.done++}

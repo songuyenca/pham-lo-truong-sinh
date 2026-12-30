@@ -35,4 +35,4 @@ function market(){const tabs=Object.entries({...STALL,tan:['Quầy tán tu'],dau
  else if(stall=='tan')h+=offers().map(o=>`<div>Đổi ${o.n} × ${ic(o.give)}${IT[o.give][0]} (đang có ${have(o.give)}) lấy ${ic(o.get)}<b>${IT[o.get][0]}</b> ${btn('Đổi',`swap(${o.j})`,S.got[per()+'o'+o.j]||have(o.give)<o.n||full(o.get))}</div>`).join('');
  else if(stall=='dau'){const k=lot(),b=IT[k][1];h+=`<h3>Vật đấu giá: ${ic(k)}${IT[k][0]}</h3><small>${IT[k][2]} · giá tham khảo ${money(b)}. Mỗi đợt chỉ ra giá một lần.</small><div>`+[['Dè dặt',.8],['Sòng phẳng',1.1],['Áp đảo',1.5]].map(([t,m])=>btn(t+': '+money(b*m),`bid(${m})`,S.got[per()+'lot']||S.stone<(b*m|0))).join('')+'</div>'}
  else h+=Object.keys(IT).filter(k=>have(k)>0).map(k=>`<div>${ic(k)}${IT[k][0]} × ${have(k)} ${btn('Bán: '+money(sellp(k)),`sell('${k}')`)}</div>`).join('')+S.plot.map((p,j)=>p?`<div>${ic(p.n)}${p.n} ${p.age|0} năm (trong dược viên) ${btn('Bán: '+money(herbp(p)),`sellHerb(${j})`)}</div>`:'').join('');
- return h+'<hr>'+btn('Chờ đợt hàng mới (6 tháng)','wait()')}
+ return h+depot34()+'<hr>'+btn('Chờ đợt hàng mới (6 tháng)','wait()')}

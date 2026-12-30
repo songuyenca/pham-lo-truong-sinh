@@ -3,12 +3,12 @@ function levelHelp(){if(S.l>=22)return '<h3>'+realm()+'</h3>'+skyStatus()+'<p>V�
  let h=`<h3>${realm()} → ${realm(S.l+1)}</h3>`+t(S.x>=need(),`Đầy tu vi (${S.x|0}/${need()}): bế quan ở Động phủ, uống đan hoặc treo máy.`);
  if(m){const pill=S.i[m[0]]>0;let s='';
   if(S.l==12)s=t(S.c.main>=3,`Tìm 3 mầm chủ dược (${S.c.main}/3) bằng cách thám hiểm Huyết Sắc Cấm Địa.`)+MAIN.map(x=>t(has(x,300),`Trồng ${x}, nhỏ lục dịch đến 300 năm.`)).join('');
-  if(S.l==15)s=t(S.c.core>=5,`Săn yêu thú ở Loạn Tinh Hải lấy nội đan (${S.c.core}/5).`)+t(has('Linh thảo',500),'Thúc một cây linh thảo đủ 500 năm.');
+  if(S.l==15)s=t(low34()>=5,`Săn yêu thú ở Loạn Tinh Hải lấy nội đan (${low34()}/5).`)+t(has('Linh thảo',500),'Thúc một cây linh thảo đủ 500 năm.');
   if(S.l==18)s=t(S.ma,'Mua Mã Não Giác ở Linh Thảo Trai.')+t(S.lo,'Làm nhiệm vụ đến chương 10, đánh trùm Hư Thiên Điện lấy Thiên Diệp Lộ.')+t(has('Cửu Khúc Linh Sâm',1000),'Mua mầm Linh Sâm, thúc đủ 1000 năm.');
-  if(S.l==21)s=t(S.c.core>=8,`Gom nội đan ở Loạn Tinh Hải (${S.c.core}/8).`)+t(has('Cửu Khúc Linh Sâm',1500),'Thúc Linh Sâm đủ 1500 năm.');
+  if(S.l==21)s=t(enough34(),`Săn tại vùng Nguyên Anh trong Sơn hà (${S.c.core+(S.stock34?.cores[3]||0)}/8).`)+t(has('Cửu Khúc Linh Sâm',1500),'Thúc Linh Sâm đủ 1500 năm.');
   h+=(pill?'':s)+t(pill,`Luyện ${REC[m[0]][0]} ở Lò đan.`)+t(S.hp>=hpMax()*.9,'Máu từ 90% (bế quan để hồi).')+t(S.tox<=30,`Đan độc từ 30 trở xuống (đang ${S.tox}).`)}
  return h+`<p>${S.l<TOP&&S.x>=need()&&!unready()?'👉':'Sau đó'} bấm <b>Đột phá</b> ở Động phủ. Tỉ lệ hiện tại: ${chance()}%.</p>`}
-const GUIDE=`<h3>Đạo đồ · Vân Khê</h3>
+const GUIDE=`<p><b>Sơn hà · 30 vùng.</b> Chọn cảnh giới rồi mở vùng săn. Sau 3 trận thắng được đánh trấn thủ. Kỳ ngộ mỗi vùng dùng một lần. Mở Hành trang → Kho đặc sản để bán, thanh độc hoặc tiếp tế. Mỗi khi đến vùng mới ở Linh Giới, Auto có thể săn lấy tiếp tế trước khi vận công. Đổi ưu tiên Auto sang tông môn để săn thường xuyên.</p><h3>Đạo đồ · Vân Khê</h3>
 <p>Chọn đạo trong Hành trang. Mỗi kiếp chỉ chọn một lần. Khi chuyển sinh, đạo từng tu đến Trúc Cơ để lại truyền thừa. Xem phần tích lũy ngay dưới thanh máu. Tu Tiên Bảng cho phép kết giao hoặc tranh cơ duyên với đồng đạo.</p><p>Mỗi vùng có ba kỳ ngộ riêng. Chọn chính hay tà sẽ dẫn tới báo đáp hoặc báo oán vào lần thám hiểm kế tiếp tại đó. Auto chọn chính, riêng Tà Tâm chọn tà.</p>
 <p>Mở Hành trang để rèn pháp bảo bản mệnh bằng linh khoáng, nội đan và linh thạch. Ba bậc cộng tối đa 30% công.</p>
 <p>Đan độc kéo giảm xác suất phá quan. Ở Nhân Giới, thất bại tiểu cảnh mất 2 năm, phá Trúc Cơ mất 12 năm, Kết Đan 26 năm, Nguyên Anh 75 năm, Hóa Thần 155 năm và tăng 25 độc. Thọ nguyên cạn sẽ kết thúc kiếp này.</p>

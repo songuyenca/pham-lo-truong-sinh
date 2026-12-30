@@ -42,7 +42,7 @@ yes("unpackGame(JSON.stringify(S))[0].awake===1")
 yes("Object.keys(EXTRA).length>=24&&Object.keys(MOVES).every(k=>EXTRA['move-'+k])")
 yes("zones.every(z=>EXTRA['seal-'+z].startsWith('data:image/webp;base64,')||EXTRA['seal-'+z]==='art/extra/seal-'+z+'.webp')")
 yes("['normal','heavy','venom','open'].every(k=>{const img=EXTRA['move-'+k];return img.startsWith('data:image/webp;base64,')||img==='art/extra/move-'+k+'.webp'})&&EXTRA['move-break'].startsWith('data:image/svg+xml')")
-yes("Object.values(SPECIES).flat().length===8&&new Set(Object.values(SPECIES).flat().map(k=>BEHAVIOR[k].join())).size===8")
+yes("zones.flatMap(z=>SPECIES[z]).length===8&&new Set(zones.flatMap(z=>SPECIES[z]).map(k=>BEHAVIOR[k].join())).size===8")
 for(const zone of ['son','cam','hai','hu'])for(const i of [0,1]){
  const id='mob-'+zone+'-0'+(i+1)
  run(`tab='${zone}';F={n:SPECIES[tab][${i}],hp:20};scene()`)

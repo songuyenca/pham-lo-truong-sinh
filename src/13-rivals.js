@@ -53,7 +53,7 @@ function parley(i,kind){
 const duelOdds=o=>Math.max(10,Math.min(90,50+(S.l-o.l)*7+Math.min(8,S.i.phu)-Math.min(8,o.i.phu)))
 function readRival(o,i){
  const a=unpackGame(JSON.stringify({...o,name:NAMES[i],npc:null,enc:{fight:o.F,event:o.E,area:o.area}}),true)[0]
- a.bot=1;a.F=a.enc?.fight||null;a.E=a.enc?.event??null;a.area=zones.includes(o.area)?o.area:'dong';delete a.enc
+ a.bot=1;a.F=a.enc?.fight||null;a.E=a.enc?.event??null;a.area=keys34.includes(o.area)?o.area:'dong';delete a.enc
  a.bond=Number.isInteger(o.bond)&&Math.abs(o.bond)<=3?o.bond:0
  a.sect=sects.includes(o.sect)?o.sect:null
  a.events=Array.isArray(o.events)?o.events.slice(0,6).filter(x=>typeof x==='string').map(x=>x.slice(0,130)):[]
@@ -67,6 +67,6 @@ function board(){
  const i=S.npc.indexOf(o),rel=o.bond||0
  const title=(j+1)+'. '+esc(o.name)+' · '+realm(o.l)
  if(i<0)return '<p class="qi">'+title+' (bạn)</p>'
- return '<details data-panel="npc'+i+'"><summary>'+title+'<br><small>'+(o.sect||'Chưa nhập môn')+' · '+Math.floor(16+o.m/12)+' tuổi · '+(o.dead?'Đã tọa hóa':rel>0?'Bạn hữu +'+rel:rel<0?'Kết oán '+rel:'Chưa thân')+'</small></summary><p>'+PER[o.p][0]+' · '+ROOT[o.r][0]+'</p>'+(o.events||[]).map(e=>'<div>'+esc(e)+'</div>').join('')+(o.dead?'':btn((rel<0?'Hòa giải':'Kết giao')+' · 30 linh thạch',"parley("+i+",'share')",wait>0||S.stone<30||rel>=3)+btn('Tranh mỏ · '+duelOdds(o)+'% · giao tình −1',"parley("+i+",'duel')",wait>0))+'</details>'
+ return '<details data-panel="npc'+i+'"><summary>'+title+'<br><small>'+(o.sect||'Chưa nhập môn')+' · '+Math.floor(16+o.m/12)+' tuổi · '+(o.dead?'Đã tọa hóa':rel>0?'Bạn hữu +'+rel:rel<0?'Kết oán '+rel:'Chưa thân')+'</small></summary><p>'+PER[o.p][0]+' · '+ROOT[o.r][0]+'</p><p>Vùng săn · '+(lands[o.F?.field||o.stock34?.last]?.name||'Chưa săn vùng')+' · Ưu tiên '+lands[pick34(o)].name+'</p>'+(o.events||[]).map(e=>'<div>'+esc(e)+'</div>').join('')+(o.dead?'':btn((rel<0?'Hòa giải':'Kết giao')+' · 30 linh thạch',"parley("+i+",'share')",wait>0||S.stone<30||rel>=3)+btn('Tranh mỏ · '+duelOdds(o)+'% · giao tình −1',"parley("+i+",'duel')",wait>0))+'</details>'
  }).join('')
 }

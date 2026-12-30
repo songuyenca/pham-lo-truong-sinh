@@ -148,6 +148,9 @@ function skyAuto(){
  if(!r)return
  if(s.hurt)return skyRest()
  if(!skyDue()&&!s.ready){
+  const area=eligible34(S).find(p=>p.leg===s.i)
+  if(area&&!wealth34(S).kills[area.key]&&!s.pulse&&S.hp>=hpMax()*.9)return hunt34(area.key)
+
   if(s.med<kitNeeds()[2]&&(S.tox>=6||s.ore>=kitNeeds()[0]&&s.herb>=kitNeeds()[1]))return skyRest()
   if(shortage())return travel(bestTrail())
   return pack()

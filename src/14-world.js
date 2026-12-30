@@ -81,6 +81,7 @@ function forgeUI(){
 }
 
 function variantTint(){
+ if(F.field)return 'hue-rotate('+((lands[F.field].id*31)%135-60)+'deg)'
  const i=SPECIES[tab]?.indexOf(F.n)
  if(i>=0&&EXTRA['mob-'+tab+'-0'+(i+1)])return 'none'
  return i===0?'hue-rotate(48deg) saturate(1.55)':i===1?'hue-rotate(-65deg) brightness(1.2)':'none'
