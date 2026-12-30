@@ -2,6 +2,7 @@ const DBKEY='pltsv29'
 let page='home',storageBlocked=false
 function syncLabel(msg,bad=false){const el=$('sync');if(el){el.textContent=msg;el.style.color=bad?'#ffb391':''}}
 function store(){
+ if(cloud35.active){cloud35.record(S);return}
  if(storageBlocked)return
  try{localStorage.setItem(DBKEY,JSON.stringify(DB));syncLabel('Đã lưu trên máy')}
  catch{syncLabel('Lưu lỗi • hãy xuất JSON',true)}
@@ -145,11 +146,13 @@ function unpackGame(raw,bot=false){
  })
 }
 async function restoreGame(input){
+ const owner=cloud35.identity
  const file=input.files[0];input.value='';if(!file||S)return
  try{
   if(file.size>4e6)throw Error('Tệp quá lớn')
   const rows=unpackGame(await file.text())
-  if(S)return
+  if(S||owner!==cloud35.identity)return
+  if(owner){if(confirm("Nạp "+rows.length+" nhân vật lên tài khoản này? Tên trùng sẽ được thêm số."))cloud35.addRows(rows);return}
   let copy=Object.assign(Object.create(null),DB)
   for(let t of rows){
    let name=t.name,i=1

@@ -18,7 +18,7 @@ const GUIDE=`<p><b>Sơn hà · 30 vùng.</b> Chọn cảnh giới rồi mở vù
 <h3>Hướng dẫn từ A đến Z</h3>
 <p><b>Mục tiêu.</b> Hoàn thành 13 chương Nhân Giới, rồi chọn Vượt giới ở Bản đồ. 42 chặng Linh Giới dẫn đến chương 2446. Chỉ số, chi phí, cơ chế lựa chọn và trận đấu là quy ước của game.</p>
 <p><b>Màn hình.</b> Bản đồ để chọn nơi đến (ổ khóa là chưa đủ cảnh giới), thẻ nhân vật ghi tu vi, máu, tuổi, đan độc, linh thạch, bên dưới là nhiệm vụ và nhật ký.</p>
-<p><b>1. Tạo nhân vật.</b> Mọi tên dùng chung 5 lượt trắc trên trình duyệt. Hồi đủ sau 24 giờ kể từ lần đầu. Quay lại đúng tên đang tạo trên trình duyệt này để tiếp tục số lượt còn lại. Nhập đạo giữ kết quả gần nhất. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Tính cách được chia ngẫu nhiên, mỗi loại có thiên phú riêng.</p>
+<p><b>1. Tạo nhân vật.</b> Mọi tên dùng chung 5 lượt trắc trên tài khoản Firebase hoặc trên trình duyệt khi chơi khách. Hồi đủ sau 24 giờ kể từ lần đầu. Quay lại đúng tên đang tạo trên trình duyệt này để tiếp tục số lượt còn lại. Nhập đạo giữ kết quả gần nhất. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Tính cách được chia ngẫu nhiên, mỗi loại có thiên phú riêng.</p>
 <p><b>2. Năm đầu tiên.</b> Vào Động phủ, bế quan một lần, gieo linh thảo, nhỏ lục dịch một lần (đủ 100 năm), luyện Tụ Khí Đan. Về bản đồ lĩnh thưởng nhiệm vụ.</p>
 <p><b>3. Tu vi và đột phá.</b> Đầy thanh tu vi thì bấm Đột phá. Đan độc làm giảm tỉ lệ thành công, bế quan hoặc dùng Thanh Linh Tán để giải.</p>
 <p><b>V34.3 · Đọc ý đồ.</b> Thủ để chặn Phá giáp, Hút máu và Phản đòn. Tấn công khi địch tụ lực rồi thủ lúc Thiên chấn. Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim. Mỗi chiêu nghỉ ba lượt.</p>

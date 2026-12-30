@@ -11,3 +11,4 @@ function autoWarning(){
 }
 setInterval(()=>{if(auto&&S&&!busy){if(!autoWarning())step();draw()}},4000)
 draw()
+cloud35.start()

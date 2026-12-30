@@ -160,3 +160,21 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
  #app>.ribbon summary{padding-inline:8px;min-height:32px}
  .hud>details[open]{grid-column:1/-1;grid-row:auto}
 }
+
+/* Account entry and pending writes */
+.access35{width:100%;max-width:560px;margin:4px auto;background:linear-gradient(150deg,#163c3c,#091f26 80%);border-color:#9ecfbe50;box-shadow:0 14px 35px #04131a5c}
+.access35 h2{overflow-wrap:anywhere;font-size:clamp(20px,4vw,28px);margin:8px 0}
+.access35 p{margin:8px 0 15px;font-size:14px}
+.access35 label{display:block;font-size:14px;color:#cae9dc}
+.access35 input{display:block;width:100%;box-sizing:border-box;color:#fff4db;font:16px system-ui;border-radius:9px;padding:12px;background:#071f23;border:1px solid #537872;margin:5px 0 13px}
+.access35 input:focus{outline:2px solid var(--gold)}
+.access35 button{min-height:44px}
+.google35{width:100%;margin:2px 0;background:#fffaf0;color:#102d32;font-weight:650}
+.google35:hover{background:#e6ffef;color:#143636}
+.or35{display:flex;gap:10px;align-items:center;color:#a7c9bf;font-size:12px;margin:17px 0}
+.or35:before,.or35:after{content:"";height:1px;flex:1;background:#4e7572}
+.sync35{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0;color:#b7e3cc;font-size:13px}
+.sync35 span{flex:1 1 150px}.sync35 button{margin:0}
+.sync35 [hidden]{display:none}
+.guest a{color:#ffdc99}
+@media(max-width:800px){.guest:has(.access35) .title img{max-height:18svh}.guest:has(.access35) aside{margin-bottom:3px}.guest .access35{padding:16px}.access35 input{padding:10px}}

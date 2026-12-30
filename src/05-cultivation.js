@@ -107,6 +107,7 @@ setInterval(()=>{if(!S&&who&&allowance.end&&Date.now()>=allowance.end)draw()},10
 const rollDrafts=new Map()
 const draftKey=name=>DBKEY+'.draft34.'+name
 function resumeRoll(){
+ if(cloud35.active)return cloud35.resume()
  let draft=rollDrafts.get(who)
  try{
   const saved=JSON.parse(localStorage.getItem(draftKey(who)))
@@ -117,6 +118,7 @@ function resumeRoll(){
  readBudget();roll=draft?.roll||null
 }
 function reroll(){
+ if(cloud35.active)return cloud35.rollCloud()
  if(globalThis.navigator?.locks?.request){
   const owner=who
   return navigator.locks.request(budgetKey,()=>{if(owner===who)spendRoll343()})
@@ -137,6 +139,7 @@ function spendRoll343(){
  draw()
 }
 function finishDraft(name){
+ if(cloud35.active)return
  rollDrafts.delete(name)
  try{localStorage.removeItem(draftKey(name))}catch{}
 }

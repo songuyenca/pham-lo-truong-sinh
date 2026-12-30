@@ -1,11 +1,21 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v34.3
+Phàm Lộ Trường Sinh · v35.0
 
 Sau khi hoàn thành 13 chương Nhân Giới, vào Bản đồ và chọn Vượt giới. Phần II tóm lược các mốc của chương 1209–2446 thành 42 chặng. Các số chương theo bản tiếng Việt do người chơi cung cấp. Phần thưởng, chỉ số và cơ chế chiến đấu được thiết kế cho game.
 
 Bản lưu v30, v31, v32 và v33 dùng lại trực tiếp. Nên xuất JSON trước khi chuyển thiết bị. Không nạp bản lưu v34.1 vào phiên bản cũ.
 
 Chạy python check.py để dựng bản web và kiểm tra. Chạy python build.py để dựng tệp offline.
+
+## v35.0 · Tài khoản và đồng bộ
+
+Trên GitHub Pages, dùng Google hoặc email và mật khẩu. Lần đầu hãy xuất JSON dự phòng ở chế độ Chơi trên máy, đăng nhập trên cùng trình duyệt rồi chọn **Sao chép nhân vật lên Firebase** một lần. Nếu tên trùng, game thêm số. Bản HTML offline vẫn lưu trên máy.
+
+Game lưu theo UID, kiểm tra phiên bản trước khi ghi và giữ tiến độ chờ đồng bộ trong trình duyệt. Tự lưu khi có mốc quan trọng và mỗi 3 phút nếu có thay đổi. Trước khi đổi thiết bị, chọn **Lưu ngay**, chờ **Đã đồng bộ** rồi tải lại danh sách trên thiết bị kia. Nếu xuất hiện xung đột, chọn **Giữ cả hai**.
+
+Cấu hình Firebase Authentication với Google, Email/Password và tên miền GitHub Pages. Tạo Firestore mặc định và công bố [quy tắc phân quyền](firestore.rules) trong Firestore → Rules. Nếu có ứng dụng khác dùng chung dự án, cần hợp nhất quy tắc. Mỗi tài khoản đọc và ghi dữ liệu của mình. Game vẫn tính kết quả trên trình duyệt nên người chơi có thể tự sửa dữ liệu của họ.
+
+Kiểm thử bằng Playwright với Auth Emulator cổng 9098 và Firestore Emulator cổng 8087 trên 127.0.0.1, dự án demo-plts dùng firestore.rules. Đặt SDK_DIR tới thư mục chứa firebase-app.js, firebase-auth.js và firebase-firestore.js phiên bản 11.10.0, đặt CHROME_PATH tới Chromium rồi chạy node qa/cloud35.cjs.
 
 ## Sơn hà trong v34.0 và v34.1
 
