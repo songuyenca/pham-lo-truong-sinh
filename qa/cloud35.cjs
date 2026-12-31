@@ -51,7 +51,16 @@ async function test(){
  await button(p,'Động phủ');await button(p,'Bế quan 6 tháng');await sync(p)
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=390))
  await p.waitForFunction(()=>document.querySelector('#count352').textContent.endsWith('1'))
- await p.click('#bar352 button');await p.waitForSelector('#list352 summary');await p.click('#list352 summary');assert.equal(await p.locator('#list352 summary').count(),1);await p.screenshot({path:'/tmp/rank352.png'});await p.click('[aria-label="Đóng bảng"]')
+ await p.click('#bar352 button');await p.waitForSelector('#list352 summary');await p.click('#list352 summary');assert.equal(await p.locator('#list352 summary').count(),2);await p.screenshot({path:'/tmp/rank352.png'});await p.click('[aria-label="Đóng bảng"]')
+ await p.evaluate(()=>{logout();enter('Khách');draw()})
+ await p.click('#bar352 button')
+ await p.waitForFunction(()=>document.querySelector('#place352').textContent==='#2')
+ assert.match(await p.locator('summary.self352').innerText(),/Khách.*Bạn/s)
+ assert.match(await p.locator('summary.self352').innerText(),/Online/)
+ assert.match(await p.locator('#list352 summary').first().innerText(),/Offline/)
+ await p.screenshot({path:'/tmp/second353.png'})
+ await p.click('[aria-label="Đóng bảng"]')
+ await p.evaluate(()=>{logout();enter('Sơn');draw()});await sync(p)
  const uid=await p.evaluate(()=>test35.auth.currentUser.uid)
  console.log('Guest migration, password registration and character save passed')
  const q=await freshPage();await login(q)
@@ -60,6 +69,10 @@ async function test(){
  assert.equal(await q.evaluate(()=>n),1)
  await button(q,'← Quay lại đăng nhập')
  await q.evaluate(()=>{enter('Sơn');draw();sit();draw()});await sync(q)
+ await q.evaluate(()=>{logout();enter('Khách');draw()})
+ await p.waitForFunction(()=>document.querySelector('#count352').textContent.endsWith('2'))
+ await q.evaluate(()=>{logout();enter('Sơn');draw()})
+ await p.waitForFunction(()=>document.querySelector('#count352').textContent.endsWith('1'))
  await p.evaluate(()=>{sit();draw()})
  assert.equal(await p.evaluate(()=>cloud35.flush()),false)
  await button(p,'Giữ cả hai');await p.waitForFunction(()=>S.name==='Sơn (2)');await sync(p)
@@ -81,11 +94,11 @@ async function test(){
  await p.waitForSelector('#list352 .row352:nth-child(2)')
  assert.equal(await p.locator('#list352 .row352').count(),2)
  await p.click('#all352')
- assert.equal(await p.locator('#list352 summary').count(),2)
+ assert.equal(await p.locator('#list352 summary').count(),4)
  assert((await p.locator('#list352 summary').first().innerText()).includes('Sơn'))
  assert.equal(await p.evaluate(async uid=>{
   const {api,db}=rt
-  const forbidden=[['ranks/'+uid,null],['ranks/'+test35.auth.currentUser.uid+'/level',99],['ranks/'+test35.auth.currentUser.uid+'/email','leak'],['online/'+uid+'/fake',{name:'fake',time:api.serverTimestamp(),level:1,activity:1,mode:'active'}]]
+  const forbidden=[['heroRanks/'+uid,null],['heroRanks/'+test35.auth.currentUser.uid+'/c-M%E1%BB%99c/level',99],['ranks/'+uid,null],['ranks/'+test35.auth.currentUser.uid+'/level',99],['ranks/'+test35.auth.currentUser.uid+'/email','leak'],['online/'+uid+'/fake',{name:'fake',time:api.serverTimestamp(),level:1,activity:1,mode:'active'}]]
   for(const [key,v] of forbidden){
    try{await api.set(api.ref(db,key),v);return key}catch(e){if(!/permission/i.test(String(e)))throw e}
   }
@@ -93,7 +106,7 @@ async function test(){
  },uid),'denied')
  await q.close()
  await p.waitForFunction(()=>document.querySelector('#count352').textContent.endsWith('1'))
- assert.equal(await p.locator('#list352 summary').count(),2)
+ assert.equal(await p.locator('#list352 summary').count(),4)
  console.log('Two accounts, rank order, invalid writes, session disconnect passed')
  console.log('Offline retry, logout, isolated accounts and cross-user denial passed')
  }catch(e){if(p)console.log((await p.locator('body').innerText()).slice(0,400));throw e}

@@ -7,15 +7,33 @@
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
         ".validate": "newData.hasChildren(['name','level','progress','age','gender','root','way','rebirth'])",
-        "name": {".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"},
-        "level": {".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 32"},
-        "progress": {".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000"},
-        "age": {".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 16 && newData.val() <= 10000000000"},
-        "gender": {".validate": "newData.val() === 'nam' || newData.val() === 'nu'"},
-        "root": {".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 5"},
-        "way": {".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 5"},
-        "rebirth": {".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000"},
-        "$other": {".validate": false}
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+        },
+        "level": {
+          ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 32"
+        },
+        "progress": {
+          ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000"
+        },
+        "age": {
+          ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 16 && newData.val() <= 10000000000"
+        },
+        "gender": {
+          ".validate": "newData.val() === 'nam' || newData.val() === 'nu'"
+        },
+        "root": {
+          ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 5"
+        },
+        "way": {
+          ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 5"
+        },
+        "rebirth": {
+          ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     },
     "online": {
@@ -24,12 +42,64 @@
         "$session": {
           ".write": "auth != null && auth.uid === $uid",
           ".validate": "newData.hasChildren(['name','level','mode','activity','time'])",
-          "name": {".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"},
-          "level": {".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 32"},
-          "mode": {".validate": "newData.val() === 'active' || newData.val() === 'auto' || newData.val() === 'away'"},
-          "activity": {".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 8"},
-          "time": {".validate": "newData.isNumber() && newData.val() === now"},
-          "$other": {".validate": false}
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+          },
+          "level": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 32"
+          },
+          "mode": {
+            ".validate": "newData.val() === 'active' || newData.val() === 'auto' || newData.val() === 'away'"
+          },
+          "activity": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 8"
+          },
+          "time": {
+            ".validate": "newData.isNumber() && newData.val() === now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "heroRanks": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren()",
+        "$hero": {
+          ".validate": "newData.hasChildren(['name','level','progress','age','gender','root','way','rebirth'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+          },
+          "level": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 32"
+          },
+          "progress": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 10000"
+          },
+          "age": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 16 && newData.val() <= 10000000000"
+          },
+          "gender": {
+            ".validate": "newData.val() === 'nam' || newData.val() === 'nu'"
+          },
+          "root": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 5"
+          },
+          "way": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 5"
+          },
+          "rebirth": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000"
+          },
+          "$other": {
+            ".validate": false
+          },
+          "dead": {
+            ".validate": "newData.isBoolean()"
+          }
         }
       }
     }
