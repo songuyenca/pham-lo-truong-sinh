@@ -76,7 +76,7 @@ function hud(){
  const xp=S.l>=TOP?'Đã viên mãn':Math.floor(S.x)+' / '+need()
  return `<section class="paper hud"><div class="spread"><h2>${esc(S.name)}</h2><b>${realm()}</b></div>
  <details data-panel="vitals"><summary>Chi tiết · ${Math.floor(16+S.m/12)} tuổi · Công ${force()}</summary><small>${ROOT[S.r][0]}　·　${PER[S.p][0]}　·　${Math.floor(16+S.m/12)}${S.l<25?'/'+life():''} tuổi ${S.sky?' · '+skyTime():''}</small>
- ${originCard36(S.origin36)}</details><div class="bars"><div>Tu vi <b>${xp}</b><progress aria-label="Tu vi" max="${need()}" value="${S.l>=TOP?need():S.x}"></progress></div>
+ ${originCard36(S.origin36)}${destiny38.panel(S)}</details><div class="bars"><div>Tu vi <b>${xp}</b><progress aria-label="Tu vi" max="${need()}" value="${S.l>=TOP?need():S.x}"></progress></div>
  <div>Khí huyết <b>${Math.floor(S.hp)} / ${hpMax()}</b><progress aria-label="Khí huyết" class="hp" max="${hpMax()}" value="${S.hp}"></progress></div></div>
  <div class="spread"><span class="coin">◈ ${money(S.stone)}</span><span>Đan độc ${S.tox}　·　Công ${force()}</span></div>
  <details data-panel="growth-info"><summary>Tu hành & tích lũy</summary><small>${S.l>=TOP?'Đã đến Bắc Hàn Tiên Vực':S.l>=22?'Bản đồ · '+skyStatus():S.x>=need()?'Đã đầy tu vi • '+(unready()||'Về Động phủ để đột phá'):'Tĩnh tu +'+irate().toFixed(1)+'/giờ · khoảng '+dur((need()-S.x)/irate())+' nữa đầy'}</small>${growth()}</details></section>`

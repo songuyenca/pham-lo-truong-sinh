@@ -1,5 +1,5 @@
 /* TU LUYỆN, DƯỢC VIÊN, ĐAN */
-function sit(){S.c.sit++;S.training=(S.training||0)+6*boost();S.x=Math.min(need(),S.x+50*originEffect36('sit')*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
+function sit(){S.c.sit++;S.training=(S.training||0)+6*boost();S.x=Math.min(need(),S.x+50*originEffect36('sit')*(1+destiny38.bonus('sit')/100)*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
 const MAJ={12:['tc',35],15:['ht',30],18:['ka',25],21:['htd',20]};
 const unready=()=>S.l>=22&&!skyGate()?'Theo chính tuyến tại Bản đồ':S.l===24&&missingRoots().length?'Chưa hợp nhất ngũ hành':S.l<22&&!MAJ[S.l]?'':S.hp<hpMax()*.9?'Máu phải từ 90%':S.tox>30?'Đan độc phải từ 30 trở xuống':'';
 function odds33(){
@@ -9,8 +9,8 @@ function odds33(){
  if(m&&!S.i[m[0]])return [1,'Thiếu '+REC[m[0]][0]+' · không dùng hay cộng trợ lực']
  const base=sky?(skyMajor()?58:85):m[1],talent=S.r*3,other=sky?Math.min(10,S.sky.ward):insight()+inherited()
  const streak=Math.min(8,S.fail||0),cost=Math.min(6,Math.ceil(S.tox*.3)),cap=sky?96:90
- const value=streak===8?100:Math.min(cap,base+talent+other+streak*7-cost)
- return [value,base+' gốc + '+talent+' căn + '+other+(sky?' hộ ấn':' ngộ tính & truyền thừa')+' + '+streak*7+' tích lũy − '+cost+' độc · trần '+cap+'%. '+streak+'/8 lần trượt có chuẩn bị. Đủ 8 lần, lượt đủ điều kiện kế tiếp đạt 100%']
+ const value=streak===8?100:Math.min(cap,base+talent+other+destiny38.bonus('gate')+streak*7-cost)
+ return [value,base+' gốc + '+talent+' căn + '+other+(sky?' hộ ấn':' ngộ tính & truyền thừa')+(destiny38.bonus('gate')?' + '+destiny38.bonus('gate')+' mệnh cách & thiên phú':'')+' + '+streak*7+' tích lũy − '+cost+' độc · trần '+cap+'%. '+streak+'/8 lần trượt có chuẩn bị. Đủ 8 lần, lượt đủ điều kiện kế tiếp đạt 100%']
 }
 const chance=()=>odds33()[0]
 function rateText(){const [v,why]=odds33();return '<p class="lore">'+why+' → <b>'+v+'%</b></p>'}
@@ -28,7 +28,7 @@ htd:['Hóa Thần Đan',()=>enough34()&&ripe('Cửu Khúc Linh Sâm',1500)>=0,()
 function brewRate(k,mode=0){
  const exp=S.master?.[k]||0,pity=Math.min(4,S.pity?.[k]||0)
  if(pity===4)return 1
- return Math.min(.97,REC[k][3]+originEffect36('brew',0)+(P().br||0)+Math.min(.15,exp*.025)+(way(2)?.10:0)+(stance()===3?.08:0)+pity*.10+(S.kiln?.05:0)+[0,.12,-.15][mode])
+ return Math.min(.97,REC[k][3]+originEffect36('brew',0)+destiny38.bonus('brew')/100+(P().br||0)+Math.min(.15,exp*.025)+(way(2)?.10:0)+(stance()===3?.08:0)+pity*.10+(S.kiln?.05:0)+[0,.12,-.15][mode])
 }
 const fuel=k=>({tk:15,tc:90,ht:160,ka:380,htd:550})[k]
 function kiln(){
@@ -75,7 +75,7 @@ function uproot(j){
 }
 function retreat(){
  if(S.x>=need()||S.l>=TOP||auto)return
- const n=Math.min(6,Math.ceil((need()-S.x)/(50*originEffect36('sit')*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14))))
+ const n=Math.min(6,Math.ceil((need()-S.x)/(50*originEffect36('sit')*(1+destiny38.bonus('sit')/100)*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14))))
  if(16+(S.m+n*6)/12>=life())return log('Không đủ thọ nguyên để bế quan dài.')
  let i=0;while(i<n&&S&&S.x<need()){sit();i++}
  if(S)log('Xuất quan sau '+(i*6)+' tháng. Tu vi '+Math.floor(S.x)+' / '+need()+'.')
@@ -132,7 +132,7 @@ function spendRoll343(){
  if(!n)allowance.end=Date.now()+86400000
  allowance.count=++n
  try{localStorage.setItem(budgetKey,JSON.stringify(allowance))}catch{}
- roll=gen()
+ roll=destiny38.rollNew()
  const draft={roll,n,at:Date.now()}
  rollDrafts.set(who,draft)
  try{localStorage.setItem(draftKey(who),JSON.stringify(draft))}catch{}
@@ -143,7 +143,7 @@ function finishDraft(name){
  rollDrafts.delete(name)
  try{localStorage.removeItem(draftKey(name))}catch{}
 }
-function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;birth36(originPick36);S.hp=hpMax();draw();finishDraft(name)}
+function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;birth36(originPick36);S.seed38=destiny38.seed(roll,name);S.hp=hpMax();draw();finishDraft(name)}
 const OPEN={
  7:'Huyết Sắc Cấm Địa đã mở. Sưu tầm ba mầm chủ dược.',
  13:'Vượt biển tới Loạn Tinh Hải. Thử mở rạn san hô để nuôi Phệ Kim Trùng.',

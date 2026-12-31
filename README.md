@@ -1,5 +1,23 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v37
+Phàm Lộ Trường Sinh · v38
+
+## v38 · Thiên phú và Mệnh cách (2/10)
+
+Mỗi kiếp mới có một mệnh cách và tối đa hai thiên phú khác hiệu ứng. Ngụy linh căn có 3 đặc tính, tam hệ có 2–3, song hệ có 2, Dị và Thiên linh căn có 1–2. Trắc lại thay cả bộ trong giới hạn 5 lượt hiện hành. Mã kết quả seed38 lưu cùng bản trắc và nhân vật, không đổi khi tải lại, đổi xuất thân hoặc đăng nhập thiết bị khác sau đồng bộ. Chuyển sinh nhận bộ mới.
+
+Nhân vật cũ có thể mở **Chi tiết → Thức tỉnh mệnh cách** miễn phí ngoài giao chiến và sự kiện. Kết quả xem trước cố định. Nhân vật chưa thức tỉnh giữ nguyên chỉ số. Xem lại ở Chi tiết, phần chọn đạo tu và Tiên Lộ.
+
+| Mệnh cách | Lợi ích gốc | Linh căn hợp | Đạo lộ hợp | Mỗi điều kiện hợp cộng thêm |
+|---|---|---|---|---|
+| Kiếm Tâm | +10% công | Kim hoặc Lôi | Kiếm tu | 4% |
+| Đan Hà | +4 điểm % thành đan | Mộc hoặc Hỏa | Đan tu | 2 điểm % |
+| Bất Động Sơn | +12% khí huyết | Thổ hoặc Băng | Thể tu | 4% |
+| Thiên Cơ | +4 điểm % phá đại ải có đan hoặc phá quan Linh Giới | Thủy hoặc Lôi | Trận Phù | 2 điểm % |
+| Vân Du | +6 điểm % cơ duyên thám hiểm thường | Phong hoặc Mộc | Tán tu | 2 điểm % |
+
+Tám thiên phú gồm Hậu Tích, Trường Xuân, Kim Cốt, Ngộ Đạo, Tầm Bảo, Dược Linh, Kiếm Cốt và Hữu Duyên. Giữ trần thành đan, trần phá quan và mức 1% khi thiếu đan. Không thêm truy vấn riêng cho đặc tính. Bộ python check.py bao gồm qa/destiny38.cjs, Auto Nhân Giới và Linh Giới. qa/cloud35.cjs kiểm tra đồng bộ qua hai trình duyệt với Firebase giả lập.
+
+Tiếp theo là v39 Thiên Hạ Đại Thế. v37 Tiên Lộ là bản bổ sung ngoài 10 nâng cấp.
 
 ## v37 · Tiên Lộ
 
@@ -10,7 +28,7 @@ Bấm **[đạo hiệu] Tiên Lộ** cạnh Thiên Đạo Bảng để đọc tr
 - Nhân vật cũ lấy lại mốc từ tuổi đại cảnh giới, Đạo ký và các dòng nhật ký còn lưu. Không suy đoán những năm thất lạc. Chuyển sinh mở truyện mới theo cơ chế thay kiếp hiện hành. Muốn giữ kiếp cũ, hãy xuất bản lưu trước khi chuyển sinh.
 - Kiểm thử bằng python check.py gồm qa/life37.cjs và hành trình Auto đến phi thăng. qa/cloud35.cjs kiểm tra đọc truyện trên màn hình 390 px và đồng bộ kỳ ngộ qua hai trình duyệt giả lập.
 
-Đây là bản bổ sung theo yêu cầu riêng. Tiến độ 10 nâng cấp vẫn là 1/10. Tiếp theo là v38 Thiên phú và Mệnh cách, các phần sau dùng số nguyên kế tiếp còn trống.
+Đây là bản bổ sung theo yêu cầu riêng. Tiến độ 10 nâng cấp vẫn là 1/10.
 
 ## v36 · Xuất thân (1/10)
 

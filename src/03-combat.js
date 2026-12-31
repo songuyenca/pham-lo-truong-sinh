@@ -29,8 +29,8 @@ function intent(){
  }
  let seq=BEHAVIOR[F.n]||['normal'];return seq[(F.turn||0)%seq.length]}
 const stance=()=>S.path||0
-const spiritForce=()=>Math.floor(stagePower(S.l)[0]*(P().at||1)*(1+combatXP()/100)*(1+(S.sword?.025:0)+(S.canh?.015:0)+.01*(S.relic||0)+.06*S.sky.learn+.05*S.sky.edge)*(stance()===1?1.1:1))
-const force=()=>F?.field&&lands[F.field].g>=4?Math.floor(stagePower(S.l)[0]*(P().at||1)*(1+combatXP()/100)*(1+(S.sword?.15:0)+(S.canh?.1:0)+.05*(S.relic||0))*(stance()===1?1.1:1)):F?.sky?spiritForce():Math.max(1,atk()*(1+.1*(S.relic||0))*(stance()==1?1.1:1)|0)
+const spiritForce=()=>Math.floor(stagePower(S.l)[0]*(1+destiny38.bonus('atk')/100)*(P().at||1)*(1+combatXP()/100)*(1+(S.sword?.025:0)+(S.canh?.015:0)+.01*(S.relic||0)+.06*S.sky.learn+.05*S.sky.edge)*(stance()===1?1.1:1))
+const force=()=>F?.field&&lands[F.field].g>=4?Math.floor(stagePower(S.l)[0]*(1+destiny38.bonus('atk')/100)*(P().at||1)*(1+combatXP()/100)*(1+(S.sword?.15:0)+(S.canh?.1:0)+.05*(S.relic||0))*(stance()===1?1.1:1)):F?.sky?spiritForce():Math.max(1,atk()*(1+.1*(S.relic||0))*(stance()==1?1.1:1)|0)
 const enemyPower=()=>F.a*(F.broken?1.8:1)*(F.sky&&F.n==='Nguyên Sát'&&S.tox>30?1.25:1)*(F.sky?1-Math.min(.3,S.sky.ward*.03):1)*(F.shifted?1.15:1)*MOVES[intent()][1]*(S.khien?(F.sky?.96:.75):1)
 const humanBoss=()=>F?.boss&&!F.sky&&(!F.field||lands[F.field].l<22)
 const sealLocked=()=>humanBoss()&&(F.used||F.sealSpent)
@@ -103,7 +103,7 @@ function fight(k){
  }
 }
 
-function win(lured=false){S.ore=(S.ore||0)+1;seaLoot();S.wins=(S.wins||0)+1;if(way(5)&&S.wins%4===0)S.c.core++;const lv=lured?S.l:Math.min(S.l,({son:6,cam:12,hai:15,hu:18})[tab]??S.l),g=Math.floor((10+I(20)+lv*3)*(lv<13?1:lv<16?3:6)*originEffect36('hunt'));S.stone+=g;log('Thắng! Được '+g+' linh thạch.');
+function win(lured=false){S.ore=(S.ore||0)+1;seaLoot();S.wins=(S.wins||0)+1;if(way(5)&&S.wins%4===0)S.c.core++;const lv=lured?S.l:Math.min(S.l,({son:6,cam:12,hai:15,hu:18})[tab]??S.l),g=Math.floor((10+I(20)+lv*3)*(lv<13?1:lv<16?3:6)*originEffect36('hunt')*(1+destiny38.bonus('hunt')/100));S.stone+=g;log('Thắng! Được '+g+' linh thạch.');
  if(lured)reefLoot();else if(tab=='hai'&&(R(1)<.55||(S.noCore||0)>=2)){S.noCore=0;S.c.core++;log('Lấy được một viên nội đan.')}
  else if(tab=='hai')S.noCore=(S.noCore||0)+1;
  if(S.b&&S.b.p==tab)S.b.done++}

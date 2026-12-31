@@ -6,7 +6,7 @@ let checks=0
 const yes=s=>{assert(run(s),s);checks++}
 run(`let rndSeed=412
 Math.random=()=>((rndSeed=Math.imul(rndSeed,1664525)+1013904223>>>0)/4294967296)
-S=fresh('Tử Hà',2,4,EL.slice(0,3));S.g='nu';draw();setAuto()`)
+S=fresh('Tử Hà',2,4,EL.slice(0,3));S.g='nu';S.seed38=765432;draw();setAuto()`)
 let seen=new Set(),battles=0
 for(let i=0;i<2900;i++){
  timers[4000]()
@@ -22,7 +22,7 @@ for(let i=0;i<2900;i++){
  if(!run('auto'))run('setAuto()')
  if(i%31===0){
   run("letBackup=unpackGame(JSON.stringify(DB))[0]")
-  yes("letBackup.q===S.q&&letBackup.stone===S.stone&&letBackup.l===S.l&&letBackup.c.core===S.c.core")
+  yes("letBackup.seed38===S.seed38&&letBackup.q===S.q&&letBackup.stone===S.stone&&letBackup.l===S.l&&letBackup.c.core===S.c.core")
   run("logout();enter('Tử Hà');draw();setAuto()")
  }
  if(q===13){console.log('13 chapters',i+1,'ticks',battles,'combat turns');break}

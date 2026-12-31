@@ -113,6 +113,10 @@ const life37=(()=>{
   const a=s.life37?clean(s):recover(s),rows=[],name=s.name,origin=origins36[s.origin36]
   const add=(m,text,major=false)=>{if(text)rows.push({m,text,major})}
   add(0,(origin?'Quê cũ của '+name+' là '+origin[1]+'. '+origin[2].replace(/\bngươi\b/gi,()=>name)+' ':'')+'Năm ấy, '+name+' lần đầu dẫn khí nhập thể, bước vào Luyện Khí tầng 1. '+ROOT[s.r][0]+' là căn cơ của kiếp này.',true)
+  if(destiny38.valid(s.seed38)){
+   const {path,extra}=destiny38.build(s)
+   add(0,'Mệnh cách kiếp này mang tên '+path[0]+'. '+path[6]+(extra.length?' Thiên phú đi cùng là '+extra.map(g=>g[0]).join(' và ')+'.':''))
+  }
   for(const [k,[m,n,last]] of Object.entries(a)){
    const i=+k.slice(1),kind=k[0],many=n>1?n+' lần':'một lần'
    const span=age(last)>age(m)?'Từ năm ấy đến tuổi '+age(last)+', ':''

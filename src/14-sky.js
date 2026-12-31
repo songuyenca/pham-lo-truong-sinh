@@ -80,7 +80,7 @@ function skyRest(){
  if(s.hurt){s.hurt--;S.hp=s.hurt?Math.ceil(hpMax()*.55):hpMax();S.tox=Math.max(0,S.tox-15);log(s.hurt?'Đang điều tức · còn một lần.':'Đã hồi phục, có thể thử lại.');return time(12)}
  if(skyDue()||skyRow()[5]==='trial'&&s.ready)return
  if(!s.ready)s.med=Math.min(kitNeeds()[2],s.med+1)
- const gain=Math.ceil(need()*.23*Math.sqrt(ROOT[S.r][2])*(P().sp||1)*boost())
+ const gain=Math.ceil(need()*.23*(1+destiny38.bonus('sit')/100)*Math.sqrt(ROOT[S.r][2])*(P().sp||1)*boost())
  S.training=(S.training||0)+12*(S.l<25?3:S.l<28?20:S.l<31?40:80);S.hp=hpMax();S.tox=Math.max(0,S.tox-15);S.x=Math.min(need(),S.x+gain)
  log('Vận công · hồi đầy khí huyết, thanh lọc tối đa 15 độc.')
  time(12*(S.l<25?3:S.l<28?20:S.l<31?40:80))

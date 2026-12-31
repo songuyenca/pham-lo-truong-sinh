@@ -5,7 +5,7 @@ for(const seed of [1,2,3,4,5,6]){
  const {run,D,timers}=engine(file)
  const yes=s=>assert(run(s),s)
  run(`let rng=${seed}; Math.random=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296)
- S=fresh('Đạo hữu',${seed-1},0,EL.slice(0,ROOT[${seed-1}][4]));S.l=22;S.q=13;S.stone=3000;S.hp=hpMax();S.npc=[];S.awake=1;S.b={p:'son',done:2,k:5,r:200}
+ S=fresh('Đạo hữu',${seed-1},0,EL.slice(0,ROOT[${seed-1}][4]));S.seed38=${seed}*13793;S.l=22;S.q=13;S.stone=3000;S.hp=hpMax();S.npc=[];S.awake=1;S.b={p:'son',done:2,k:5,r:200}
  S=unpackGame(JSON.stringify(S))[0];S.npc=[];draw()`)
  yes("S.awake&&S.b.done===2&&!S.sky&&realm()==='Hóa Thần sơ kỳ'&&SKY.length===42")
  assert(D.app.innerHTML.includes('Vượt giới'))

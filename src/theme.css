@@ -263,3 +263,8 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 #story37 small,#story37 footer{display:block;color:#a4dccf;font-style:italic;margin-bottom:12px}
 #story37 footer{border-top:1px solid #987c4c;padding-top:14px}
 @media(max-width:560px){#bar352{gap:0}#bar352 button{font-size:12px;padding:0 5px;white-space:nowrap}#bar352 #road37{flex:1;max-width:42vw}#story37{font-size:16px}}
+.destiny38{margin:10px auto;padding:12px 14px;border:1px solid #928056;border-radius:12px;color:#e6f3e9;background:radial-gradient(ellipse at top left,#245151,#0d282c 75%);max-width:440px;text-align:left;line-height:1.5;font-size:15px;overflow-wrap:anywhere}
+.destiny38 h3{color:#ffe19e;margin:4px 0;font:600 17px/1.32 Georgia,serif}
+.destiny38 i,.destiny38 small{display:block;color:#c0d7ce;font-size:14px}
+.destiny38 p{margin:7px 0;font-size:14px}
+.destiny38 div{border-top:1px solid #cbdaba29;padding:5px 0;color:#a5eacf}

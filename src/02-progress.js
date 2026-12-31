@@ -12,7 +12,7 @@ const log=t=>{if(/Đột phá|Phá quan|thất bại|Đan thành|Nổ lò|Kết 
 const realm=(l=S.l)=>l<13?'Luyện Khí tầng '+(l+1):l<19?(l<16?'Trúc Cơ ':'Kết Đan ')+['sơ','trung','hậu'][(l-13)%3]+' kỳ':l<22?'Nguyên Anh '+['sơ','trung','hậu'][l-19]+' kỳ':upperRealm(l);
 const needAt=l=>l>=22?8500+(l-22)*3500:l<13?40+l*15:l<16?500+(l-13)*250:l<19?1400+(l-16)*600:4000+(l-19)*1500;
 const need=()=>needAt(S.l)
-const life=()=>S.l>=25?Infinity:(S.l<13?100:S.l<16?200:S.l<19?500:S.l<22?1000:2000)+(S.bonus||0);
+const life=()=>S.l>=25?Infinity:(S.l<13?100:S.l<16?200:S.l<19?500:S.l<22?1000:2000)+(S.bonus||0)+destiny38.bonus('life');
 const hpMax=()=>rawStats(S.l)[1], atk=()=>rawStats(S.l)[0];
 function time(m){
  const warned=S.sky&&S.l<TOP&&!skyDue()
