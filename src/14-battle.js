@@ -53,6 +53,7 @@ function faceMind(i){
  if(!b||!MAJ[S.l]||F||E!=null)return
  if(i===b.move){b.hits++;log('Hóa giải '+mindMoves[b.move][0]+'!')}else log('Tâm Ma lấn át · lượt này không có trợ lực.')
  if(++b.round<3){b.move=I(3);return}
+ life37.mind(b.hits)
  delete S.mind
  up(5*b.hits)
 }

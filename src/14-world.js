@@ -34,7 +34,7 @@ tales.forEach(([story,good,bad],i)=>EV.push([story,[
 ]]))
 function bindFate(i,side){
  if(S.fates?.[i]||!tales[i]||![1,-1].includes(side))return 'Duyên này đã định.'
- S.fates??=[];S.fates[i]=side
+ S.fates??=[];S.fates[i]=side;life37.note((side>0?'g':'h')+i)
  if(side<0)S.stone+=80
  return (side>0?'Kết thiện duyên.':'Nhận 80 linh thạch, kết oán.')+' Lần sau trở lại vùng này sẽ rõ nhân quả.'
 }
@@ -45,7 +45,7 @@ function resolveFate(){
  const i=pending(tab)
  if(i<0)return false
  const good=S.fates[i]>0
- S.fates[i]*=2
+ S.fates[i]*=2;life37.note((good?'o':'p')+i)
  let result
  if(good){
   if(i%3===0){S.ore=(S.ore||0)+3;result='+3 linh khoáng'}

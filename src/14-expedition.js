@@ -86,6 +86,7 @@ function riskSky(){
  return s.retry?0:Math.max(0,25-2*S.r-2*(S.relic||0)-s.cover*10-3*s.flags-Math.min(3,(s.ward+s.cover)>>2)+(S.tox>=30?5:0)-(s.i===41&&s.uyen===1?8:0))
 }
 function injured(storm){
+ life37.note((storm?'t':'f')+S.l)
  const s=S.sky
  s.hurt=2;S.hp=Math.ceil(hpMax()*.18);S.x=Math.floor(S.x*.65)
  if(!busy){auto=0;view='';tab='map'}
@@ -101,7 +102,7 @@ function resolveWave(w){
  if(w.storm&&R(100)<riskSky())return injured(true)
  s.miss=0;s.retry=0;s.cover=0
  if(!w.storm)return skyPass()
- s.wave=0;s.storms++;S.stone+=300;S.ore=(S.ore||0)+2
+ life37.note('w'+S.l);s.wave=0;s.storms++;S.stone+=300;S.ore=(S.ore||0)+2
  if(s.i>=s.mark)s.mark=stormMarks.find(n=>n>s.i)||99
  s.next=S.m+skyPeriod()*12
  log('Vượt kiếp · +300 linh thạch, +2 khoáng · '+skyTime())

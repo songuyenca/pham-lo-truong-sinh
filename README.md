@@ -1,5 +1,16 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v36
+Phàm Lộ Trường Sinh · v37
+
+## v37 · Tiên Lộ
+
+Bấm **[đạo hiệu] Tiên Lộ** cạnh Thiên Đạo Bảng để đọc truyện của nhân vật đang chơi. Có thể đọc từ danh sách nhân vật, kể cả khi kiếp này đã kết thúc. Cửa sổ hiển thị câu chuyện tại thời điểm mở. Mở lại để xem những việc mới khi Auto vẫn chạy.
+
+- Từ 16 tuổi và Luyện Khí tầng 1, ghi từng tầng, lần đầu đối diện Tâm Ma ở từng đại ải, đạo lộ, biến cố Nhân Giới, kỳ ngộ, nhân quả và những chặng nổi bật ở Linh Giới.
+- Gộp những lần phá quan hỏng, thua trận và thiên kiếp theo cảnh giới, giữ số lần cùng thời điểm đầu và cuối. Bản lưu chỉ chứa mã mốc và số liệu. Truyện được viết tại máy, không phát sinh truy vấn riêng và không đăng lên Thiên Đạo Bảng.
+- Nhân vật cũ lấy lại mốc từ tuổi đại cảnh giới, Đạo ký và các dòng nhật ký còn lưu. Không suy đoán những năm thất lạc. Chuyển sinh mở truyện mới theo cơ chế thay kiếp hiện hành. Muốn giữ kiếp cũ, hãy xuất bản lưu trước khi chuyển sinh.
+- Kiểm thử bằng python check.py gồm qa/life37.cjs và hành trình Auto đến phi thăng. qa/cloud35.cjs kiểm tra đọc truyện trên màn hình 390 px và đồng bộ kỳ ngộ qua hai trình duyệt giả lập.
+
+Đây là bản bổ sung theo yêu cầu riêng. Tiến độ 10 nâng cấp vẫn là 1/10. Tiếp theo là v38 Thiên phú và Mệnh cách, các phần sau dùng số nguyên kế tiếp còn trống.
 
 ## v36 · Xuất thân (1/10)
 
@@ -18,7 +29,7 @@ Sau lần trắc đầu tiên, chọn gia cảnh trước khi bấm **Nhập đ�
 
 Nhân vật cũ không có trường origin36 giữ nguyên sức mạnh và tài sản. Khi chuyển sinh, nhân vật có xuất thân giữ lựa chọn và nhận hành trang đầu đời một lần cho kiếp mới. Tải lại bản lưu không cấp lại hành trang. Không đổi quy tắc Firebase.
 
-Kiểm thử bằng python check.py gồm qa/origins36.cjs. Bộ qa/cloud35.cjs kiểm tra thêm việc chọn trên điện thoại và đồng bộ sang thiết bị thứ hai qua trình giả lập. Tiếp theo là v37 Thiên phú và Mệnh cách.
+Kiểm thử bằng python check.py gồm qa/origins36.cjs. Bộ qa/cloud35.cjs kiểm tra thêm việc chọn trên điện thoại và đồng bộ sang thiết bị thứ hai qua trình giả lập.
 
 
 Sau khi hoàn thành 13 chương Nhân Giới, vào Bản đồ và chọn Vượt giới. Phần II tóm lược các mốc của chương 1209–2446 thành 42 chặng. Các số chương theo bản tiếng Việt do người chơi cung cấp. Phần thưởng, chỉ số và cơ chế chiến đấu được thiết kế cho game.

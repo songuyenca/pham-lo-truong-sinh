@@ -29,6 +29,8 @@ for(const seed of [1,2,3,4,5,6]){
  }
  console.log(seed,i,run('[S.l,S.sky.i,S.sky.storms,S.log[0]]'),battles.size)
  yes('S.l===32&&S.sky.i===42&&S.sky.storms>=8&&S.sky.tokens===108&&!auto&&S.b.done===2')
+ yes("Array.from({length:10},(_,i)=>S.life37['l'+(i+23)]).every(Boolean)")
+ yes("life37.render(unpackGame(JSON.stringify(S))[0]).includes('Cao Thăng')")
  assert.equal(levels.size,11)
  assert.equal(battles.size,run("SKY.filter(r=>r[5]==='battle').length"))
  yes("unpackGame(JSON.stringify(S))[0].l===32")

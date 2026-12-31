@@ -91,6 +91,7 @@ function fight(k){
  if(F.boss&&!F.shifted&&F.hp<=F.max*.55){F.shifted=F.turn;sign+='Trùm vào giai đoạn 2, công +15%! '}
  log(sign+'Gây '+d+' • nhận '+hit+(heal?' • hồi '+heal:'')+' máu.')
  if(S.hp<=0){
+  if(!F.sky)life37.note('f'+S.l)
   if(F.field){
    F=null;S.hp=1;S.stone-=Math.ceil(S.stone*.08);if(!busy)auto=0
    log('Săn thất bại · mất 8% thạch và 6 tháng. Hãy dưỡng thương.');return time(6)

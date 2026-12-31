@@ -70,4 +70,4 @@ function rebirth(name){
  auto=0;F=E=null;tab='map';view='';page='home';log('Kiếp thứ '+(S.rebirth+1)+'. Bình cũ vẫn còn trên tay.')
 }
 
-function choose(j){log(EV[E][1][j][1]());E=null}
+function choose(j){const result=EV[E][1][j][1]();life37.choice(E,j,result);log(result);E=null}

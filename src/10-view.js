@@ -9,7 +9,7 @@ function draw(){
   S.p??=I(PER.length);S.i.htd??=0;S.g??='nam';S.hp=Math.min(S.hp,hpMax());S.inv??={};pruneMarket(S);S.firstPill??=S.c.brew>0
   startFight();rivals();gift343();idle();chronicle()
  }
- rank352.activity()
+ life37.sync();rank352.activity()
  scene();animate351();const a=$('app'),side=$('side')
  $('layout').className=!S?'guest':F?'combat':''
  if(!S){side.innerHTML='';view=view==='help'?'help':''}

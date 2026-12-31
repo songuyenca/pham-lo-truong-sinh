@@ -21,7 +21,7 @@ const freeSeal=()=>way(4)&&!F?.sealSpent
 function pickWay(k){
  if(S.way||F||E!=null||!Number.isInteger(k)||k<1||k>5)return
  const full=S.hp===hpMax()
- S.way=k;if(full)S.hp=hpMax()
+ life37.note('d'+k);S.way=k;if(full)S.hp=hpMax()
  log('Đạo kiếp này · '+WAYS[k][0]+' · '+WAYS[k][1])
 }
 function wayArt(i){

@@ -63,7 +63,7 @@ function skyPass(){
  const s=S.sky,r=skyRow()
  if(!r)return
  const reward=250+s.i*45
- S.stone+=reward;s.i++;s.round=0;s.retry=s.cover=s.ready=s.med=s.herb=s.ore=s.pulse=s.learn=s.miss=0
+ life37.note('s'+s.i);S.stone+=reward;s.i++;s.round=0;s.retry=s.cover=s.ready=s.med=s.herb=s.ore=s.pulse=s.learn=s.miss=0
  if(s.i===30&&s.bao===1){s.flags=Math.min(3,s.flags+1);s.ward+=2;log('Bảo Hoa trợ trận · thêm một trận kỳ và hai hộ ấn.')}
  S.x=Math.min(need(),S.x+Math.floor(need()*.12))
  log('◆ '+r[1]+' · '+r[4]+' · +'+reward+' linh thạch')
@@ -89,6 +89,7 @@ function skyBreak(){
  if(!skyGate()||F||E!=null||unready()||S.x<need())return
  const s=S.sky
  if(R(100)>=skyChance()){
+  life37.note('b'+S.l)
   S.fail=Math.min(8,(S.fail||0)+1);S.x=Math.floor(S.x*.6);S.tox=Math.min(100,S.tox+15);S.hp=Math.ceil(hpMax()*.6)
   log('Phá quan thất bại · mất 40% tu vi, +15 độc, lần sau +7 điểm %.');time(120);return
  }

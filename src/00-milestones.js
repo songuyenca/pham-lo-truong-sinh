@@ -1,6 +1,7 @@
 // Ages in months since birth. v35.3 journals recorded only completed years.
 const gates354=[13,16,19,22,25,28,31,32]
 function reached354(){
+ life37.note('l'+S.l)
  if(!busy&&S&&!S.bot&&gates354.includes(S.l)){
   S.ages354??={}
   S.ages354[S.l]=192+Math.floor(S.m)
