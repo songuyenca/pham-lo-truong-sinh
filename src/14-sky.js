@@ -69,7 +69,7 @@ function skyPass(){
  log('◆ '+r[1]+' · '+r[4]+' · +'+reward+' linh thạch')
  if(!busy){tab='map';view='';if(s.i===s.mark)recordPage('Thiên kiếp xuất hiện · sau chặng '+s.i)}
  if(s.i===SKY.length){
-  S.l=TOP;S.x=0;S.hp=hpMax();S.tox=0;s.mode=0
+  S.l=TOP;reached354();S.x=0;S.hp=hpMax();S.tox=0;s.mode=0
   if(!busy)auto=0
   log('Chương 2446 · Cao Thăng đón ngươi tại Bắc Hàn Tiên Vực.')
  }
@@ -92,7 +92,7 @@ function skyBreak(){
   S.fail=Math.min(8,(S.fail||0)+1);S.x=Math.floor(S.x*.6);S.tox=Math.min(100,S.tox+15);S.hp=Math.ceil(hpMax()*.6)
   log('Phá quan thất bại · mất 40% tu vi, +15 độc, lần sau +7 điểm %.');time(120);return
  }
- S.l=skyRow()[6];S.hp=hpMax();S.fail=0;S.awake=1
+ S.l=skyRow()[6];reached354();S.hp=hpMax();S.fail=0;S.awake=1
  if(S.l===25)s.next=S.m+36000
  skyPass();S.x=0;log('Phá quan thành công · '+realm())
 }

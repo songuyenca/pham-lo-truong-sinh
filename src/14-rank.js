@@ -7,6 +7,68 @@ const rank352=(()=>{
  const keyOf=(uid,name)=>JSON.stringify([uid,name])
  const slot=name=>'c-'+encodeURIComponent(name).replaceAll('.','%2E')
  let state=null,live=false
+ let young=false
+ function stopYoung(a){
+  if(!a)return
+  for(const unsub of a.readers||[])unsub()
+  a.readers=null
+ }
+ function failedYoung(a){
+  if(a!==state)return
+  a.ageError=true
+  if(young)render()
+ }
+ function sendYoung(a){
+  if(a!==state||!a.connected||a.ageError)return
+  for(const [level,value] of a.best){
+   if(a.sentAge.get(level)===value.score)continue
+   a.sentAge.set(level,value.score)
+   const path=a.ref('youngest/'+level+'/'+a.uid)
+   a.api.runTransaction(path,old=>old&&old.score<=value.score?undefined:value,{applyLocally:false}).catch(()=>failedYoung(a))
+  }
+ }
+ function collectYoung(a,s){
+  if(!s||s.bot)return
+  for(const [level,item] of Object.entries(history354(s))){
+   if(item.score<(a.best.get(level)?.score??Infinity))a.best.set(level,item)
+  }
+  sendYoung(a)
+ }
+ function showYoung(a,box){
+  $('hint352').textContent='Top 3 trẻ nhất khi đột phá · Mỗi tài khoản một hạng ở mỗi mốc'
+  $('foot352').textContent='* Đạo ký cũ chỉ có năm tuổi, xếp sau mốc biết rõ tháng trong cùng năm. Đồng tuổi đến tháng thì phân thứ tự theo mã tài khoản.'
+  if(!a||!a.connected||a.ageError){
+   $('hint352').textContent=!a?'Đăng nhập trên bản online để xem kỷ lục.':a.ageError?'Chưa đọc được kỷ lục. Kiểm tra mạng và Rules v35.4.':'Đang kết nối…'
+   box.innerHTML=a?.ageError?'<button onclick="rank352.retry()">Thử lại</button>':''
+   return
+  }
+  if(!a.readers){
+   a.readers=[]
+   for(const level of gates354){
+    const q=a.api.query(a.ref('youngest/'+level),a.api.orderByChild('score'),a.api.limitToFirst(3))
+    a.readers.push(a.api.onValue(q,snap=>{
+     if(a!==state)return
+     const rows=[]
+     snap.forEach(n=>{rows.push({...n.val(),mine:n.key===a.uid})})
+     a.medals[level]=rows
+     if(young)render()
+    },()=>failedYoung(a)))
+   }
+  }
+  const top=box.scrollTop
+  box.innerHTML=gates354.map((level,k)=>{
+   const rows=a.medals[level]
+   const html=['I','II','III'].map((medal,i)=>{
+    const v=rows?.[i]
+    const name=v?esc(v.name)+(v.mine?' · Bạn':''):rows?'Chưa có':'Đang tải…'
+    const age=v?Math.floor(v.score/12)+' tuổi'+(v.yearOnly?'*':v.score%12?' '+v.score%12+' tháng':''):'—'
+    return '<div class="medal354 '+(v?.mine?'self352':'')+'"><strong>'+medal+'</strong><b>'+name+'</b><small>'+age+'</small></div>'
+   }).join('')
+   return '<section class="podium354"><h3>'+auraNames[k+1]+'</h3>'+html+'</section>'
+  }).join('')
+  box.scrollTop=top
+ }
+ $('board352')?.addEventListener?.('close',()=>{young=false;stopYoung(state)})
  function mode(v){return v?.mode==='auto'?'Auto':v?.mode==='away'?'Tạm vắng':v?'Online':'Offline'}
  function render(){
   const a=state,dlg=$('board352')
@@ -36,8 +98,9 @@ const rank352=(()=>{
   $('count352').textContent='● Online · '+(ready?people.size:'—')
   $('count352').className=ready?'connected':''
   if(!dlg.open)return
-  $('all352').className=live?'':'g';$('live352').className=live?'g':''
+  $('young354').className=young?'g':''; $('all352').className=live||young?'':'g';$('live352').className=live?'g':''
   const box=$('list352')
+  if(young)return showYoung(a,box)
   $('hint352').textContent=!ready?(!a?'Đăng nhập trên bản online để xem người chơi thật.':a.error||'Đang kết nối Thiên Đạo Bảng…'):live?'Đang vào game · '+people.size+' nhân vật':(rank?S.name+' · Hạng '+rank+' / '+total:total+' nhân vật đang xếp hạng')+' · Chọn một đạo hiệu để xem hồ sơ'
   $('foot352').textContent=a.legacy?'Đang dùng bảng cũ cho tài khoản khác. Cần cập nhật Rules v35.3.':live?'Mỗi nhân vật tính một lần, kể cả khi mở nhiều thiết bị.':'Xếp theo cảnh giới, tiến độ rồi tuổi thấp hơn. Nhân vật đã mất hiện cuối bảng.'
   if(!ready){box.innerHTML=a?.error?'<button onclick="rank352.retry()">Thử lại</button>':'';return}
@@ -55,13 +118,14 @@ const rank352=(()=>{
   }).join('')||'<p>'+(live?'Chưa có ai vào game.':'Chưa có nhân vật được đồng bộ.')+'</p>'
   box.scrollTop=top
  }
- function open(i){live=!!i;if(!$('board352').open)$('board352').showModal();render();$('list352').querySelector('.self352')?.scrollIntoView({block:'nearest'})}
+ function open(i){young=i===2;live=i===1;if(!young)stopYoung(state);$('list352').scrollTop=0;if(!$('board352').open)$('board352').showModal();render();if(!young)$('list352').querySelector('.self352')?.scrollIntoView({block:'nearest'})}
  function fail(a,e){
   if(a!==state)return
   a.error=/permission/i.test(String(e))?'Chưa có quyền truy cập. Quản trị viên cần công bố Rules của Realtime Database.':'Không tải được bảng. Hãy kiểm tra mạng.'
   render()
  }
  function remember(a,s,name){
+  collectYoung(a,s)
   if(!s||s.bot)a.heroes.delete(name)
   else a.heroes.set(s.name,summary(s))
  }
@@ -109,6 +173,7 @@ const rank352=(()=>{
  async function stop(){
   const a=state
   if(!a)return
+  stopYoung(a)
   state=null
   a.unsub.forEach(f=>f())
   render()
@@ -118,7 +183,7 @@ const rank352=(()=>{
   }
  }
  async function start(app,account){
-  const a=state={app,account,uid:account.uid,unsub:[],heroes:new Map(),dirty:new Set()}
+  const a=state={app,account,uid:account.uid,unsub:[],best:new Map(),sentAge:new Map(),medals:{},heroes:new Map(),dirty:new Set()}
   try{
    for(const s of Object.values(DB))remember(a,s,s.name)
    render()
@@ -135,7 +200,7 @@ const rank352=(()=>{
    watch('.info/connected',v=>{
     a.connected=!!v;a.armed=false;a.last=''
     if(!v)return
-    publish(a)
+    publish(a);sendYoung(a)
     const session=a.session=api.push(a.ref('online/'+a.uid))
     a.hook=api.onDisconnect(session)
     a.hook.remove().then(()=>{

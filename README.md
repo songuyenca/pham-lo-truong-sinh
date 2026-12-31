@@ -1,5 +1,5 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v35.3
+Phàm Lộ Trường Sinh · v35.4
 
 Sau khi hoàn thành 13 chương Nhân Giới, vào Bản đồ và chọn Vượt giới. Phần II tóm lược các mốc của chương 1209–2446 thành 42 chặng. Các số chương theo bản tiếng Việt do người chơi cung cấp. Phần thưởng, chỉ số và cơ chế chiến đấu được thiết kế cho game.
 
@@ -60,3 +60,9 @@ Trong Firebase → Realtime Database → Rules, công bố nội dung [database.
 Chỉ tài khoản đã đăng nhập được đọc ba nhánh ranks (dữ liệu cũ), heroRanks và online. Mã UID dùng làm khóa. Không dùng email hay thông tin riêng tư làm đạo hiệu. Chỉ công bố các trường cho phép trong quy tắc, không gửi bản lưu lên Realtime Database. Dữ liệu do trình duyệt tính nên đây là bảng tham khảo. Không dùng để phát thưởng có giá trị. Với cộng đồng nhỏ, mỗi phiên theo dõi toàn bộ bảng tóm tắt. Cần theo dõi số kết nối và dung lượng tải tại Usage khi mở rộng.
 
 Kiểm thử qa/cloud35.cjs cần thêm firebase-database.js 11.10.0 trong SDK_DIR và RTDB Emulator tại 127.0.0.1:9000, namespace demo-plts-default-rtdb với database.rules.json. Dùng Chromium 149.
+
+## v35.4 · Kỷ lục đột phá
+
+Cập nhật database.rules.json trong Realtime Database → Rules → Publish, sau đó tải lại trang. Giữ các quy tắc riêng nếu có. Không cần sửa Firestore. Mỗi mốc giữ tuổi nhỏ nhất theo UID và hiện đạo hiệu lập kỷ lục. Đổi nhân vật, chuyển sinh hoặc xóa nhân vật không xóa kỷ lục đã đồng bộ. Bản cũ chỉ phục hồi khi người chơi đăng nhập và Đạo ký còn ghi lần đột phá. Dấu * chỉ tuổi thiếu tháng.
+
+Khi mở tab, game theo dõi tối đa ba kết quả mỗi mốc. Rules giới hạn tài khoản ghi và kiểm tra định dạng, tuổi vẫn do trình duyệt báo. Nếu tổ chức giải có thưởng cần xác thực tiến trình trên máy chủ. Kiểm thử đồng bộ bằng qa/cloud35.cjs trên Firebase Emulator.

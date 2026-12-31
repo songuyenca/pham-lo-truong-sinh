@@ -142,6 +142,7 @@ function unpackGame(raw,bot=false){
     battle.shifted=Number.isInteger(f.shifted)&&f.shifted>0&&f.shifted<=battle.turn?f.shifted:0
    }else if(Number.isInteger(a.event)&&EV[a.event])t.enc={area:a.area,event:a.event}
   }
+  for(const k of gates354){const m=o.ages354?.[k];if(k<=t.l&&Number.isSafeInteger(m)&&m>=192&&m<=192+t.m)(t.ages354??={})[k]=m}
   return t
  })
 }

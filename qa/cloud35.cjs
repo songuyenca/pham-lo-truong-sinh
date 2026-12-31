@@ -108,6 +108,42 @@ async function test(){
  await p.waitForFunction(()=>document.querySelector('#count352').textContent.endsWith('1'))
  assert.equal(await p.locator('#list352 summary').count(),4)
  console.log('Two accounts, rank order, invalid writes, session disconnect passed')
+ // A real successful gate, then a better result and an attempted regression.
+ await p.evaluate(()=>{
+  S.l=12;S.x=need();S.m=125;S.hp=hpMax();S.q=6;S.i.tc=1;S.tox=0
+  const rnd=Math.random
+  try{Math.random=()=>0;up()}finally{Math.random=rnd}
+  if(S.l!==13||S.ages354[13]!==317)throw Error('No breakthrough recorded')
+  draw()
+ })
+ await sync(p)
+ await p.click('#young354')
+ await p.waitForFunction(()=>document.querySelector('.medal354')?.innerText.includes('26 tuổi 5 tháng'))
+ assert.equal(await p.locator('.medal354').count(),24)
+ await p.evaluate(async()=>{
+  const {api,db}=rt,ref=api.ref(db,'youngest/13/'+test35.auth.currentUser.uid)
+  await api.set(ref,{name:'Thử',score:290,yearOnly:false})
+  for(const v of [null,{name:'Khác',score:291,yearOnly:false},{name:'Sai',score:100,yearOnly:false}]){
+   let denied=false
+   try{await api.set(ref,v)}catch(e){denied=/permission/i.test(String(e))}
+   if(!denied)throw Error('rules')
+  }
+ })
+ await p.waitForFunction(()=>document.querySelector('.medal354')?.innerText.includes('24 tuổi 2 tháng'))
+ for(let i=0;i<3;i++){
+  const t=await freshPage()
+  await login(t,true,'test'+i+email)
+  await t.waitForFunction(()=>!!window.rt)
+  await t.evaluate(async i=>{
+   const {api,db}=rt
+   await api.set(api.ref(db,'youngest/13/'+test35.auth.currentUser.uid),{name:'Test '+i,score:[289,270,320][i],yearOnly:false})
+  },i)
+  await t.close()
+ }
+ await p.waitForFunction(()=>document.querySelector('.medal354')?.innerText.includes('Test 1'))
+ assert.deepEqual(await p.locator('.podium354').first().locator('b').allTextContents(),['Test 1','Test 0','Thử · Bạn'])
+ await p.screenshot({path:'/tmp/medals.png'})
+ console.log('Youngest 3 of 4 accounts, live gate, best-only rules passed')
  console.log('Offline retry, logout, isolated accounts and cross-user denial passed')
  }catch(e){if(p)console.log((await p.locator('body').innerText()).slice(0,400));throw e}
  finally{await browser.close()}

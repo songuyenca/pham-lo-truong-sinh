@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 35.3</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 35.4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091e23;color:#f2ecd6;font:15px/1.5 system-ui}main{max-width:820px;margin:auto;padding:12px}
 .card{background:#102b30;border:1px solid #365452;border-radius:14px;padding:14px;margin-top:10px}svg{display:block;width:100%;border-radius:14px}
@@ -230,14 +230,54 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 .right352{text-align:right}.stat352{font-size:12px;color:#afbdc2}.stat352.away{color:#ffb494}
 .profile352{display:flex;align-items:center;gap:14px;background:#04141b55;padding:10px;font-size:13px;line-height:1.7}
 .profile352 img{width:68px;height:84px;object-fit:contain}
+.tabs352{grid-template-columns:repeat(3,1fr)}
+.tabs352 button{padding:6px 2px;white-space:nowrap;font-size:13px}
+#list352 .podium354{margin:8px 0 14px;border:1px solid #83cda03d;border-radius:12px;overflow:hidden;background:#081b2188}
+.podium354 h3{background:linear-gradient(100deg,#285050,#11282e);padding:8px 12px;margin:0;font-size:17px}
+.podium354 .medal354{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:6px;align-items:center;padding:9px 10px;border-top:1px solid #a1ccbf20;font-size:13px;overflow-wrap:anywhere}
+.medal354 strong{color:#e7b585;font-family:Georgia,serif}
+.medal354:nth-child(2) strong,.medal354:nth-child(2) b{color:#ffe29a}
+.medal354:nth-child(3) strong{color:#cde2ee}
+.medal354 small{font-size:12px}
 </style>
-<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.35.3</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
+<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.35.4</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
 <div id="bar352"><button onclick="rank352.open(0)">♛　Thiên Đạo Bảng　<span id="place352">—</span></button><button onclick="rank352.open(1)" id="count352">Online · —</button></div>
-<dialog id="board352" aria-labelledby="heading352"><div class="spread"><h2 id="heading352">Thiên Đạo Bảng</h2><button aria-label="Đóng bảng" onclick="this.closest('dialog').close()">✕</button></div><div class="tabs352"><button id="all352" onclick="rank352.open(0)">Xếp hạng</button><button id="live352" onclick="rank352.open(1)">Đang online</button></div><small id="hint352"></small><div id="list352"></div><small id="foot352"></small></dialog>
+<dialog id="board352" aria-labelledby="heading352"><div class="spread"><h2 id="heading352">Thiên Đạo Bảng</h2><button aria-label="Đóng bảng" onclick="this.closest('dialog').close()">✕</button></div><div class="tabs352"><button id="all352" onclick="rank352.open(0)">Xếp hạng</button><button id="live352" onclick="rank352.open(1)">Online</button><button id="young354" onclick="rank352.open(2)">Kỷ lục</button></div><small id="hint352"></small><div id="list352"></div><small id="foot352"></small></dialog>
 <main id="layout"><aside><div id="scene"></div><div id="side"></div></aside><div id="app"></div></main>
 <input id="restore" type="file" accept=".json,application/json" hidden onchange="restoreGame(this)">
 
-<script>const MOB={'Sói yêu':['art/wolf.webp',357,302],'Ngô công độc':['art/centipede.webp',359,371],'Yêu thú biển':['art/sea-beast.webp',354,372],'Khôi lỗi thủ điện':['art/sentinel.webp',333,364],'Mặc đại phu':['art/boss-mo.webp',220,346],'Cực Âm lão tổ':['art/boss-ji.webp',352,385]};
+<script>// Ages in months since birth. v35.3 journals recorded only completed years.
+const gates354=[13,16,19,22,25,28,31,32]
+function reached354(){
+ if(!busy&&S&&!S.bot&&gates354.includes(S.l)){
+  S.ages354??={}
+  S.ages354[S.l]=192+Math.floor(S.m)
+ }
+}
+function history354(s){
+ const result={}
+ for(const level of gates354){
+  if(level>s.l)break
+  const exact=s.ages354?.[level]
+  if(Number.isSafeInteger(exact)&&exact>=192&&exact<=192+s.m){
+   result[level]={name:s.name,score:exact,yearOnly:false}
+   continue
+  }
+  if(level===32)continue
+  const event=level<=22?'⚡ Đột phá! Ngươi đã là '+realm(level)+' · Công +':'Phá quan thành công · '+realm(level)
+  for(const entry of s.pages||[]){
+   const match=/^(\d+) tuổi · (.*)$/.exec(entry)
+   if(!match||!(level<=22?match[2].startsWith(event):match[2]===event))continue
+   const year=Number(match[1])
+   if(year>=16&&year<=16+Math.floor(s.m/12))result[level]={name:s.name,score:year*12+11.5,yearOnly:true}
+   break
+  }
+ }
+ return result
+}
+
+;
+const MOB={'Sói yêu':['art/wolf.webp',357,302],'Ngô công độc':['art/centipede.webp',359,371],'Yêu thú biển':['art/sea-beast.webp',354,372],'Khôi lỗi thủ điện':['art/sentinel.webp',333,364],'Mặc đại phu':['art/boss-mo.webp',220,346],'Cực Âm lão tổ':['art/boss-ji.webp',352,385]};
 const HERO='art/nam1.webp';
 const HALLIMG='art/hall.webp';
 const PIC={hu:'art/ruin.webp',hai:'art/sea.webp',cam:'art/cave.webp',son:'art/forest.webp'};
@@ -421,6 +461,7 @@ function unpackGame(raw,bot=false){
     battle.shifted=Number.isInteger(f.shifted)&&f.shifted>0&&f.shifted<=battle.turn?f.shifted:0
    }else if(Number.isInteger(a.event)&&EV[a.event])t.enc={area:a.area,event:a.event}
   }
+  for(const k of gates354){const m=o.ages354?.[k];if(k<=t.l&&Number.isSafeInteger(m)&&m>=192&&m<=192+t.m)(t.ages354??={})[k]=m}
   return t
  })
 }
@@ -698,7 +739,7 @@ function odds33(){
 const chance=()=>odds33()[0]
 function rateText(){const [v,why]=odds33();return '<p class="lore">'+why+' → <b>'+v+'%</b></p>'}
 function up(extra=0){if(S.l>=22)return skyBreak();if(S.l>=TOP||S.x<need())return;if(unready())return log(unready()+' mới được đột phá đại cảnh giới.');const c=chance()===1?1:Math.min(100,chance()+extra),m=MAJ[S.l];if(m&&S.i[m[0]])S.i[m[0]]--;const [a,h]=rawStats(S.l);
- if(R(100)<c){S.l++;S.awake=OPEN[S.l]&&!busy?1:0;S.x=0;S.fail=0;S.hp=hpMax();E=null;log('⚡ Đột phá! Ngươi đã là '+realm()+' · Công +'+(atk()-a)+' · Máu +'+(hpMax()-h));if(!busy)document.body.insertAdjacentHTML('beforeend','<div class="flash" style="position:fixed;inset:0;background:radial-gradient(circle,#ffeabb63,transparent);pointer-events:none" onanimationend="this.remove()"></div>')}
+ if(R(100)<c){S.l++;reached354();S.awake=OPEN[S.l]&&!busy?1:0;S.x=0;S.fail=0;S.hp=hpMax();E=null;log('⚡ Đột phá! Ngươi đã là '+realm()+' · Công +'+(atk()-a)+' · Máu +'+(hpMax()-h));if(!busy)document.body.insertAdjacentHTML('beforeend','<div class="flash" style="position:fixed;inset:0;background:radial-gradient(circle,#ffeabb63,transparent);pointer-events:none" onanimationend="this.remove()"></div>')}
  else{S.x*=m?.4:.8;S.hp=hpMax()*.3|0;if(m){if(c>1)S.fail=Math.min(8,(S.fail||0)+1);S.tox=Math.min(100,S.tox+25);log(c>1?'Phá quan thất bại. Tích lũy thêm 7 điểm phần trăm khi dùng đan, tối đa 8 lần.':'Không có đan, cơ hội chỉ 1%. Không tích lũy trợ lực.')}else log('Đột phá thất bại, kinh mạch tổn thương.');time(12*penalty())}}
 function plant(j,nm){if(j<0||j>=3||S.plot[j]||(nm&&!S.seed.includes(nm)))return;if(nm){S.seed.splice(S.seed.indexOf(nm),1)}else{if(S.stone<5)return;S.stone-=5}S.plot[j]={n:nm||'Linh thảo',age:1};log('Đã gieo '+S.plot[j].n+' ở ô '+(j+1)+'.')}
 function drop(j){if(!S.plot[j]||S.lu<1)return;S.lu--;S.plot[j].age+=100;S.c.drop++;log('Lục dịch • '+S.plot[j].n+' đạt '+Math.floor(S.plot[j].age)+' năm.')}
@@ -1535,7 +1576,7 @@ function mindUI(){
 for(const [k,v] of Object.entries({rend:'break',mirror:'normal',drain:'venom',charge:'open',crush:'heavy'}))EXTRA['move-'+k]=EXTRA['move-'+v]
 
 ;
-// v35.3. Authentication belongs to Firebase. Guest saves stay in pltsv29.
+// v35.4. Authentication belongs to Firebase. Guest saves stay in pltsv29.
 // Each character is a separate versioned document. A JSON string preserves
 // nested game arrays that Firestore cannot store as native array fields.
 const cloud35=(()=>{
@@ -1875,14 +1916,14 @@ const cloud35=(()=>{
  }
  function screen(){
   const note='<p role="status" id="cloudNote">'+esc(message)+'</p>'
-  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=35.3">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
+  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=35.4">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
   if(mode==='failed'||mode==='loading')return '<section class="card access35"><h2>'+(mode==='failed'?'Chưa tải được tài khoản':user?'Đang tải nhân vật…':'Đang kết nối Firebase…')+'</h2>'+note+'<button onclick="cloud35.start()">Thử lại</button>'+(user?'<button onclick="cloud35.leave()">Đăng xuất</button>':'')+'<button onclick="cloud35.guest()">Chơi trên máy</button></section>'
   if(mode==='account'){
    if(account.working)return '<div class="card">Đang cập nhật nhân vật…</div>'
    return '<section class="card access35"><small>TÀI KHOẢN · FIREBASE</small><h2>'+esc(user.email||user.displayName||'Đạo hữu')+'</h2>'+controls()+'<button onclick="cloud35.reload()">Tải lại từ máy chủ</button><button onclick="cloud35.leave()">Đăng xuất tài khoản</button>'+(Object.keys(guestDB).length?'<p>Có '+Object.keys(guestDB).length+' nhân vật lưu riêng trên trình duyệt này.</p><button class="g" onclick="cloud35.migrate()">Sao chép nhân vật lên Firebase</button>':'')+'</section>'+loginView()
   }
   return `<section class="card access35">
-   <small>PHÀM LỘ TRƯỜNG SINH　·　V35.3</small>
+   <small>PHÀM LỘ TRƯỜNG SINH　·　V35.4</small>
    <h2>Đăng nhập</h2>
    <p>Tiếp tục tu luyện trên điện thoại và máy tính.</p>
    <button class="google35" onclick="cloud35.sign('google')">Đăng nhập bằng Google</button>
@@ -2447,6 +2488,68 @@ const rank352=(()=>{
  const keyOf=(uid,name)=>JSON.stringify([uid,name])
  const slot=name=>'c-'+encodeURIComponent(name).replaceAll('.','%2E')
  let state=null,live=false
+ let young=false
+ function stopYoung(a){
+  if(!a)return
+  for(const unsub of a.readers||[])unsub()
+  a.readers=null
+ }
+ function failedYoung(a){
+  if(a!==state)return
+  a.ageError=true
+  if(young)render()
+ }
+ function sendYoung(a){
+  if(a!==state||!a.connected||a.ageError)return
+  for(const [level,value] of a.best){
+   if(a.sentAge.get(level)===value.score)continue
+   a.sentAge.set(level,value.score)
+   const path=a.ref('youngest/'+level+'/'+a.uid)
+   a.api.runTransaction(path,old=>old&&old.score<=value.score?undefined:value,{applyLocally:false}).catch(()=>failedYoung(a))
+  }
+ }
+ function collectYoung(a,s){
+  if(!s||s.bot)return
+  for(const [level,item] of Object.entries(history354(s))){
+   if(item.score<(a.best.get(level)?.score??Infinity))a.best.set(level,item)
+  }
+  sendYoung(a)
+ }
+ function showYoung(a,box){
+  $('hint352').textContent='Top 3 trẻ nhất khi đột phá · Mỗi tài khoản một hạng ở mỗi mốc'
+  $('foot352').textContent='* Đạo ký cũ chỉ có năm tuổi, xếp sau mốc biết rõ tháng trong cùng năm. Đồng tuổi đến tháng thì phân thứ tự theo mã tài khoản.'
+  if(!a||!a.connected||a.ageError){
+   $('hint352').textContent=!a?'Đăng nhập trên bản online để xem kỷ lục.':a.ageError?'Chưa đọc được kỷ lục. Kiểm tra mạng và Rules v35.4.':'Đang kết nối…'
+   box.innerHTML=a?.ageError?'<button onclick="rank352.retry()">Thử lại</button>':''
+   return
+  }
+  if(!a.readers){
+   a.readers=[]
+   for(const level of gates354){
+    const q=a.api.query(a.ref('youngest/'+level),a.api.orderByChild('score'),a.api.limitToFirst(3))
+    a.readers.push(a.api.onValue(q,snap=>{
+     if(a!==state)return
+     const rows=[]
+     snap.forEach(n=>{rows.push({...n.val(),mine:n.key===a.uid})})
+     a.medals[level]=rows
+     if(young)render()
+    },()=>failedYoung(a)))
+   }
+  }
+  const top=box.scrollTop
+  box.innerHTML=gates354.map((level,k)=>{
+   const rows=a.medals[level]
+   const html=['I','II','III'].map((medal,i)=>{
+    const v=rows?.[i]
+    const name=v?esc(v.name)+(v.mine?' · Bạn':''):rows?'Chưa có':'Đang tải…'
+    const age=v?Math.floor(v.score/12)+' tuổi'+(v.yearOnly?'*':v.score%12?' '+v.score%12+' tháng':''):'—'
+    return '<div class="medal354 '+(v?.mine?'self352':'')+'"><strong>'+medal+'</strong><b>'+name+'</b><small>'+age+'</small></div>'
+   }).join('')
+   return '<section class="podium354"><h3>'+auraNames[k+1]+'</h3>'+html+'</section>'
+  }).join('')
+  box.scrollTop=top
+ }
+ $('board352')?.addEventListener?.('close',()=>{young=false;stopYoung(state)})
  function mode(v){return v?.mode==='auto'?'Auto':v?.mode==='away'?'Tạm vắng':v?'Online':'Offline'}
  function render(){
   const a=state,dlg=$('board352')
@@ -2476,8 +2579,9 @@ const rank352=(()=>{
   $('count352').textContent='● Online · '+(ready?people.size:'—')
   $('count352').className=ready?'connected':''
   if(!dlg.open)return
-  $('all352').className=live?'':'g';$('live352').className=live?'g':''
+  $('young354').className=young?'g':''; $('all352').className=live||young?'':'g';$('live352').className=live?'g':''
   const box=$('list352')
+  if(young)return showYoung(a,box)
   $('hint352').textContent=!ready?(!a?'Đăng nhập trên bản online để xem người chơi thật.':a.error||'Đang kết nối Thiên Đạo Bảng…'):live?'Đang vào game · '+people.size+' nhân vật':(rank?S.name+' · Hạng '+rank+' / '+total:total+' nhân vật đang xếp hạng')+' · Chọn một đạo hiệu để xem hồ sơ'
   $('foot352').textContent=a.legacy?'Đang dùng bảng cũ cho tài khoản khác. Cần cập nhật Rules v35.3.':live?'Mỗi nhân vật tính một lần, kể cả khi mở nhiều thiết bị.':'Xếp theo cảnh giới, tiến độ rồi tuổi thấp hơn. Nhân vật đã mất hiện cuối bảng.'
   if(!ready){box.innerHTML=a?.error?'<button onclick="rank352.retry()">Thử lại</button>':'';return}
@@ -2495,13 +2599,14 @@ const rank352=(()=>{
   }).join('')||'<p>'+(live?'Chưa có ai vào game.':'Chưa có nhân vật được đồng bộ.')+'</p>'
   box.scrollTop=top
  }
- function open(i){live=!!i;if(!$('board352').open)$('board352').showModal();render();$('list352').querySelector('.self352')?.scrollIntoView({block:'nearest'})}
+ function open(i){young=i===2;live=i===1;if(!young)stopYoung(state);$('list352').scrollTop=0;if(!$('board352').open)$('board352').showModal();render();if(!young)$('list352').querySelector('.self352')?.scrollIntoView({block:'nearest'})}
  function fail(a,e){
   if(a!==state)return
   a.error=/permission/i.test(String(e))?'Chưa có quyền truy cập. Quản trị viên cần công bố Rules của Realtime Database.':'Không tải được bảng. Hãy kiểm tra mạng.'
   render()
  }
  function remember(a,s,name){
+  collectYoung(a,s)
   if(!s||s.bot)a.heroes.delete(name)
   else a.heroes.set(s.name,summary(s))
  }
@@ -2549,6 +2654,7 @@ const rank352=(()=>{
  async function stop(){
   const a=state
   if(!a)return
+  stopYoung(a)
   state=null
   a.unsub.forEach(f=>f())
   render()
@@ -2558,7 +2664,7 @@ const rank352=(()=>{
   }
  }
  async function start(app,account){
-  const a=state={app,account,uid:account.uid,unsub:[],heroes:new Map(),dirty:new Set()}
+  const a=state={app,account,uid:account.uid,unsub:[],best:new Map(),sentAge:new Map(),medals:{},heroes:new Map(),dirty:new Set()}
   try{
    for(const s of Object.values(DB))remember(a,s,s.name)
    render()
@@ -2575,7 +2681,7 @@ const rank352=(()=>{
    watch('.info/connected',v=>{
     a.connected=!!v;a.armed=false;a.last=''
     if(!v)return
-    publish(a)
+    publish(a);sendYoung(a)
     const session=a.session=api.push(a.ref('online/'+a.uid))
     a.hook=api.onDisconnect(session)
     a.hook.remove().then(()=>{
@@ -2661,7 +2767,7 @@ function skyPass(){
  log('◆ '+r[1]+' · '+r[4]+' · +'+reward+' linh thạch')
  if(!busy){tab='map';view='';if(s.i===s.mark)recordPage('Thiên kiếp xuất hiện · sau chặng '+s.i)}
  if(s.i===SKY.length){
-  S.l=TOP;S.x=0;S.hp=hpMax();S.tox=0;s.mode=0
+  S.l=TOP;reached354();S.x=0;S.hp=hpMax();S.tox=0;s.mode=0
   if(!busy)auto=0
   log('Chương 2446 · Cao Thăng đón ngươi tại Bắc Hàn Tiên Vực.')
  }
@@ -2684,7 +2790,7 @@ function skyBreak(){
   S.fail=Math.min(8,(S.fail||0)+1);S.x=Math.floor(S.x*.6);S.tox=Math.min(100,S.tox+15);S.hp=Math.ceil(hpMax()*.6)
   log('Phá quan thất bại · mất 40% tu vi, +15 độc, lần sau +7 điểm %.');time(120);return
  }
- S.l=skyRow()[6];S.hp=hpMax();S.fail=0;S.awake=1
+ S.l=skyRow()[6];reached354();S.hp=hpMax();S.fail=0;S.awake=1
  if(S.l===25)s.next=S.m+36000
  skyPass();S.x=0;log('Phá quan thành công · '+realm())
 }
