@@ -68,12 +68,36 @@ const rank352=(()=>{
   }).join('')
   box.scrollTop=top
  }
- $('board352')?.addEventListener?.('close',()=>{young=false;stopYoung(state)})
+ function watchBoard(a){
+  if(!a?.api)return
+  const visible=$('board352').open&&!document.hidden&&a.connected
+  if(!visible||!young)stopYoung(a)
+  const paths=!visible||young?[]:live?['online']:['online','ranks','heroRanks']
+  for(const [path,off] of a.listeners)if(!paths.includes(path)){
+   off();a.listeners.delete(path);delete a[path]
+  }
+  for(const path of paths)if(!a.listeners.has(path)){
+   const off=a.api.onValue(a.ref(path),snap=>{
+    if(state!==a||!$('board352').open||young||document.hidden)return
+    a[path]=snap.val()||{};render()
+   },e=>{if(path==='heroRanks'&&/permission/i.test(String(e))){a.legacy=true;render()}else fail(a,e)})
+   a.listeners.set(path,off)
+  }
+ }
+ $('board352')?.addEventListener?.('close',()=>{
+  if($('board352').open)return
+  young=live=false;watchBoard(state);render()
+ })
  function mode(v){return v?.mode==='auto'?'Auto':v?.mode==='away'?'Tạm vắng':v?'Online':'Offline'}
  function render(){
   const a=state,dlg=$('board352')
   if(!dlg)return
-  const ready=a?.connected&&a.ranks&&a.online&&!a.error
+  if(!dlg.open||document.hidden){
+   $('place352').textContent='';$('count352').textContent='● Online'
+   $('count352').className=a?.connected?'connected':''
+   return
+  }
+  const ready=a?.connected&&a.online&&(live||a.ranks&&(a.heroRanks||a.legacy))&&!a.error
   const people=new Map(),records=new Map()
   if(ready)for(const [uid,devices] of Object.entries(a.online)){
    const sessions=Object.values(devices).sort((x,y)=>Number(x.mode==='away')-Number(y.mode==='away')||y.time-x.time)
@@ -82,13 +106,13 @@ const rank352=(()=>{
     if(!people.has(key))people.set(key,{...session,uid})
    }
   }
-  if(ready){
+  if(ready&&!live){
    const insert=(uid,v)=>records.set(keyOf(uid,v.name),{...v,uid})
-   for(const [uid,v] of Object.entries(a.ranks))if(uid!==a.uid&&!a.publicRows?.[uid])insert(uid,v)
-   for(const [uid,heroes] of Object.entries(a.publicRows||{})){
+   for(const [uid,v] of Object.entries(a.ranks))if(uid!==a.uid&&!a.heroRanks?.[uid])insert(uid,v)
+   for(const [uid,heroes] of Object.entries(a.heroRanks||{})){
     for(const v of Object.values(heroes))insert(uid,v)
    }
-   if(!a.publicRows||!a.published)for(const v of a.heroes.values())insert(a.uid,v)
+   if(!a.heroRanks||!a.published)for(const v of a.heroes.values())insert(a.uid,v)
   }
   const rows=[...records].sort((x,y)=>compare(x[1],y[1])||x[0].localeCompare(y[0]))
   const active=ready&&S&&!S.dead?keyOf(a.uid,S.name):null
@@ -102,7 +126,7 @@ const rank352=(()=>{
   const box=$('list352')
   if(young)return showYoung(a,box)
   $('hint352').textContent=!ready?(!a?'Đăng nhập trên bản online để xem người chơi thật.':a.error||'Đang kết nối Thiên Đạo Bảng…'):live?'Đang vào game · '+people.size+' nhân vật':(rank?S.name+' · Hạng '+rank+' / '+total:total+' nhân vật đang xếp hạng')+' · Chọn một đạo hiệu để xem hồ sơ'
-  $('foot352').textContent=a.legacy?'Đang dùng bảng cũ cho tài khoản khác. Cần cập nhật Rules v35.3.':live?'Mỗi nhân vật tính một lần, kể cả khi mở nhiều thiết bị.':'Xếp theo cảnh giới, tiến độ rồi tuổi thấp hơn. Nhân vật đã mất hiện cuối bảng.'
+  $('foot352').textContent=a?.legacy?'Đang dùng bảng cũ cho tài khoản khác. Cần cập nhật Rules v35.3.':live?'Mỗi nhân vật tính một lần, kể cả khi mở nhiều thiết bị.':'Xếp theo cảnh giới, tiến độ rồi tuổi thấp hơn. Nhân vật đã mất hiện cuối bảng.'
   if(!ready){box.innerHTML=a?.error?'<button onclick="rank352.retry()">Thử lại</button>':'';return}
   const expanded=new Set([...box.querySelectorAll('details[open]')].map(n=>n.dataset.uid)),top=box.scrollTop
   const list=live?[...people].sort((x,y)=>y[1].level-x[1].level||x[1].name.localeCompare(y[1].name,'vi')):rows
@@ -117,8 +141,9 @@ const rank352=(()=>{
    return '<details data-uid="'+esc(key)+'" '+(expanded.has(key)?'open':'')+'><summary class="row352 '+(current?'self352':'')+'">'+row+'</summary><div class="profile352"><img alt="" src="'+hero(v.gender,undefined,v.level)[0]+'"><span>'+v.age+' tuổi · '+v.rebirth+' lần chuyển sinh<br>'+ROOT[v.root][0]+'<br>'+WAYS[v.way][0]+'</span></div></details>'
   }).join('')||'<p>'+(live?'Chưa có ai vào game.':'Chưa có nhân vật được đồng bộ.')+'</p>'
   box.scrollTop=top
+  if(a.focus&&ready&&!live){a.focus=false;box.querySelector('.self352')?.scrollIntoView({block:'nearest'})}
  }
- function open(i){young=i===2;live=i===1;if(!young)stopYoung(state);$('list352').scrollTop=0;if(!$('board352').open)$('board352').showModal();render();if(!young)$('list352').querySelector('.self352')?.scrollIntoView({block:'nearest'})}
+ function open(i){if(state)state.focus=i===0;young=i===2;live=i===1;$('list352').scrollTop=0;if(!$('board352').open)$('board352').showModal();watchBoard(state);render();if(!young)$('list352').querySelector('.self352')?.scrollIntoView({block:'nearest'})}
  function fail(a,e){
   if(a!==state)return
   a.error=/permission/i.test(String(e))?'Chưa có quyền truy cập. Quản trị viên cần công bố Rules của Realtime Database.':'Không tải được bảng. Hãy kiểm tra mạng.'
@@ -129,20 +154,36 @@ const rank352=(()=>{
   if(!s||s.bot)a.heroes.delete(name)
   else a.heroes.set(s.name,summary(s))
  }
- function publish(a){
-  if(a!==state||!a.connected||!a.ranks||!a.publicRows||a.error)return
-  const patch={}
-  const existing=a.publicRows[a.uid]||{}
-  const path='heroRanks/'+a.uid+'/'
-  if(!a.published){
-   if(a.ranks[a.uid])patch['ranks/'+a.uid]=null
-   for(const k of Object.keys(existing))if(!a.heroes.has(existing[k].name))patch[path+k]=null
+ function diff(old,next){
+  return Object.fromEntries(Object.entries(next).filter(([k,v])=>old?.[k]!==v))
+ }
+ // Reconcile only this account on sign-in. Never need a global snapshot to post a change.
+ async function reconcile(a){
+  if(a.loading||a.existing)return
+  a.loading=true
+  try{
+   const [heroes,legacy]=await Promise.all(['heroRanks','ranks'].map(k=>a.api.get(a.ref(k+'/'+a.uid))))
+   if(state!==a)return
+   a.existing=heroes.val()||{}
+   a.removeLegacy=legacy.exists()
+   for(const v of Object.values(a.existing))a.dirty.add(v.name)
    for(const name of a.heroes.keys())a.dirty.add(name)
-   a.published=true
-  }
+   publish(a)
+  }catch(e){if(a.connected)fail(a,e)}
+  finally{a.loading=false}
+ }
+ function publish(a){
+  if(a!==state||!a.connected||!a.existing||a.error)return
+  const patch={},path='heroRanks/'+a.uid+'/'
+  if(a.removeLegacy){patch['ranks/'+a.uid]=null;a.removeLegacy=false}
+  a.published=true
   for(const name of a.dirty){
-   const k=slot(name),v=a.heroes.get(name),prev=existing[k]
-   if(v?(!prev||Object.keys(v).some(f=>v[f]!==prev[f])):!!prev)patch[path+k]=v||null
+   const k=slot(name),v=a.heroes.get(name),prev=a.existing[k]
+   if(!v&&prev){patch[path+k]=null;delete a.existing[k]}
+   if(!v)continue
+   if(!prev)patch[path+k]=v
+   else for(const [field,value] of Object.entries(diff(prev,v)))patch[path+k+'/'+field]=value
+   a.existing[k]=v
   }
   a.dirty.clear()
   if(Object.keys(patch).length){
@@ -164,16 +205,25 @@ const rank352=(()=>{
   const task=a.task&&Date.now()-a.task.time<15000?a.task.group:''
   const playing=S&&!S.bot&&!S.dead
   const data=playing?{name:S.name,level:S.l,mode:document.hidden?'away':auto?'auto':'active',activity:F?1:S.mind?2:skyDue()||S.sky?.ready&&skyRow()?.[5]==='trial'?3:tab==='dong'&&task==='farm'?4:tab==='dong'&&task==='oven'?5:tab==='cho'?6:tab==='dong'?8:tab==='map'?0:7}:null
-  const key=JSON.stringify(data)
-  if(key===a.last)return
-  render()
-  a.last=key
-  a.api.set(a.session,data?{...data,time:a.api.serverTimestamp()}:null).catch(e=>fail(a,e))
+  const changes=data?diff(a.last,data):null
+  clearTimeout(a.delay)
+  if(!data&&!a.last||data&&!Object.keys(changes).length)return
+  // Changing character, leaving and going into the background stay immediate.
+  const wait=a.nextActivity-Date.now()
+  if(wait>0&&data&&data.name===a.last?.name&&
+     (data.mode==='away')===(a.last.mode==='away')){
+   a.delay=setTimeout(activity,wait)
+   return
+  }
+  a.nextActivity=Date.now()+30000
+  a.last=data
+  const write=data?a.api.update(a.session,{...changes,time:a.api.serverTimestamp()}):a.api.remove(a.session)
+  write.catch(e=>fail(a,e))
  }
  async function stop(){
   const a=state
   if(!a)return
-  stopYoung(a)
+  clearTimeout(a.delay);a.listeners.forEach(off=>off());stopYoung(a)
   state=null
   a.unsub.forEach(f=>f())
   render()
@@ -183,7 +233,7 @@ const rank352=(()=>{
   }
  }
  async function start(app,account){
-  const a=state={app,account,uid:account.uid,unsub:[],best:new Map(),sentAge:new Map(),medals:{},heroes:new Map(),dirty:new Set()}
+  const a=state={app,account,uid:account.uid,unsub:[],listeners:new Map(),best:new Map(),sentAge:new Map(),medals:{},heroes:new Map(),dirty:new Set()}
   try{
    for(const s of Object.values(DB))remember(a,s,s.name)
    render()
@@ -194,13 +244,11 @@ const rank352=(()=>{
    const watch=(path,fn)=>a.unsub.push(api.onValue(a.ref(path),snap=>{
     if(state===a){fn(snap.val());render()}
    },e=>{if(path==='heroRanks'&&a===state&&/permission/i.test(String(e))){a.legacy=true;render()}else fail(a,e)}))
-   watch('ranks',v=>{a.ranks=v||{};publish(a)})
-   watch('heroRanks',v=>{a.publicRows=v||{};publish(a)})
-   watch('online',v=>a.online=v||{})
    watch('.info/connected',v=>{
-    a.connected=!!v;a.armed=false;a.last=''
+    a.connected=!!v;a.armed=false;a.last=null
+    clearTimeout(a.delay);watchBoard(a)
     if(!v)return
-    publish(a);sendYoung(a)
+    reconcile(a);publish(a);sendYoung(a)
     const session=a.session=api.push(a.ref('online/'+a.uid))
     a.hook=api.onDisconnect(session)
     a.hook.remove().then(()=>{
@@ -210,6 +258,6 @@ const rank352=(()=>{
   }catch(e){fail(a,e)}
  }
  function retry(){const a=state;if(a){stop();start(a.app,a.account)}}
- document.addEventListener('visibilitychange',activity)
+ document.addEventListener('visibilitychange',()=>{activity();watchBoard(state);render()})
  return {start,stop,work,activity,change,open,retry}
 })()

@@ -1,5 +1,5 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v35.4
+Phàm Lộ Trường Sinh · v35.5
 
 Sau khi hoàn thành 13 chương Nhân Giới, vào Bản đồ và chọn Vượt giới. Phần II tóm lược các mốc của chương 1209–2446 thành 42 chặng. Các số chương theo bản tiếng Việt do người chơi cung cấp. Phần thưởng, chỉ số và cơ chế chiến đấu được thiết kế cho game.
 
@@ -11,7 +11,7 @@ Chạy python check.py để dựng bản web và kiểm tra. Chạy python buil
 
 Trên GitHub Pages, dùng Google hoặc email và mật khẩu. Lần đầu hãy xuất JSON dự phòng ở chế độ Chơi trên máy, đăng nhập trên cùng trình duyệt rồi chọn **Sao chép nhân vật lên Firebase** một lần. Nếu tên trùng, game thêm số. Bản HTML offline vẫn lưu trên máy.
 
-Game lưu theo UID, kiểm tra phiên bản trước khi ghi và giữ tiến độ chờ đồng bộ trong trình duyệt. Tự lưu khi có mốc quan trọng và mỗi 3 phút nếu có thay đổi. Trước khi đổi thiết bị, chọn **Lưu ngay**, chờ **Đã đồng bộ** rồi tải lại danh sách trên thiết bị kia. Nếu xuất hiện xung đột, chọn **Giữ cả hai**.
+Game lưu theo UID, kiểm tra phiên bản trước khi ghi và giữ tiến độ chờ đồng bộ trong trình duyệt. Tự lưu khi có mốc quan trọng và khoảng 3 phút khi chơi tay hoặc 5 phút khi Auto nếu có thay đổi. Trước khi đổi thiết bị, chọn **Lưu ngay**, chờ **Đã đồng bộ** rồi tải lại danh sách trên thiết bị kia. Nếu xuất hiện xung đột, chọn **Giữ cả hai**.
 
 Cấu hình Firebase Authentication với Google, Email/Password và tên miền GitHub Pages. Tạo Firestore mặc định và công bố [quy tắc phân quyền](firestore.rules) trong Firestore → Rules. Nếu có ứng dụng khác dùng chung dự án, cần hợp nhất quy tắc. Mỗi tài khoản đọc và ghi dữ liệu của mình. Game vẫn tính kết quả trên trình duyệt nên người chơi có thể tự sửa dữ liệu của họ.
 
@@ -57,7 +57,7 @@ Trong Firebase → Realtime Database → Rules, công bố nội dung [database.
 
 Đăng nhập và chọn nhân vật để hiện trong danh sách online. Mỗi nhân vật còn sống đã đồng bộ có một hạng riêng. Nhân vật đã mất hiện ở cuối danh sách. Khi tải bản mới, game chuyển từ một dòng cũ mỗi tài khoản sang các dòng theo đạo hiệu. Thanh công cụ theo nhân vật đang chơi. Thứ tự ưu tiên là cảnh giới, phần trăm tu vi tới hai chữ số thập phân, tuổi thấp hơn. Nếu vẫn bằng nhau, dùng đạo hiệu rồi mã tài khoản. Chọn một hàng để xem hồ sơ. Mỗi nhân vật có nhiều kết nối chỉ tính online một lần. Các nhân vật khác nhau cùng tài khoản được tính riêng. Khi rớt mạng, trạng thái cập nhật sau khi Firebase phát hiện mất kết nối.
 
-Chỉ tài khoản đã đăng nhập được đọc ba nhánh ranks (dữ liệu cũ), heroRanks và online. Mã UID dùng làm khóa. Không dùng email hay thông tin riêng tư làm đạo hiệu. Chỉ công bố các trường cho phép trong quy tắc, không gửi bản lưu lên Realtime Database. Dữ liệu do trình duyệt tính nên đây là bảng tham khảo. Không dùng để phát thưởng có giá trị. Với cộng đồng nhỏ, mỗi phiên theo dõi toàn bộ bảng tóm tắt. Cần theo dõi số kết nối và dung lượng tải tại Usage khi mở rộng.
+Chỉ tài khoản đã đăng nhập được đọc ba nhánh ranks (dữ liệu cũ), heroRanks và online. Mã UID dùng làm khóa. Không dùng email hay thông tin riêng tư làm đạo hiệu. Chỉ công bố các trường cho phép trong quy tắc, không gửi bản lưu lên Realtime Database. Dữ liệu do trình duyệt tính nên đây là bảng tham khảo. Không dùng để phát thưởng có giá trị. Từ v35.5, chỉ theo dõi danh sách công khai khi mở bảng. Cần theo dõi số kết nối và dung lượng tải tại Usage khi mở rộng.
 
 Kiểm thử qa/cloud35.cjs cần thêm firebase-database.js 11.10.0 trong SDK_DIR và RTDB Emulator tại 127.0.0.1:9000, namespace demo-plts-default-rtdb với database.rules.json. Dùng Chromium 149.
 
@@ -66,3 +66,15 @@ Kiểm thử qa/cloud35.cjs cần thêm firebase-database.js 11.10.0 trong SDK_D
 Cập nhật database.rules.json trong Realtime Database → Rules → Publish, sau đó tải lại trang. Giữ các quy tắc riêng nếu có. Không cần sửa Firestore. Mỗi mốc giữ tuổi nhỏ nhất theo UID và hiện đạo hiệu lập kỷ lục. Đổi nhân vật, chuyển sinh hoặc xóa nhân vật không xóa kỷ lục đã đồng bộ. Bản cũ chỉ phục hồi khi người chơi đăng nhập và Đạo ký còn ghi lần đột phá. Dấu * chỉ tuổi thiếu tháng.
 
 Khi mở tab, game theo dõi tối đa ba kết quả mỗi mốc. Rules giới hạn tài khoản ghi và kiểm tra định dạng, tuổi vẫn do trình duyệt báo. Nếu tổ chức giải có thưởng cần xác thực tiến trình trên máy chủ. Kiểm thử đồng bộ bằng qa/cloud35.cjs trên Firebase Emulator.
+
+## v35.5 · Tiết kiệm lưu lượng Firebase
+
+Khi đóng bảng, thanh công cụ chỉ hiện nút mở. Xếp hạng tải các bảng cũ và mới cùng danh sách online. Online chỉ tải phiên hiện diện. Kỷ lục dùng tám truy vấn giới hạn. Khi đóng hoặc ẩn trang, game dừng theo dõi các danh sách. Việc đăng điểm cá nhân vẫn cần kết nối riêng và đối chiếu dữ liệu của chính UID khi đăng nhập.
+
+Gộp hoạt động thông thường trong 30 giây, giữ cập nhật ngay khi đổi nhân vật, ẩn hay hiện trang và rời game. Chỉ gửi trường thay đổi cùng dấu thời gian bắt buộc. Giữ onDisconnect cho từng phiên.
+
+Bản lưu Firestore cũ được đọc bình thường. Lần ghi thay đổi đầu tiên chuyển chuỗi JSON thành bản đồ các trường cấp đầu, mỗi giá trị mã hóa JSON riêng. Các lần sau chỉ cập nhật trường thay đổi và thông tin phiên bản. Phần tử bên trong một trường phức hợp vẫn được lưu cùng trường đó. Giao dịch vẫn đọc tài liệu để đối chiếu phiên bản. Cần tải v35.5 trên mọi thiết bị trước khi chơi tiếp. Giữ Rules v35.4 cho cả hai dịch vụ.
+
+Khi Auto, lưu tạm trên thiết bị, kiểm tra mỗi 10 giây và đồng bộ sau khoảng 5 phút tính từ thay đổi đầu tiên chưa gửi. Lưu ngay khi tạo nhân vật, lên cấp, chết, chuyển sinh, dừng Auto, rời nhân vật hoặc ẩn trang. Mất kết nối đột ngột có thể để lại tiến độ chờ gửi trên máy cũ. Trước khi chuyển máy hãy bấm Lưu ngay và chờ Đã đồng bộ.
+
+Chạy node qa/traffic355.cjs để đo số lần gửi trong 150 bước giả lập. Thêm --legacy đường_dẫn_src_v35.4 để chạy cùng lịch trên bản cũ. Đây là số lệnh SDK trong tình huống đổi hoạt động mỗi bước và đổi vòng Tâm Ma theo chu kỳ, không phải số liệu hóa đơn.

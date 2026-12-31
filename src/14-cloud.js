@@ -1,6 +1,6 @@
-// v35.4. Authentication belongs to Firebase. Guest saves stay in pltsv29.
-// Each character is a separate versioned document. A JSON string preserves
-// nested game arrays that Firestore cannot store as native array fields.
+// v35.5. Authentication belongs to Firebase. Guest saves stay in pltsv29.
+// v35.4 stored one JSON string. Encode each top-level field independently
+// so Firestore can patch a single field even if it contains nested arrays.
 const cloud35=(()=>{
  const hosted=typeof location!=='undefined'&&/^https?:$/.test(location.protocol)
  const cfg={apiKey:'AIzaSyCHGjDfgTQzFuFRIl_1QM1qJeVQTulYhvQ',authDomain:'pham-lo-truong-sinh.firebaseapp.com',projectId:'pham-lo-truong-sinh',storageBucket:'pham-lo-truong-sinh.firebasestorage.app',messagingSenderId:'581166009820',appId:'1:581166009820:web:cf4014671716e09077d319'}
@@ -59,24 +59,39 @@ const cloud35=(()=>{
   }catch{fail('invalid-save')}
  }
  function readRow(doc){
-  const data=doc.data(),row=decode(data.save)
+  const data=doc.data(),row=decode(typeof data.save==='string'?data.save:
+   JSON.stringify(Object.fromEntries(Object.entries(data.save).map(([k,v])=>[k,JSON.parse(v)]))))
   if(doc.id!==id(row.name)||!data.rev||typeof data.rev!=='string')fail('invalid-save')
   return {row,rev:data.rev}
  }
  function noteKey(s){return [s.l,s.q,s.dead,s.rebirth,s.fail,s.sky?.i,s.sky?.storms,s.mind?.round].join('|')}
+ function fingerprint(s){
+  const {at,t,...game}=s
+  return JSON.stringify(game)
+ }
  function record(s,force=false){
   const a=account
   if(!current(a)||!s||s.bot)return
   const name=s.name,key=noteKey(s),important=a.keys[name]!==key
-  a.keys[name]=key
+  const running=!!auto&&S===s,stopped=a.running===name&&!running
+  const milestone=[s.l,s.dead,s.rebirth].join('|')
+  const urgent=force||stopped||!a.revs[name]&&!a.queue.has(name)||
+   (running?a.milestones[name]!==milestone:important)
+  if(S===s)a.running=running?name:null
+  a.keys[name]=key;a.milestones[name]=milestone
+  const signature=fingerprint(s),prev=a.queue.get(name)
+  if(a.signatures[name]===signature){
+   if(prev&&urgent)flush()
+   return
+  }
+  a.signatures[name]=signature
   const raw=JSON.stringify(s)
-  const prev=a.queue.get(name)
-  if(prev?.save===raw)return
+  if(!prev)a.since??=Date.now()
   const item={name,save:raw,base:a.revs[name]||null,rev:nonce(),slot:prev?.slot||prefix(a)+nonce()}
   a.queue.set(name,item)
   journal(a,item)
   status(a)
-  if(important||force)flush()
+  if(urgent||a.diskError)flush()
  }
  function journal(a,item){
   try{localStorage.setItem(item.slot,JSON.stringify(item));a.diskError=false}
@@ -92,7 +107,17 @@ const cloud35=(()=>{
    if(!current(a))fail('changed')
    if(snap.exists()&&snap.data().rev===item.rev)return
    if(snap.exists()?snap.data().rev!==item.base:item.base!==null)fail('conflict')
-   tx.set(target,{rev:item.rev,save:item.save,updatedAt:api.serverTimestamp()})
+   const next=Object.fromEntries(Object.entries(JSON.parse(item.save)).map(([k,v])=>[k,JSON.stringify(v)]))
+   const meta={rev:item.rev,updatedAt:api.serverTimestamp()},old=snap.data()?.save
+   if(!old||typeof old==='string')tx.set(target,{...meta,save:next})
+   else{
+    const patch={...meta}
+    for(const key of new Set([...Object.keys(next),...Object.keys(old)])){
+     if(!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(key))fail('invalid-save')
+     if(next[key]!==old[key])patch['save.'+key]=Object.hasOwn(next,key)?next[key]:api.deleteField()
+    }
+    tx.update(target,patch)
+   }
   })
   if(!current(a))return
   a.revs[item.name]=item.rev;a.last=new Date()
@@ -104,16 +129,22 @@ const cloud35=(()=>{
  async function flush(){
   const a=account
   if(!current(a)||a.conflict)return false
-  if(a.sending)return a.sending
+  if(a.sending){a.again=true;return a.sending}
   a.sending=(async()=>{
    try{
     if(navigator.onLine===false&&a.queue.size)fail('offline')
     a.failure=''
-    while(current(a)&&a.queue.size){
-     const item=a.queue.values().next().value
+    do{
+     a.again=false
+     for(const name of [...a.queue.keys()]){
+     if(!current(a))return false
+     const item=a.queue.get(name)
+     if(!item)continue
      try{await commit(a,item)}
      catch(e){if(e.code==='conflict'&&current(a)){a.conflict=item.name;auto=0;const el=$('fork35');if(el)el.hidden=false}throw e}
-    }
+     }
+    }while(a.again&&a.queue.size)
+    a.since=a.queue.size?Date.now():null
     return !!current(a)
    }catch(e){if(current(a))a.failure=error(e);return false}
    finally{status(a)}
@@ -134,7 +165,7 @@ const cloud35=(()=>{
    if(!current(a))return
    const remote=snap.exists()?readRow(snap):null
    const item=a.queue.get(name),local=DB[name],copy=unique(name,DB)
-   a.queue.delete(name);delete DB[name];delete a.revs[name]
+   a.queue.delete(name);delete DB[name];delete a.revs[name];delete a.signatures[name];delete a.milestones[name]
    if(remote){DB[name]=remote.row;a.revs[name]=remote.rev;a.keys[name]=noteKey(remote.row)}
    local.name=copy;DB[copy]=local;a.conflict=null;a.failure=''
    record(local,true)
@@ -215,7 +246,7 @@ const cloud35=(()=>{
   reset();user=u;authBusy=false;message=''
   if(!u){mode='login';syncLabel('Chưa đăng nhập');draw();return}
   mode='loading';draw()
-  const a={uid:u.uid,revs:blank(),keys:blank(),queue:new Map()}
+  const a={uid:u.uid,revs:blank(),keys:blank(),signatures:blank(),milestones:blank(),queue:new Map()}
   try{
    const [docs,prof]=await Promise.all([api.getDocsFromServer(api.collection(fs,'users',u.uid,'characters')),api.getDocFromServer(profile(a))])
    if(token!==epoch||auth.currentUser?.uid!==u.uid)return
@@ -226,6 +257,10 @@ const cloud35=(()=>{
    })
    setRoll(a,quotaData(prof.data()))
    recover(a,db)
+   for(const s of Object.values(db)){
+    a.signatures[s.name]=fingerprint(s)
+    a.milestones[s.name]=[s.l,s.dead,s.rebirth].join('|')
+   }
    account=a;DB=db;mode='account'
    rank352.start(auth.app,a)
    draw();status(a)
@@ -313,7 +348,7 @@ const cloud35=(()=>{
     tx.delete(target)
     return {...data,drafts}
    })
-   if(current(a)){setRoll(a,updated);delete DB[name];delete a.keys[name];delete a.revs[name];rank352.change(a,null,name)}
+   if(current(a)){setRoll(a,updated);delete DB[name];delete a.keys[name];delete a.revs[name];delete a.signatures[name];delete a.milestones[name];rank352.change(a,null,name)}
   }catch(e){alert(error(e))}
   finally{a.working=false;if(current(a))draw()}
  }
@@ -338,14 +373,14 @@ const cloud35=(()=>{
  }
  function screen(){
   const note='<p role="status" id="cloudNote">'+esc(message)+'</p>'
-  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=35.4">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
+  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=35.5">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
   if(mode==='failed'||mode==='loading')return '<section class="card access35"><h2>'+(mode==='failed'?'Chưa tải được tài khoản':user?'Đang tải nhân vật…':'Đang kết nối Firebase…')+'</h2>'+note+'<button onclick="cloud35.start()">Thử lại</button>'+(user?'<button onclick="cloud35.leave()">Đăng xuất</button>':'')+'<button onclick="cloud35.guest()">Chơi trên máy</button></section>'
   if(mode==='account'){
    if(account.working)return '<div class="card">Đang cập nhật nhân vật…</div>'
    return '<section class="card access35"><small>TÀI KHOẢN · FIREBASE</small><h2>'+esc(user.email||user.displayName||'Đạo hữu')+'</h2>'+controls()+'<button onclick="cloud35.reload()">Tải lại từ máy chủ</button><button onclick="cloud35.leave()">Đăng xuất tài khoản</button>'+(Object.keys(guestDB).length?'<p>Có '+Object.keys(guestDB).length+' nhân vật lưu riêng trên trình duyệt này.</p><button class="g" onclick="cloud35.migrate()">Sao chép nhân vật lên Firebase</button>':'')+'</section>'+loginView()
   }
   return `<section class="card access35">
-   <small>PHÀM LỘ TRƯỜNG SINH　·　V35.4</small>
+   <small>PHÀM LỘ TRƯỜNG SINH　·　V35.5</small>
    <h2>Đăng nhập</h2>
    <p>Tiếp tục tu luyện trên điện thoại và máy tính.</p>
    <button class="google35" onclick="cloud35.sign('google')">Đăng nhập bằng Google</button>
@@ -361,7 +396,13 @@ const cloud35=(()=>{
   </section>`
  }
  if(hosted){
-  setInterval(()=>{if(account?.queue.size)flush()},180000)
+  setInterval(()=>{
+   const a=account
+   if(!a?.queue.size||a.sending)return
+   if(Date.now()-(a.since??0)>=(a.running?300000:180000)){
+    a.since=Date.now();flush()
+   }
+  },10000)
   addEventListener('online',()=>{if(account)flush();else if(mode==='failed')start()})
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&account)flush()})
   addEventListener('pagehide',()=>{if(account)flush()})
