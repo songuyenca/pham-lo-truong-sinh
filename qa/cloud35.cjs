@@ -196,6 +196,29 @@ async function test(){
  await p.screenshot({path:'/tmp/medals.png'})
  console.log('Youngest 3 of 4 accounts, live gate, best-only rules passed')
  console.log('Offline retry, logout, isolated accounts and cross-user denial passed')
+ // Existing account with one saved hero. Spend the remaining 4 rolls and reload.
+ await p.close()
+ p=await freshPage(true)
+ await login(p,false,'khac'+email)
+ const old=await p.evaluate(()=>[DB['Mộc'].l,DB['Mộc'].m,DB['Mộc'].seed38])
+ await p.fill('#who','Mới');await button(p,'Vào game')
+ for(let i=2;i<=5;i++){
+  await button(p,i===2?'Trắc linh căn':'Trắc lại')
+  await p.waitForFunction(k=>n===k,i)
+ }
+ const end=await p.evaluate(()=>allowance.end)
+ await button(p,'Nhập đạo');await p.waitForFunction(()=>S?.name==='Mới');await sync(p)
+ await button(p,'Đổi nhân vật')
+ await p.fill('#who','Thêm');await button(p,'Vào game')
+ assert(await p.evaluate(()=>n===5&&!roll&&document.documentElement.scrollWidth<=innerWidth))
+ await p.selectOption('#home36','2')
+ await button(p,'Nhập đạo với bộ cố định')
+ await p.waitForFunction(()=>S?.name==='Thêm');await sync(p)
+ await p.reload();await p.waitForSelector('#who')
+ assert.deepEqual(await p.evaluate(()=>[DB['Mộc'].l,DB['Mộc'].m,DB['Mộc'].seed38]),old)
+ assert(await p.evaluate(()=>DB['Mới']&&DB['Thêm'].seed38===391&&DB['Thêm'].origin36===2&&DB['Thêm'].r===0))
+ assert.deepEqual(await p.evaluate(()=>cloud35.identity.quota),{count:5,end})
+ console.log('v39.1: existing Firebase account, 2nd and 3rd characters, reload, quota and original save passed')
  }catch(e){if(p)console.log((await p.locator('body').innerText()).slice(0,400));throw e}
  finally{await browser.close()}
 }

@@ -1,5 +1,11 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v39
+Phàm Lộ Trường Sinh · v39.1
+
+## v39.1 · Tạo thêm nhân vật
+
+Từ Đổi nhân vật, nhập tên mới rồi bấm Vào game. Khi đã dùng hết 5 lượt trắc và tên mới chưa có kết quả, có thể chờ hồi lượt hoặc chọn xuất thân và nhập đạo ngay với bộ cố định. Bộ này gồm Ngụy linh căn ngũ hệ, Cẩn Trọng, Bất Động Sơn, Hậu Tích và Tầm Bảo. Tên có kết quả trắc dở vẫn dùng kết quả đó. Giữ hạn mức chung, giờ hồi 24 giờ, nhân vật cũ và quy tắc Firebase. Đã cập nhật Hướng dẫn mục 1.
+
+Bộ kiểm tra python check.py thêm qa/characters391.cjs cho bản khách. qa/cloud35.cjs kiểm tra tài khoản có sẵn tạo nhân vật thứ hai khi còn lượt và thứ ba khi hết lượt, sau đó đăng nhập lại để đối chiếu bản lưu. Tiến độ nâng cấp vẫn là 3/10.
 
 ## v39 · Thiên Hạ Đại Thế (3/10)
 

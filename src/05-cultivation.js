@@ -143,7 +143,14 @@ function finishDraft(name){
  rollDrafts.delete(name)
  try{localStorage.removeItem(draftKey(name))}catch{}
 }
-function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;birth36(originPick36);S.seed38=destiny38.seed(roll,name);S.hp=hpMax();draw();finishDraft(name)}
+// Never mint a random roll, write a draft or reset the shared timer for this option.
+function starter391(){return {r:0,e:EL.slice(),seed38:391}}
+function begin(fixed=false){
+ if(S||!who||cloud35.identity?.rolling||Object.prototype.hasOwnProperty.call(DB,who))return
+ resumeRoll()
+ if(fixed?(roll||n<5):!roll){draw();return}
+ const born=fixed?starter391():roll
+ const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:fixed?0:I(PER.length),r:born.r,e:born.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;birth36(originPick36);S.seed38=destiny38.seed(born,name);S.hp=hpMax();draw();finishDraft(name)}
 const OPEN={
  7:'Huyết Sắc Cấm Địa đã mở. Sưu tầm ba mầm chủ dược.',
  13:'Vượt biển tới Loạn Tinh Hải. Thử mở rạn san hô để nuôi Phệ Kim Trùng.',

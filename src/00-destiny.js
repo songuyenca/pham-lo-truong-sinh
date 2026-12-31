@@ -59,16 +59,16 @@ const destiny38=(()=>{
   log('Mệnh cách thức tỉnh · '+build(S).path[0])
  }
  const value=(key,v)=>'+'+v+units[key]
- function panel(s,preview=false){
+ function panel(s,preview=false,fixed=false){
   if(!s||s.bot||!s.e)return ''
   const active=valid(s.seed38)
   const {path,match,aligned,extra,amounts}=build(s,preview?who:s.name)
   const [title,key,base,step,way,elements,line]=path
-  return '<div class="destiny38"><small>'+(preview?'Kết quả trắc':active?'Mệnh cách':'Mệnh cách tiềm ẩn')+' · '+(1+extra.length)+' đặc tính</small>'+
+  return '<div class="destiny38"><small>'+(fixed?'Khởi đầu cố định':preview?'Kết quả trắc':active?'Mệnh cách':'Mệnh cách tiềm ẩn')+' · '+(1+extra.length)+' đặc tính</small>'+
    '<h3>'+title+' · '+value(key,amounts[key])+'</h3><i>'+line+'</i>'+
    '<p>Gốc +'+base+' · '+elements.join(' hoặc ')+' '+(match?'✓':'○')+' · '+WAYS[way][0]+' '+(aligned?'✓':'○')+'<br>Mỗi dấu ✓ cộng '+value(key,step)+'. Đã tính vào tổng trên.</p>'+
    extra.map(([n,k,v])=>'<div><b>'+n+'</b> · '+value(k,v)+'</div>').join('')+
-   (preview?'<small>Trắc lại sẽ thay cả linh căn và đặc tính. Tải lại giữ kết quả.</small>':active?'':'<small>Chưa áp dụng. Thức tỉnh miễn phí một lần ngoài giao chiến và sự kiện.</small>'+btn('Thức tỉnh mệnh cách','destiny38.awaken()',!!F||E!=null||!!S.mind,'g'))+'</div>'
+   (fixed?'':preview?'<small>Trắc lại sẽ thay cả linh căn và đặc tính. Tải lại giữ kết quả.</small>':active?'':'<small>Chưa áp dụng. Thức tỉnh miễn phí một lần ngoài giao chiến và sự kiện.</small>'+btn('Thức tỉnh mệnh cách','destiny38.awaken()',!!F||E!=null||!!S.mind,'g'))+'</div>'
  }
  return {valid,seed,rollNew,build,bonus,awaken,panel}
 })()
