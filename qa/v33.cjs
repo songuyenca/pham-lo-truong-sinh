@@ -5,7 +5,7 @@ const yes=s=>{assert(run(s),s);n++}
 const bad=s=>{assert.throws(()=>run('(()=>{let o=JSON.parse(JSON.stringify(S));'+s+';unpackGame(JSON.stringify(o))})()'),s);n++}
 run("let original33=Math.random;Math.random=()=>0;let speeds=[]")
 for(let i=0;i<6;i++){
- run("allowance.end=0;localStorage.removeItem(budgetKey);S=null;who='Linh"+i+"';let tmp"+i+"=0;n=0;Math.random=()=>"+[.01,.4,.7,.88,.97,.9999][i]+";reroll();begin();Math.random=()=>0;S.p=0;S.npc=[];sit();speeds.push(S.x);plant(0);drop(0);brew('tk')")
+ run("S=null;who='Linh"+i+"';let tmp"+i+"=0;n=0;Math.random=()=>"+[.01,.4,.7,.88,.97,.9999][i]+";reroll();begin();Math.random=()=>0;S.p=0;S.npc=[];sit();speeds.push(S.x);plant(0);drop(0);brew('tk')")
  yes("S.r==="+i+"&&S.i.tk===1&&S.firstPill&&S.c.drop===1&&S.plot[0]===null")
 }
 run('S.l=11;S.m=0;S.x=0;for(let i=0;i<6;i++){S.r=i;S.x=0;sit();speeds[i]=S.x}')

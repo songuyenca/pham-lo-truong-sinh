@@ -1,5 +1,13 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v39.1
+Phàm Lộ Trường Sinh · v39.2
+
+## v39.2 · Mỗi nhân vật mới có 5 lượt trắc
+
+Chọn Đổi nhân vật, nhập tên mới rồi chọn Vào game. Mỗi nhân vật có lần trắc đầu và 4 lần trắc lại, độc lập với các tên khác. Quay lại đúng tên đang tạo để tiếp tục. Nếu chưa nhập đạo, mỗi nhân vật hồi đủ lượt sau 24 giờ tính từ lần trắc đầu của đợt đó. Nhập đạo chốt kết quả gần nhất. Quy tắc này thay thế bộ khởi đầu cố định của v39.1. Đã cập nhật Hướng dẫn mục 1.
+
+Nhân vật cũ giữ nguyên. Bản trắc dở từ trước v39.2 giữ kết quả và có 5 lượt riêng mới vì không thể tách chính xác số lượt từng nhân vật từ bộ đếm chung. Trên Firebase, giao dịch đọc số lượt của đúng nhân vật trước khi lưu kết quả. Không thay đổi Rules. Nên tải lại game trên tất cả các thiết bị trước khi trắc.
+
+Kiểm thử bản khách bằng qa/characters392.cjs trong python check.py và Firebase giả lập qua qa/cloud35.cjs. Tiến độ nâng cấp vẫn là 3/10.
 
 ## v39.1 · Tạo thêm nhân vật
 

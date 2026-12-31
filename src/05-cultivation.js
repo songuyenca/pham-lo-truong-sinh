@@ -90,18 +90,24 @@ function safeUp(){
 function eat(){if(!S.i.tk||S.x>=need()||S.l>=TOP)return;S.i.tk--;S.doses=(S.doses||0)+1;S.x=Math.min(need(),S.x+need()*.3*boost());S.tox=Math.min(100,S.tox+12);log('Dùng Tụ Khí Đan. Đan độc tích lại.')}
 /* LINH CĂN */
 function gen(){let v=R(100),r=0;while((v-=ROOT[r][1])>=0&&r<5)r++;const k=ROOT[r][4];return{r,e:r==4?[DI[I(3)]]:[...EL].sort(()=>R(1)-.5).slice(0,k)}}
-// Character drafts share a fixed 24-hour allowance on this origin.
-const budgetKey=DBKEY+'.roll343'
+// Each uncommitted character owns its roll window. Legacy counters were
+// shared, so a legacy result can be kept but its global count cannot migrate.
 let allowance={count:0,end:0}
-function readBudget(){
- try{
-  const a=JSON.parse(localStorage.getItem(budgetKey))
-  if(Number.isInteger(a?.count)&&a.count>=0&&a.count<=5&&Number.isFinite(a.end))allowance=a
- }catch{}
- if(Date.now()>=allowance.end)allowance={count:0,end:0}
- n=allowance.count
+function budget392(d,now=Date.now()){
+ return Number.isInteger(d?.count)&&d.count>=1&&d.count<=5&&Number.isSafeInteger(d.end)&&d.end>now
+  ?{count:d.count,end:d.end}:{count:0,end:0}
 }
-addEventListener('storage',e=>{if(e.key===budgetKey&&!S&&who)draw()})
+function useDraft392(d){
+ allowance=budget392(d)
+ n=allowance.count
+ roll=d?.roll||null
+}
+addEventListener('storage',e=>{
+ if(!cloud35.active&&!S&&who&&e.key===draftKey(who)){
+  if(!e.newValue)rollDrafts.delete(who)
+  draw()
+ }
+})
 setInterval(()=>{if(!S&&who&&allowance.end&&Date.now()>=allowance.end)draw()},1000)
 
 const rollDrafts=new Map()
@@ -111,17 +117,17 @@ function resumeRoll(){
  let draft=rollDrafts.get(who)
  try{
   const saved=JSON.parse(localStorage.getItem(draftKey(who)))
-  if(Number.isInteger(saved?.n)&&saved.n>0&&saved.n<=5&&(saved.at||0)>=(draft?.at||0)&&Number.isInteger(saved.roll?.r)&&ROOT[saved.roll.r]&&Array.isArray(saved.roll.e)){
+  if(Number.isInteger(saved?.count??saved?.n)&&(saved.count??saved.n)>0&&(saved.count??saved.n)<=5&&(saved.at||0)>=(draft?.at||0)&&Number.isInteger(saved.roll?.r)&&ROOT[saved.roll.r]&&Array.isArray(saved.roll.e)){
    draft=saved;rollDrafts.set(who,draft)
   }
  }catch{}
- readBudget();roll=draft?.roll||null
+ useDraft392(draft)
 }
 function reroll(){
  if(cloud35.active)return cloud35.rollCloud()
  if(globalThis.navigator?.locks?.request){
   const owner=who
-  return navigator.locks.request(budgetKey,()=>{if(owner===who)spendRoll343()})
+  return navigator.locks.request(draftKey(owner),()=>{if(owner===who)spendRoll343()})
  }
  spendRoll343()
 }
@@ -129,11 +135,8 @@ function spendRoll343(){
  if(!who||S)return
  resumeRoll()
  if(n>=5){draw();return}
- if(!n)allowance.end=Date.now()+86400000
- allowance.count=++n
- try{localStorage.setItem(budgetKey,JSON.stringify(allowance))}catch{}
- roll=destiny38.rollNew()
- const draft={roll,n,at:Date.now()}
+ const at=Date.now()
+ const draft={roll:destiny38.rollNew(),count:n+1,end:n?allowance.end:at+86400000,at}
  rollDrafts.set(who,draft)
  try{localStorage.setItem(draftKey(who),JSON.stringify(draft))}catch{}
  draw()
@@ -143,14 +146,12 @@ function finishDraft(name){
  rollDrafts.delete(name)
  try{localStorage.removeItem(draftKey(name))}catch{}
 }
-// Never mint a random roll, write a draft or reset the shared timer for this option.
-function starter391(){return {r:0,e:EL.slice(),seed38:391}}
-function begin(fixed=false){
+function begin(){
  if(S||!who||cloud35.identity?.rolling||Object.prototype.hasOwnProperty.call(DB,who))return
  resumeRoll()
- if(fixed?(roll||n<5):!roll){draw();return}
- const born=fixed?starter391():roll
- const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:fixed?0:I(PER.length),r:born.r,e:born.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;birth36(originPick36);S.seed38=destiny38.seed(born,name);S.hp=hpMax();draw();finishDraft(name)}
+ if(!roll){draw();return}
+ const born=roll
+ const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:born.r,e:born.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;birth36(originPick36);S.seed38=destiny38.seed(born,name);S.hp=hpMax();draw();finishDraft(name)}
 const OPEN={
  7:'Huyết Sắc Cấm Địa đã mở. Sưu tầm ba mầm chủ dược.',
  13:'Vượt biển tới Loạn Tinh Hải. Thử mở rạn san hô để nuôi Phệ Kim Trùng.',

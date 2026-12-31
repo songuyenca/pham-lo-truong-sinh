@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 39.1</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 39.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091e23;color:#f2ecd6;font:15px/1.5 system-ui}main{max-width:820px;margin:auto;padding:12px}
 .card{background:#102b30;border:1px solid #365452;border-radius:14px;padding:14px;margin-top:10px}svg{display:block;width:100%;border-radius:14px}
@@ -277,7 +277,7 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 .dyn39 section button{max-width:100%;white-space:normal}
 .dyn39 summary{min-height:44px;cursor:pointer}
 </style>
-<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.39.1</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
+<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.39.2</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
 <div id="bar352"><button onclick="rank352.open(0)">♛　Thiên Đạo Bảng　<span id="place352"></span></button><button onclick="rank352.open(1)" id="count352">● Online</button><button id="road37" hidden onclick="life37.open()" aria-haspopup="dialog"></button></div>
 <dialog id="book37" aria-labelledby="title37"><header><h2 id="title37"></h2><button aria-label="Đóng Tiên Lộ" onclick="this.closest('dialog').close()">✕</button></header><article id="story37" tabindex="0"></article></dialog>
 <dialog id="board352" aria-labelledby="heading352"><div class="spread"><h2 id="heading352">Thiên Đạo Bảng</h2><button aria-label="Đóng bảng" onclick="this.closest('dialog').close()">✕</button></div><div class="tabs352"><button id="all352" onclick="rank352.open(0)">Xếp hạng</button><button id="live352" onclick="rank352.open(1)">Online</button><button id="young354" onclick="rank352.open(2)">Kỷ lục</button></div><small id="hint352"></small><div id="list352"></div><small id="foot352"></small></dialog>
@@ -345,16 +345,16 @@ const destiny38=(()=>{
   log('Mệnh cách thức tỉnh · '+build(S).path[0])
  }
  const value=(key,v)=>'+'+v+units[key]
- function panel(s,preview=false,fixed=false){
+ function panel(s,preview=false){
   if(!s||s.bot||!s.e)return ''
   const active=valid(s.seed38)
   const {path,match,aligned,extra,amounts}=build(s,preview?who:s.name)
   const [title,key,base,step,way,elements,line]=path
-  return '<div class="destiny38"><small>'+(fixed?'Khởi đầu cố định':preview?'Kết quả trắc':active?'Mệnh cách':'Mệnh cách tiềm ẩn')+' · '+(1+extra.length)+' đặc tính</small>'+
+  return '<div class="destiny38"><small>'+(preview?'Kết quả trắc':active?'Mệnh cách':'Mệnh cách tiềm ẩn')+' · '+(1+extra.length)+' đặc tính</small>'+
    '<h3>'+title+' · '+value(key,amounts[key])+'</h3><i>'+line+'</i>'+
    '<p>Gốc +'+base+' · '+elements.join(' hoặc ')+' '+(match?'✓':'○')+' · '+WAYS[way][0]+' '+(aligned?'✓':'○')+'<br>Mỗi dấu ✓ cộng '+value(key,step)+'. Đã tính vào tổng trên.</p>'+
    extra.map(([n,k,v])=>'<div><b>'+n+'</b> · '+value(k,v)+'</div>').join('')+
-   (fixed?'':preview?'<small>Trắc lại sẽ thay cả linh căn và đặc tính. Tải lại giữ kết quả.</small>':active?'':'<small>Chưa áp dụng. Thức tỉnh miễn phí một lần ngoài giao chiến và sự kiện.</small>'+btn('Thức tỉnh mệnh cách','destiny38.awaken()',!!F||E!=null||!!S.mind,'g'))+'</div>'
+   (preview?'<small>Trắc lại sẽ thay cả linh căn và đặc tính. Tải lại giữ kết quả.</small>':active?'':'<small>Chưa áp dụng. Thức tỉnh miễn phí một lần ngoài giao chiến và sự kiện.</small>'+btn('Thức tỉnh mệnh cách','destiny38.awaken()',!!F||E!=null||!!S.mind,'g'))+'</div>'
  }
  return {valid,seed,rollNew,build,bonus,awaken,panel}
 })()
@@ -972,18 +972,24 @@ function safeUp(){
 function eat(){if(!S.i.tk||S.x>=need()||S.l>=TOP)return;S.i.tk--;S.doses=(S.doses||0)+1;S.x=Math.min(need(),S.x+need()*.3*boost());S.tox=Math.min(100,S.tox+12);log('Dùng Tụ Khí Đan. Đan độc tích lại.')}
 /* LINH CĂN */
 function gen(){let v=R(100),r=0;while((v-=ROOT[r][1])>=0&&r<5)r++;const k=ROOT[r][4];return{r,e:r==4?[DI[I(3)]]:[...EL].sort(()=>R(1)-.5).slice(0,k)}}
-// Character drafts share a fixed 24-hour allowance on this origin.
-const budgetKey=DBKEY+'.roll343'
+// Each uncommitted character owns its roll window. Legacy counters were
+// shared, so a legacy result can be kept but its global count cannot migrate.
 let allowance={count:0,end:0}
-function readBudget(){
- try{
-  const a=JSON.parse(localStorage.getItem(budgetKey))
-  if(Number.isInteger(a?.count)&&a.count>=0&&a.count<=5&&Number.isFinite(a.end))allowance=a
- }catch{}
- if(Date.now()>=allowance.end)allowance={count:0,end:0}
- n=allowance.count
+function budget392(d,now=Date.now()){
+ return Number.isInteger(d?.count)&&d.count>=1&&d.count<=5&&Number.isSafeInteger(d.end)&&d.end>now
+  ?{count:d.count,end:d.end}:{count:0,end:0}
 }
-addEventListener('storage',e=>{if(e.key===budgetKey&&!S&&who)draw()})
+function useDraft392(d){
+ allowance=budget392(d)
+ n=allowance.count
+ roll=d?.roll||null
+}
+addEventListener('storage',e=>{
+ if(!cloud35.active&&!S&&who&&e.key===draftKey(who)){
+  if(!e.newValue)rollDrafts.delete(who)
+  draw()
+ }
+})
 setInterval(()=>{if(!S&&who&&allowance.end&&Date.now()>=allowance.end)draw()},1000)
 
 const rollDrafts=new Map()
@@ -993,17 +999,17 @@ function resumeRoll(){
  let draft=rollDrafts.get(who)
  try{
   const saved=JSON.parse(localStorage.getItem(draftKey(who)))
-  if(Number.isInteger(saved?.n)&&saved.n>0&&saved.n<=5&&(saved.at||0)>=(draft?.at||0)&&Number.isInteger(saved.roll?.r)&&ROOT[saved.roll.r]&&Array.isArray(saved.roll.e)){
+  if(Number.isInteger(saved?.count??saved?.n)&&(saved.count??saved.n)>0&&(saved.count??saved.n)<=5&&(saved.at||0)>=(draft?.at||0)&&Number.isInteger(saved.roll?.r)&&ROOT[saved.roll.r]&&Array.isArray(saved.roll.e)){
    draft=saved;rollDrafts.set(who,draft)
   }
  }catch{}
- readBudget();roll=draft?.roll||null
+ useDraft392(draft)
 }
 function reroll(){
  if(cloud35.active)return cloud35.rollCloud()
  if(globalThis.navigator?.locks?.request){
   const owner=who
-  return navigator.locks.request(budgetKey,()=>{if(owner===who)spendRoll343()})
+  return navigator.locks.request(draftKey(owner),()=>{if(owner===who)spendRoll343()})
  }
  spendRoll343()
 }
@@ -1011,11 +1017,8 @@ function spendRoll343(){
  if(!who||S)return
  resumeRoll()
  if(n>=5){draw();return}
- if(!n)allowance.end=Date.now()+86400000
- allowance.count=++n
- try{localStorage.setItem(budgetKey,JSON.stringify(allowance))}catch{}
- roll=destiny38.rollNew()
- const draft={roll,n,at:Date.now()}
+ const at=Date.now()
+ const draft={roll:destiny38.rollNew(),count:n+1,end:n?allowance.end:at+86400000,at}
  rollDrafts.set(who,draft)
  try{localStorage.setItem(draftKey(who),JSON.stringify(draft))}catch{}
  draw()
@@ -1025,14 +1028,12 @@ function finishDraft(name){
  rollDrafts.delete(name)
  try{localStorage.removeItem(draftKey(name))}catch{}
 }
-// Never mint a random roll, write a draft or reset the shared timer for this option.
-function starter391(){return {r:0,e:EL.slice(),seed38:391}}
-function begin(fixed=false){
+function begin(){
  if(S||!who||cloud35.identity?.rolling||Object.prototype.hasOwnProperty.call(DB,who))return
  resumeRoll()
- if(fixed?(roll||n<5):!roll){draw();return}
- const born=fixed?starter391():roll
- const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:fixed?0:I(PER.length),r:born.r,e:born.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;birth36(originPick36);S.seed38=destiny38.seed(born,name);S.hp=hpMax();draw();finishDraft(name)}
+ if(!roll){draw();return}
+ const born=roll
+ const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:born.r,e:born.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;birth36(originPick36);S.seed38=destiny38.seed(born,name);S.hp=hpMax();draw();finishDraft(name)}
 const OPEN={
  7:'Huyết Sắc Cấm Địa đã mở. Sưu tầm ba mầm chủ dược.',
  13:'Vượt biển tới Loạn Tinh Hải. Thử mở rạn san hô để nuôi Phệ Kim Trùng.',
@@ -1624,8 +1625,8 @@ function draw(){
  $('layout').className=!S?'guest':F?'combat':''
  if(!S){side.innerHTML='';view=view==='help'?'help':''}
  if(!S){if(!who){a.innerHTML=demo351()?menu351():showPreview()?preview342():cloud35.screen();return}resumeRoll()
- const fixed=!roll&&n>=5,chosen=fixed?starter391():roll,r=chosen&&ROOT[chosen.r]
- a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${fixed?'<p class="intent">Đã hết lượt trắc. Bạn vẫn có thể nhập đạo ngay với Ngụy linh căn ngũ hệ, tính cách Cẩn Trọng và bộ đặc tính cố định bên dưới. Hoặc chờ hồi lượt để trắc ngẫu nhiên.</p>':''}${r?chosen.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · Còn ${5-n} lượt chung trên ${cloud35.active?'tài khoản':'trình duyệt'}. ${n?'Hồi đủ lúc '+new Date(allowance.end).toLocaleString('vi-VN')+'.':'Hồi đủ sau 24 giờ từ lượt đầu.'} ${fixed?'Không phát sinh thêm lượt trắc.':'Nhập đạo sẽ giữ kết quả trắc gần nhất.'}</small><div>${fixed?'':btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?destiny38.panel(chosen,true,fixed)+originPicker36():''}${r?btn(fixed?'Nhập đạo với bộ cố định':'Nhập đạo',fixed?'begin(true)':'begin()',0,'g'):''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
+ const r=roll&&ROOT[roll.r]
+ a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${r?roll.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · Còn ${5-n} lượt riêng cho nhân vật này. ${n?'Hồi đủ lúc '+new Date(allowance.end).toLocaleString('vi-VN')+'.':'Hồi đủ sau 24 giờ từ lượt đầu.'} Nhập đạo sẽ giữ kết quả trắc gần nhất.</small><div>${btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?destiny38.panel(roll,true)+originPicker36():''}${r?btn('Nhập đạo','begin()',0,'g'):''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
  let lock=!!F||E!=null||!!S.mind
  if(lock)view=''
  
@@ -1925,7 +1926,7 @@ function mindUI(){
 for(const [k,v] of Object.entries({rend:'break',mirror:'normal',drain:'venom',charge:'open',crush:'heavy'}))EXTRA['move-'+k]=EXTRA['move-'+v]
 
 ;
-// v39.1. Authentication belongs to Firebase. Guest saves stay in pltsv29.
+// v39.2. Authentication belongs to Firebase. Guest saves stay in pltsv29.
 // v35.4 stored one JSON string. Encode each top-level field independently
 // so Firestore can patch a single field even if it contains nested arrays.
 const cloud35=(()=>{
@@ -1957,7 +1958,7 @@ const cloud35=(()=>{
   'resource-exhausted':'Đã hết hạn mức Firebase. Hãy xuất bản lưu để dự phòng.',
   'invalid-save':'Dữ liệu chưa hợp lệ. Hãy xuất JSON để kiểm tra.',
   'conflict':'Có tiến độ khác trên máy chủ. Chọn Giữ cả hai để tách bản đang chơi.',
-  'limit':'Đã hết lượt trắc trong 24 giờ.',
+  'limit':'Nhân vật này đã dùng hết 5 lượt trắc. Bạn có thể nhập đạo với kết quả hiện tại.',
   'changed':'Dữ liệu đã đổi. Tải lại danh sách trước khi xóa.',
   'offline':'Đang ngoại tuyến. Dữ liệu chờ đồng bộ.',
   'blocked':'Bộ nhớ trình duyệt bị khóa hoặc đầy. Hãy xuất JSON dự phòng.'
@@ -2122,16 +2123,10 @@ const cloud35=(()=>{
   }
  }
  function setRoll(a,data){
-  const val=data||{}
-  a.quota=val.end>Date.now()?{count:val.count,end:val.end}:{count:0,end:0}
-  a.drafts=Array.isArray(val.drafts)?val.drafts:[]
+  a.drafts=data?.drafts||[]
  }
  function resume(){
-  const a=account
-  if(!a)return
-  n=a.quota.end>Date.now()?a.quota.count:0
-  allowance=n?a.quota:{count:0,end:0}
-  roll=a.drafts.find(d=>d.name===who)?.roll||null
+  if(account)useDraft392(account.drafts.find(d=>d.name===who))
  }
  async function rollCloud(){
   const a=account,name=who
@@ -2142,11 +2137,12 @@ const cloud35=(()=>{
    const quota=await api.runTransaction(fs,async tx=>{
     const target=profile(a),snap=await tx.get(target),data=quotaData(snap.data()),now=Date.now()
     if(!current(a)||who!==name)fail('changed')
-    const fresh=!(data.end>now)
-    if(!fresh&&data.count>=5){setRoll(a,data);fail('limit')}
-    const drafts=[{name,roll:result},...(data.drafts||[]).filter(d=>d.name!==name)].slice(0,5)
-    const q={end:fresh?now+86400000:data.end,count:fresh?1:data.count+1,drafts}
-    tx.set(target,{end:q.end,count:q.count,draftJSON:JSON.stringify(drafts),updatedAt:api.serverTimestamp()},{merge:true})
+    const prev=budget392(data.drafts.find(d=>d.name===name),now)
+    if(prev.count>=5){setRoll(a,data);fail('limit')}
+    const entry={name,roll:result,count:prev.count+1,end:prev.end||now+86400000}
+    // Preserve every unfinished draft, including another device's latest roll.
+    const q={drafts:[entry,...data.drafts.filter(d=>d.name!==name)]}
+    tx.set(target,{draftJSON:JSON.stringify(q.drafts),updatedAt:api.serverTimestamp()},{merge:true})
     return q
    })
    if(current(a))setRoll(a,quota)
@@ -2155,11 +2151,11 @@ const cloud35=(()=>{
  }
  function quotaData(data={}){
   const drafts=JSON.parse(data.draftJSON||'[]')
-  if(!Array.isArray(drafts)||drafts.length>5)fail('invalid-save')
+  if(!Array.isArray(drafts))fail('invalid-save')
   return {...data,drafts:drafts.map(d=>{
    const r=d.roll.r,parts=d.roll.e.map(x=>[...EL,...DI].find(v=>v[0]===x[0]))
    if(!Number.isInteger(r)||!ROOT[r]||parts.length!==ROOT[r][4]||parts.some(x=>!x))fail('invalid-save')
-   return {name:d.name,roll:{r,e:parts,seed38:destiny38.seed(d.roll,d.name)}}
+   return {name:d.name,...budget392(d),roll:{r,e:parts,seed38:destiny38.seed(d.roll,d.name)}}
   })}
  }
  function reset(){
@@ -2300,14 +2296,14 @@ const cloud35=(()=>{
  }
  function screen(){
   const note='<p role="status" id="cloudNote">'+esc(message)+'</p>'
-  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=39.1">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
+  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=39.2">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
   if(mode==='failed'||mode==='loading')return '<section class="card access35"><h2>'+(mode==='failed'?'Chưa tải được tài khoản':user?'Đang tải nhân vật…':'Đang kết nối Firebase…')+'</h2>'+note+'<button onclick="cloud35.start()">Thử lại</button>'+(user?'<button onclick="cloud35.leave()">Đăng xuất</button>':'')+'<button onclick="cloud35.guest()">Chơi trên máy</button></section>'
   if(mode==='account'){
    if(account.working)return '<div class="card">Đang cập nhật nhân vật…</div>'
    return '<section class="card access35"><small>TÀI KHOẢN · FIREBASE</small><h2>'+esc(user.email||user.displayName||'Đạo hữu')+'</h2>'+controls()+'<button onclick="cloud35.reload()">Tải lại từ máy chủ</button><button onclick="cloud35.leave()">Đăng xuất tài khoản</button>'+(Object.keys(guestDB).length?'<p>Có '+Object.keys(guestDB).length+' nhân vật lưu riêng trên trình duyệt này.</p><button class="g" onclick="cloud35.migrate()">Sao chép nhân vật lên Firebase</button>':'')+'</section>'+loginView()
   }
   return `<section class="card access35">
-   <small>PHÀM LỘ TRƯỜNG SINH　·　V39.1</small>
+   <small>PHÀM LỘ TRƯỜNG SINH　·　V39.2</small>
    <h2>Đăng nhập</h2>
    <p>Tiếp tục tu luyện trên điện thoại và máy tính.</p>
    <button class="google35" onclick="cloud35.sign('google')">Đăng nhập bằng Google</button>
@@ -2894,7 +2890,7 @@ const GUIDE=`<h3>Thiên Hạ Đại Thế · v39</h3>
 <h3>Hướng dẫn từ A đến Z</h3>
 <p><b>Mục tiêu.</b> Hoàn thành 13 chương Nhân Giới, rồi chọn Vượt giới ở Bản đồ. 42 chặng Linh Giới dẫn đến chương 2446. Chỉ số, chi phí, cơ chế lựa chọn và trận đấu là quy ước của game.</p>
 <p><b>Màn hình.</b> Bản đồ để chọn nơi đến (ổ khóa là chưa đủ cảnh giới), thẻ nhân vật ghi tu vi, máu, tuổi, đan độc, linh thạch, bên dưới là nhiệm vụ và nhật ký.</p>
-<p><b>1. Tạo thêm nhân vật · v39.1.</b> Bấm Đổi nhân vật, nhập tên mới rồi chọn Vào game. Hết lượt và chưa có kết quả cho tên này? Chọn xuất thân rồi bấm Nhập đạo với bộ cố định (Ngụy linh căn ngũ hệ, Cẩn Trọng, Bất Động Sơn, Hậu Tích và Tầm Bảo), hoặc chờ hồi lượt để trắc. Sau khi nhập đạo không thể trắc lại cho nhân vật đó.</p><p> Mọi tên dùng chung 5 lượt trắc trên tài khoản Firebase hoặc trên trình duyệt khi chơi khách. Hồi đủ sau 24 giờ kể từ lần đầu. Quay lại đúng tên đang tạo trên trình duyệt này để tiếp tục số lượt còn lại. Nhập đạo giữ kết quả gần nhất. Linh căn càng ít hệ thì tu càng nhanh, linh căn nhiều hệ thì cơ duyên cao hơn. Khi trắc thông thường, tính cách được chia ngẫu nhiên.</p>
+<p><b>1. Tạo nhân vật · v39.2.</b> Chọn Đổi nhân vật, nhập tên mới rồi bấm Vào game. Mỗi nhân vật mới có 5 lượt trắc riêng, gồm lần đầu và 4 lần trắc lại. Quay lại đúng tên để tiếp tục. Nếu chưa nhập đạo, lượt hồi đủ sau 24 giờ từ lần trắc đầu của nhân vật đó. Bấm Nhập đạo để chốt kết quả gần nhất. Nhân vật đã nhập đạo không thể trắc lại.</p>
 <p><b>2. Năm đầu tiên.</b> Vào Động phủ, bế quan một lần, gieo linh thảo, nhỏ lục dịch một lần (đủ 100 năm), luyện Tụ Khí Đan. Về bản đồ lĩnh thưởng nhiệm vụ.</p>
 <p><b>3. Tu vi và đột phá.</b> Đầy thanh tu vi thì bấm Đột phá. Đan độc làm giảm tỉ lệ thành công, bế quan hoặc dùng Thanh Linh Tán để giải.</p>
 <p><b>V34.3 · Đọc ý đồ.</b> Thủ để chặn Phá giáp, Hút máu và Phản đòn. Tấn công khi địch tụ lực rồi thủ lúc Thiên chấn. Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim. Mỗi chiêu nghỉ ba lượt.</p>
