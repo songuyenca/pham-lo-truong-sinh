@@ -268,3 +268,10 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 .destiny38 i,.destiny38 small{display:block;color:#c0d7ce;font-size:14px}
 .destiny38 p{margin:7px 0;font-size:14px}
 .destiny38 div{border-top:1px solid #cbdaba29;padding:5px 0;color:#a5eacf}
+.news39,.dyn39 section{display:block;width:100%;border:1px solid #958158;background:linear-gradient(120deg,#1d4141,#0d242a);border-radius:10px;padding:10px 12px;color:#c8efdf;line-height:1.5;text-align:left;margin:8px 0}
+.news39 b,.dyn39 h3,.dyn39 summary{color:#f7d897}
+.dyn39{line-height:1.52;overflow-wrap:anywhere}
+.dyn39 p{margin:5px 0 12px}
+.dyn39 details{border-bottom:1px solid #46615d;padding:9px 0}
+.dyn39 section button{max-width:100%;white-space:normal}
+.dyn39 summary{min-height:44px;cursor:pointer}

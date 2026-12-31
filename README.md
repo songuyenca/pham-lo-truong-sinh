@@ -1,5 +1,16 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v38
+Phàm Lộ Trường Sinh · v39
+
+## v39 · Thiên Hạ Đại Thế (3/10)
+
+Mở từ Bản đồ, Sổ tay hoặc nút Thiên Hạ Đại Thế. Chỉ dẫn trong game đã bổ sung cách đọc lịch, chọn bên, nhận thưởng và theo dõi danh vọng. Các bản sau cần ghi ngắn gọn nội dung mới trong Hướng dẫn và cập nhật Sổ tay khi cần.
+
+- 108 tu sĩ mô phỏng theo tháng trong game, cộng 12 đối thủ cũ giữ cơ chế riêng. Tu sĩ có tông môn, tu vi, biến cố và thế hệ kế tục. Đây là thế giới riêng của từng nhân vật.
+- Sáu biến cố luân phiên. Cửa sổ tham gia kéo dài ba phần tư mỗi chu kỳ, chu kỳ dài dần theo tuổi nhân vật. Chọn một bên đúng hạn hoặc để NPC tự giải quyết. Có 3 kỳ sắp tới, 8 kết quả gần nhất, 6 mức danh vọng từ 0 đến 5 cho từng nhóm và tối đa 8 lần tham gia gần nhất trong Tiên Lộ.
+- Không mô phỏng từng tháng đã qua. Tu sĩ và lịch được tính từ mốc thời gian cùng mã thế giới. Chỉ lưu mã, danh vọng và tối đa 8 lựa chọn sau khi tham gia. Không thêm truy vấn riêng. Với nhân vật cũ, lịch sử thế giới được mô phỏng theo tuổi hiện tại, không gán lựa chọn cho người chơi.
+- python check.py chạy cả qa/dynasty39.cjs. Bài thử 1.000 lần tham gia ghi nhận 186 byte JSON cho world39 và khoảng 1,15 ms mỗi lần tính thế giới và dựng HTML trong Node VM, chưa gồm trình duyệt vẽ giao diện. qa/cloud35.cjs kiểm tra nhận thưởng và đồng bộ lựa chọn ở hai thiết bị giả lập.
+
+Phần tiếp theo khi được yêu cầu là v40 Nhân mạch.
 
 ## v38 · Thiên phú và Mệnh cách (2/10)
 
@@ -17,7 +28,7 @@ Nhân vật cũ có thể mở **Chi tiết → Thức tỉnh mệnh cách** mi�
 
 Tám thiên phú gồm Hậu Tích, Trường Xuân, Kim Cốt, Ngộ Đạo, Tầm Bảo, Dược Linh, Kiếm Cốt và Hữu Duyên. Giữ trần thành đan, trần phá quan và mức 1% khi thiếu đan. Không thêm truy vấn riêng cho đặc tính. Bộ python check.py bao gồm qa/destiny38.cjs, Auto Nhân Giới và Linh Giới. qa/cloud35.cjs kiểm tra đồng bộ qua hai trình duyệt với Firebase giả lập.
 
-Tiếp theo là v39 Thiên Hạ Đại Thế. v37 Tiên Lộ là bản bổ sung ngoài 10 nâng cấp.
+v37 Tiên Lộ là bản bổ sung ngoài 10 nâng cấp.
 
 ## v37 · Tiên Lộ
 

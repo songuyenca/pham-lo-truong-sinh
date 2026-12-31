@@ -144,6 +144,7 @@ function unpackGame(raw,bot=false){
    }else if(Number.isInteger(a.event)&&EV[a.event])t.enc={area:a.area,event:a.event}
   }
   for(const k of gates354){const m=o.ages354?.[k];if(k<=t.l&&Number.isSafeInteger(m)&&m>=192&&m<=192+t.m)(t.ages354??={})[k]=m}
+  if(!bot&&o.world39){const w=dynasty39.read(t,o.world39);if(w)t.world39=w}
   if(!bot&&destiny38.valid(o.seed38))t.seed38=o.seed38
   if(!bot&&o.life37)t.life37=life37.clean({...t,life37:o.life37})
   return t
