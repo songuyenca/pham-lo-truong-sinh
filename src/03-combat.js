@@ -102,7 +102,7 @@ function fight(k){
  }
 }
 
-function win(lured=false){S.ore=(S.ore||0)+1;seaLoot();S.wins=(S.wins||0)+1;if(way(5)&&S.wins%4===0)S.c.core++;const lv=lured?S.l:Math.min(S.l,({son:6,cam:12,hai:15,hu:18})[tab]??S.l),g=(10+I(20)+lv*3)*(lv<13?1:lv<16?3:6);S.stone+=g;log('Thắng! Được '+g+' linh thạch.');
+function win(lured=false){S.ore=(S.ore||0)+1;seaLoot();S.wins=(S.wins||0)+1;if(way(5)&&S.wins%4===0)S.c.core++;const lv=lured?S.l:Math.min(S.l,({son:6,cam:12,hai:15,hu:18})[tab]??S.l),g=Math.floor((10+I(20)+lv*3)*(lv<13?1:lv<16?3:6)*originEffect36('hunt'));S.stone+=g;log('Thắng! Được '+g+' linh thạch.');
  if(lured)reefLoot();else if(tab=='hai'&&(R(1)<.55||(S.noCore||0)>=2)){S.noCore=0;S.c.core++;log('Lấy được một viên nội đan.')}
  else if(tab=='hai')S.noCore=(S.noCore||0)+1;
  if(S.b&&S.b.p==tab)S.b.done++}

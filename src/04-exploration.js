@@ -5,7 +5,7 @@ const EV=[
 function go(){if(!PLACE[tab]?.[4]||S.l<PLACE[tab][3]||F||E!=null)return;time(3);if(!S)return;if(resolveFate())return;const p=PLACE[tab],r=R(1);
  if(tab=='cam'&&S.c.main<3&&(r<.35+luck()||(S.dry||0)>=4)){const nm=MAIN[S.c.main++];S.dry=0;S.seed.push(nm);return log('Đào được mầm '+nm+'! Hãy trồng ở dược viên.')}
  if(tab=='cam'&&S.c.main<3)S.dry=(S.dry||0)+1;
- if(r<(way(5)?.30:.20)){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
+ if(r<(way(5)?.30:.20)+originEffect36('event',0)){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
  if(r<.4+luck()){const g=15+I(20);S.stone+=g;return log('Hái được linh vật, bán '+g+' linh thạch.')}
  const k=.8+R(.4);const enemy=[p[4],...SPECIES[tab]][I(3)];log('Chạm trán '+enemy+' tại '+p[0]+'.');F={n:enemy,hp:p[5]*k|0,max:p[5]*k|0,a:p[6]*k|0};trainEnemy(tab,k)}
 // Original optional campaign. Four chapters per cycle, preserving all main-story rewards.
@@ -65,6 +65,7 @@ function rebirth(name){
  const old=DB[name]
  if(!confirm('Chuyển sinh sẽ thay thế kiếp cũ. Giữ truyền thừa từ Trúc Cơ, các ấn Tàn đồ và cộng 50 linh thạch mỗi kiếp, tối đa 250. Nên xuất bản lưu trước.'))return
  const g=gen();S=fresh(name,g.r,I(PER.length),g.e)
+ birth36(old.origin36)
  S.legacy=[...new Set([...(old.legacy||[]),...(old.way&&old.l>=13?[old.way]:[])])];S.g=old.g||'nam';S.rebirth=(old.rebirth||0)+1;S.marks=old.marks||0;S.stone+=Math.min(250,50*S.rebirth);S.hp=hpMax()
  auto=0;F=E=null;tab='map';view='';page='home';log('Kiếp thứ '+(S.rebirth+1)+'. Bình cũ vẫn còn trên tay.')
 }

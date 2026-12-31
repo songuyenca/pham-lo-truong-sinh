@@ -37,6 +37,7 @@ function unpackGame(raw,bot=false){
   check(o.r,5,true);check(o.p??0,PER.length-1,true);check(o.l,TOP,true);check(o.q,Q.length,true)
   let e=Array.isArray(o.e)?o.e.map(a=>[...EL,...DI].find(x=>x[0]===a?.[0])).filter(Boolean).slice(0,5):[]
   let t=fresh(o.name,o.r,o.p??0,e.length?e:EL.slice(0,ROOT[o.r][4]))
+  if(!bot&&Number.isInteger(o.origin36)&&origins36[o.origin36])t.origin36=o.origin36
   for(const k of ['l','x','m','hp','stone','tox','q','bn','lu','bonus','fail','marks','chests','sea','wins','dry','noCore','rebirth','warned','at','t']){
    if(o[k]!=null){check(o[k],k==='at'||k==='t'?1e14:1e10);t[k]=o[k]}
   }

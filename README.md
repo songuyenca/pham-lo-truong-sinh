@@ -1,5 +1,25 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v35.5
+Phàm Lộ Trường Sinh · v36
+
+## v36 · Xuất thân (1/10)
+
+Sau lần trắc đầu tiên, chọn gia cảnh trước khi bấm **Nhập đạo**. Đổi lựa chọn không tốn lượt trắc. Xem lại quê quán, câu chuyện và hiệu ứng trong phần thông tin nhân vật.
+
+| Gia cảnh | Quê quán | Lợi thế | Bất lợi |
+|---|---|---|---|
+| Sơn thôn nghèo | Ngũ Lý Câu | +10% khí huyết tối đa | Khởi đầu 10 linh thạch |
+| Nhà thợ săn | Hắc Phong Lĩnh | +20% tiền săn thường | Luyện đan giảm 4 điểm phần trăm |
+| Nhà y sư | Thanh Khê | Luyện đan tăng 6 điểm phần trăm | −5% công cơ bản |
+| Nhà thương nhân | Bến Vân Hà | Quầy thường giảm 5% giá mua và tăng 5% giá bán | −15% tiền săn thường |
+| Tu tiên thế gia | Lạc Vân Trang | 60 linh thạch và +5% tu vi bế quan | −20% tiền thưởng nhiệm vụ tông môn |
+| Cô nhi | Miếu Sơn Thần | Cơ duyên khi thám hiểm thường tăng 6 điểm phần trăm | Khởi đầu 12 linh thạch |
+| Hậu duệ ma tu | U Minh Cốc | +10% công cơ bản | −25% tiền thưởng nhiệm vụ tông môn |
+| Gia tộc sa sút | Cựu phủ Bình An | Thêm 2 Lôi Tiêu Phù | Khởi đầu 8 linh thạch |
+
+Nhân vật cũ không có trường origin36 giữ nguyên sức mạnh và tài sản. Khi chuyển sinh, nhân vật có xuất thân giữ lựa chọn và nhận hành trang đầu đời một lần cho kiếp mới. Tải lại bản lưu không cấp lại hành trang. Không đổi quy tắc Firebase.
+
+Kiểm thử bằng python check.py gồm qa/origins36.cjs. Bộ qa/cloud35.cjs kiểm tra thêm việc chọn trên điện thoại và đồng bộ sang thiết bị thứ hai qua trình giả lập. Tiếp theo là v37 Thiên phú và Mệnh cách.
+
 
 Sau khi hoàn thành 13 chương Nhân Giới, vào Bản đồ và chọn Vượt giới. Phần II tóm lược các mốc của chương 1209–2446 thành 42 chặng. Các số chương theo bản tiếng Việt do người chơi cung cấp. Phần thưởng, chỉ số và cơ chế chiến đấu được thiết kế cho game.
 

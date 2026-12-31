@@ -1,6 +1,6 @@
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';book34=-1;S=DB[name];migrateLeg(S.sky,!!S.enc?.fight?.sky);who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
-function login(){const t=$('who').value.trim();if(!t||['__proto__','constructor','prototype'].includes(t)||t.length>20)return;if(Object.prototype.hasOwnProperty.call(DB,t))enter(t);else{who=t;resumeRoll()}}
+function login(){const t=$('who').value.trim();if(!t||['__proto__','constructor','prototype'].includes(t)||t.length>20)return;if(Object.prototype.hasOwnProperty.call(DB,t))enter(t);else{who=t;originPick36=1;resumeRoll()}}
 function logout(){auto=0;view='';save();if(cloud35.active)cloud35.flush();S=null;who='';roll=null;F=E=null;tab='map'}
 function remove(i){const k=Object.keys(DB)[i];if(cloud35.active)return cloud35.remove(k);if(confirm('Xóa vĩnh viễn nhân vật '+k+'?')){delete DB[k];store()}}
 function loginView(){if(showPreview())return preview342();return btn('Xem 9 cảnh giới',"location.hash='#linh-canh'")+btn('Nạp bản lưu',"$('restore').click()")+btn('Xuất bản lưu','backupGame()',!Object.keys(DB).length)+btn('📖 Hướng dẫn chung',"view=view?'':'help'")+(view?'<div class="card">'+GUIDE+'</div>':'')+`<div class="card" style="text-align:center"><h2>Đạo hữu, xin dừng bước</h2><input id="who" enterkeyhint="go" autocorrect="off" autocomplete="off" maxlength="20" placeholder="Tên nhân vật" onkeydown="if(event.key=='Enter'){login();draw()}"> ${btn('Vào game','login()',0,'g')}<p><small>Nhập đạo hiệu mới hoặc chọn nhân vật đã lưu ${cloud35.active?'trên tài khoản':'trên máy'}.</small></p></div>`+Object.keys(DB).map((k,i)=>{const c=DB[k];return `<div class="card"><b>${esc(k)}</b> · ${realm(c.l)}<br><small>Chương ${Math.min(c.q+1,Q.length)}/${Q.length}${c.q>=Q.length?' (Nhân Giới hoàn tất, '+c.bn+' nhiệm vụ tông môn) · Linh Giới '+(c.sky?.i||0)+'/'+SKY.length+'':''} · Tuổi ${16+c.m/12|0} · ${money(c.stone)}${c.at?' · chơi lần cuối '+new Date(c.at).toLocaleString('vi-VN'):''}</small><br>${btn(c.dead?'Chuyển sinh':'Tiếp tục',`enter(Object.keys(DB)[${i}])`,0,'g')}${btn('Xóa',`remove(${i})`)}</div>`}).join('')}
@@ -24,7 +24,7 @@ function time(m){
 
 /* NHIỆM VỤ: [tên, lời dẫn, điều kiện, linh thạch, boss?] */
 const Q=[
-['Thất Huyền Môn','Thiếu niên nghèo vào môn phái giang hồ. Đại phu họ Mặc dạy ngươi một khẩu quyết lạ. Hãy bế quan lần đầu.',()=>S.c.sit>0,10],
+['Thất Huyền Môn','Thiếu niên vào môn phái giang hồ. Đại phu họ Mặc dạy ngươi một khẩu quyết lạ. Hãy bế quan lần đầu.',()=>S.c.sit>0,10],
 ['Chiếc bình nhỏ','Ngươi nhặt được chiếc bình xanh biết ngưng lục dịch. Gieo linh thảo rồi nhỏ một giọt.',()=>S.c.drop>0,15],
 ['Viên đan đầu tiên','Luyện một viên Tụ Khí Đan từ linh thảo đủ 100 năm.',()=>(S.firstPill||S.i.tk>0),20],
 ['Dã tâm của Mặc đại phu','Ngươi phát hiện mình chỉ là vật chứa để lão đoạt xá. Đạt tầng 4 rồi đối mặt. Thủ khi thấy Trọng kích, tích 3 kiếm ý để đánh lúc Lộ sơ hở. Khi lão Phá thủ, hãy tấn công hoặc dùng phù.',()=>S.l>=3,60,['Mặc đại phu',200,33]],
@@ -42,9 +42,9 @@ function questDone(){const q=Q[S.q];S.stone+=q[3];log('✔ Hoàn thành “'+q[0
 function quest(){
  if(S.q<Q.length){const q=Q[S.q],ok=q[2]();return `<h3>Chương ${S.q+1}: ${q[0]}</h3><div>${q[1]}</div><p><small>Thưởng • ${money(q[3])}</small></p>`+(q[4]?btn('Quyết chiến '+q[4][0],'boss()',!ok,'g'):btn('Lĩnh thưởng','claim()',!ok,'g'))}
  reroute34();const b=S.b||(S.b=newJob34());b.r=b.r||b.k*(20+S.l*8);
- return `<h3>Tông môn nhiệm vụ #${S.bn+1}</h3>Trừ ${b.k} yêu vật tại ${PLACE[b.p][0]} (${b.done}/${b.k}). Thưởng ${b.r} linh thạch.${nav('Đến vùng săn',b.p)}${btn('Lĩnh thưởng','bounty()',b.done<b.k,'g')}`}
+ return `<h3>Tông môn nhiệm vụ #${S.bn+1}</h3>Trừ ${b.k} yêu vật tại ${PLACE[b.p][0]} (${b.done}/${b.k}). Thưởng ${bountyPay36(b.r)} linh thạch.${nav('Đến vùng săn',b.p)}${btn('Lĩnh thưởng','bounty()',b.done<b.k,'g')}`}
 function claim(){const q=Q[S.q];if(q&&!q[4]&&q[2]())questDone()}
-function bounty(){if(!S.b||S.b.done<S.b.k)return;S.stone+=S.b.r;S.bn++;S.b=null;log('Xong tông môn nhiệm vụ.')}
+function bounty(){if(!S.b||S.b.done<S.b.k)return;S.stone+=bountyPay36(S.b.r);S.bn++;S.b=null;log('Xong tông môn nhiệm vụ.')}
 function boss(){if(F||E!=null||!Q[S.q]?.[4]||!Q[S.q][2]())return;const b=Q[S.q][4];if(tab=='map')tab=b[0]=='Mặc đại phu'?'dong':'hu';F={n:b[0],hp:Math.round(b[1]*stagePower(Q_LV[S.q])[0]/(10+5*Q_LV[S.q])),max:Math.round(b[1]*stagePower(Q_LV[S.q])[0]/(10+5*Q_LV[S.q])),a:b[2]*stagePower(Q_LV[S.q])[1]/(60+25*Q_LV[S.q]),boss:1,pattern:I(4)}}
 
 /* CHIẾN ĐẤU */

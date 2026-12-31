@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 35.5</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 36</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091e23;color:#f2ecd6;font:15px/1.5 system-ui}main{max-width:820px;margin:auto;padding:12px}
 .card{background:#102b30;border:1px solid #365452;border-radius:14px;padding:14px;margin-top:10px}svg{display:block;width:100%;border-radius:14px}
@@ -239,8 +239,18 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 .medal354:nth-child(2) strong,.medal354:nth-child(2) b{color:#ffe29a}
 .medal354:nth-child(3) strong{color:#cde2ee}
 .medal354 small{font-size:12px}
+
+.birth36,.story36{font-size:14px;text-align:left;line-height:1.48}
+.birth36{margin:10px auto;max-width:440px}
+.birth36 label{font-weight:bold;margin-right:10px;color:#f5d398}
+.birth36 select{box-sizing:border-box;width:calc(100% - 94px);min-height:44px;font:inherit;font-size:16px;background:#102d30;color:#fff3d6;border:1px solid #aa9265;border-radius:8px;padding:6px}
+.story36{margin:8px 0;padding:11px 13px;border-radius:8px;background:#112f30;color:#eee6d3;border-left:3px solid #ceab69;overflow-wrap:anywhere}
+.story36 b{color:#ffda94;font:700 16px Georgia,serif}
+.story36 p{margin:5px 0 7px}
+.story36 div{color:#99eac6}
+.story36 div+div{color:#ffb698}
 </style>
-<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.35.5</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
+<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.36</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
 <div id="bar352"><button onclick="rank352.open(0)">♛　Thiên Đạo Bảng　<span id="place352"></span></button><button onclick="rank352.open(1)" id="count352">● Online</button></div>
 <dialog id="board352" aria-labelledby="heading352"><div class="spread"><h2 id="heading352">Thiên Đạo Bảng</h2><button aria-label="Đóng bảng" onclick="this.closest('dialog').close()">✕</button></div><div class="tabs352"><button id="all352" onclick="rank352.open(0)">Xếp hạng</button><button id="live352" onclick="rank352.open(1)">Online</button><button id="young354" onclick="rank352.open(2)">Kỷ lục</button></div><small id="hint352"></small><div id="list352"></div><small id="foot352"></small></dialog>
 <main id="layout"><aside><div id="scene"></div><div id="side"></div></aside><div id="app"></div></main>
@@ -275,6 +285,43 @@ function history354(s){
  }
  return result
 }
+
+;
+// IDs are persisted. Keep 0 for existing lives and NPCs.
+const origins36=[
+ null,
+ ['Sơn thôn nghèo','Ngũ Lý Câu','Cha đốn củi, mẹ dệt vải. Từ nhỏ ngươi gánh củi qua hai sườn núi để đổi gạo.','Khí huyết tối đa +10%','Chỉ có 10 linh thạch lên đường',{stone:10,hp:1.1}],
+ ['Nhà thợ săn','Hắc Phong Lĩnh','Mẹ dạy ngươi lần dấu chân thú. Trong nhà chưa từng có lò đan.','Linh thạch thắng trận săn thường +20%','Tỉ lệ luyện đan −4 điểm %',{hunt:1.2,brew:-.04}],
+ ['Nhà y sư','Thanh Khê','Nhà mở y quán bên suối. Ngươi quen sao thuốc hơn cầm kiếm.','Tỉ lệ luyện đan +6 điểm %','Công cơ bản −5%',{brew:.06,atk:.95}],
+ ['Nhà thương nhân','Bến Vân Hà','Theo cha mẹ đi buôn từ nhỏ, ngươi biết trả giá nhưng chưa thạo phân loại chiến lợi phẩm.','Quầy thường mua rẻ 5%, bán được thêm 5%','Linh thạch thắng trận săn thường −15%',{buy:.95,sell:1.05,hunt:.85}],
+ ['Tu tiên thế gia','Lạc Vân Trang','Tộc trưởng cho lộ phí và truyền khẩu quyết. Con cháu phải trích tiền thưởng gửi về từ đường.','Khởi đầu 60 linh thạch, tu vi bế quan +5%','Gửi về tộc 20% thưởng nhiệm vụ tông môn',{stone:60,sit:1.05,bounty:.8}],
+ ['Cô nhi','Miếu Sơn Thần','Không người thân dẫn đường, ngươi học cách nhìn dấu vết lạ nơi hoang dã.','Thêm 6 điểm % cơ duyên khi thám hiểm thường','Chỉ có 12 linh thạch lên đường',{stone:12,event:.06}],
+ ['Hậu duệ ma tu','U Minh Cốc','Ngươi học lối vận kình từ một trang ma công của cha. Chính phái vẫn dè chừng dòng họ ngươi.','Công cơ bản +10%','Thưởng linh thạch nhiệm vụ tông môn −25%',{atk:1.1,bounty:.75}],
+ ['Gia tộc sa sút','Cựu phủ Bình An','Trước khi lánh kẻ thù, bà trao hộp phù gia truyền. Phần lớn tiền nhà đã dùng để cắt đuôi truy binh.','Mang thêm 2 Lôi Tiêu Phù','Chỉ có 8 linh thạch lên đường',{stone:8,seals:2}]
+]
+let originPick36=1
+function originEffect36(k,fallback=1){
+ return Number.isInteger(S?.origin36)?(origins36[S.origin36]?.[5][k]??fallback):fallback
+}
+function birth36(id){
+ const o=Number.isInteger(id)&&origins36[id]
+ if(!o||S.origin36||S.bot)return
+ S.origin36=id
+ S.stone+=(o[5].stone??30)-30
+ S.i.phu+=o[5].seals||0
+ S.log.push('Quê ở '+o[1]+' · '+o[0]+'.')
+}
+function originCard36(id){
+ const o=Number.isInteger(id)&&origins36[id]
+ if(!o)return ''
+ return '<div class="story36"><b>'+o[0]+' · '+o[1]+'</b><p>'+o[2]+'</p><div>＋ '+o[3]+'</div><div>− '+o[4]+'</div></div>'
+}
+function originPicker36(){
+ return '<div class="birth36"><label for="home36">Xuất thân</label><select id="home36" onchange="originPick36=Number(this.value);document.getElementById(\'past36\').innerHTML=originCard36(originPick36)">'+
+ origins36.slice(1).map(([name],i)=>'<option value="'+(i+1)+'" '+(originPick36===i+1?'selected':'')+'>'+name+'</option>').join('')+
+ '</select><div id="past36" aria-live="polite">'+originCard36(originPick36)+'</div><small>Chốt khi nhập đạo · Đổi xuất thân không tốn lượt trắc.</small></div>'
+}
+function bountyPay36(amount){return Math.floor(amount*originEffect36('bounty'))}
 
 ;
 const MOB={'Sói yêu':['art/wolf.webp',357,302],'Ngô công độc':['art/centipede.webp',359,371],'Yêu thú biển':['art/sea-beast.webp',354,372],'Khôi lỗi thủ điện':['art/sentinel.webp',333,364],'Mặc đại phu':['art/boss-mo.webp',220,346],'Cực Âm lão tổ':['art/boss-ji.webp',352,385]};
@@ -356,6 +403,7 @@ function unpackGame(raw,bot=false){
   check(o.r,5,true);check(o.p??0,PER.length-1,true);check(o.l,TOP,true);check(o.q,Q.length,true)
   let e=Array.isArray(o.e)?o.e.map(a=>[...EL,...DI].find(x=>x[0]===a?.[0])).filter(Boolean).slice(0,5):[]
   let t=fresh(o.name,o.r,o.p??0,e.length?e:EL.slice(0,ROOT[o.r][4]))
+  if(!bot&&Number.isInteger(o.origin36)&&origins36[o.origin36])t.origin36=o.origin36
   for(const k of ['l','x','m','hp','stone','tox','q','bn','lu','bonus','fail','marks','chests','sea','wins','dry','noCore','rebirth','warned','at','t']){
    if(o[k]!=null){check(o[k],k==='at'||k==='t'?1e14:1e10);t[k]=o[k]}
   }
@@ -488,7 +536,7 @@ async function restoreGame(input){
 ;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';book34=-1;S=DB[name];migrateLeg(S.sky,!!S.enc?.fight?.sky);who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
-function login(){const t=$('who').value.trim();if(!t||['__proto__','constructor','prototype'].includes(t)||t.length>20)return;if(Object.prototype.hasOwnProperty.call(DB,t))enter(t);else{who=t;resumeRoll()}}
+function login(){const t=$('who').value.trim();if(!t||['__proto__','constructor','prototype'].includes(t)||t.length>20)return;if(Object.prototype.hasOwnProperty.call(DB,t))enter(t);else{who=t;originPick36=1;resumeRoll()}}
 function logout(){auto=0;view='';save();if(cloud35.active)cloud35.flush();S=null;who='';roll=null;F=E=null;tab='map'}
 function remove(i){const k=Object.keys(DB)[i];if(cloud35.active)return cloud35.remove(k);if(confirm('Xóa vĩnh viễn nhân vật '+k+'?')){delete DB[k];store()}}
 function loginView(){if(showPreview())return preview342();return btn('Xem 9 cảnh giới',"location.hash='#linh-canh'")+btn('Nạp bản lưu',"$('restore').click()")+btn('Xuất bản lưu','backupGame()',!Object.keys(DB).length)+btn('📖 Hướng dẫn chung',"view=view?'':'help'")+(view?'<div class="card">'+GUIDE+'</div>':'')+`<div class="card" style="text-align:center"><h2>Đạo hữu, xin dừng bước</h2><input id="who" enterkeyhint="go" autocorrect="off" autocomplete="off" maxlength="20" placeholder="Tên nhân vật" onkeydown="if(event.key=='Enter'){login();draw()}"> ${btn('Vào game','login()',0,'g')}<p><small>Nhập đạo hiệu mới hoặc chọn nhân vật đã lưu ${cloud35.active?'trên tài khoản':'trên máy'}.</small></p></div>`+Object.keys(DB).map((k,i)=>{const c=DB[k];return `<div class="card"><b>${esc(k)}</b> · ${realm(c.l)}<br><small>Chương ${Math.min(c.q+1,Q.length)}/${Q.length}${c.q>=Q.length?' (Nhân Giới hoàn tất, '+c.bn+' nhiệm vụ tông môn) · Linh Giới '+(c.sky?.i||0)+'/'+SKY.length+'':''} · Tuổi ${16+c.m/12|0} · ${money(c.stone)}${c.at?' · chơi lần cuối '+new Date(c.at).toLocaleString('vi-VN'):''}</small><br>${btn(c.dead?'Chuyển sinh':'Tiếp tục',`enter(Object.keys(DB)[${i}])`,0,'g')}${btn('Xóa',`remove(${i})`)}</div>`}).join('')}
@@ -512,7 +560,7 @@ function time(m){
 
 /* NHIỆM VỤ: [tên, lời dẫn, điều kiện, linh thạch, boss?] */
 const Q=[
-['Thất Huyền Môn','Thiếu niên nghèo vào môn phái giang hồ. Đại phu họ Mặc dạy ngươi một khẩu quyết lạ. Hãy bế quan lần đầu.',()=>S.c.sit>0,10],
+['Thất Huyền Môn','Thiếu niên vào môn phái giang hồ. Đại phu họ Mặc dạy ngươi một khẩu quyết lạ. Hãy bế quan lần đầu.',()=>S.c.sit>0,10],
 ['Chiếc bình nhỏ','Ngươi nhặt được chiếc bình xanh biết ngưng lục dịch. Gieo linh thảo rồi nhỏ một giọt.',()=>S.c.drop>0,15],
 ['Viên đan đầu tiên','Luyện một viên Tụ Khí Đan từ linh thảo đủ 100 năm.',()=>(S.firstPill||S.i.tk>0),20],
 ['Dã tâm của Mặc đại phu','Ngươi phát hiện mình chỉ là vật chứa để lão đoạt xá. Đạt tầng 4 rồi đối mặt. Thủ khi thấy Trọng kích, tích 3 kiếm ý để đánh lúc Lộ sơ hở. Khi lão Phá thủ, hãy tấn công hoặc dùng phù.',()=>S.l>=3,60,['Mặc đại phu',200,33]],
@@ -530,9 +578,9 @@ function questDone(){const q=Q[S.q];S.stone+=q[3];log('✔ Hoàn thành “'+q[0
 function quest(){
  if(S.q<Q.length){const q=Q[S.q],ok=q[2]();return `<h3>Chương ${S.q+1}: ${q[0]}</h3><div>${q[1]}</div><p><small>Thưởng • ${money(q[3])}</small></p>`+(q[4]?btn('Quyết chiến '+q[4][0],'boss()',!ok,'g'):btn('Lĩnh thưởng','claim()',!ok,'g'))}
  reroute34();const b=S.b||(S.b=newJob34());b.r=b.r||b.k*(20+S.l*8);
- return `<h3>Tông môn nhiệm vụ #${S.bn+1}</h3>Trừ ${b.k} yêu vật tại ${PLACE[b.p][0]} (${b.done}/${b.k}). Thưởng ${b.r} linh thạch.${nav('Đến vùng săn',b.p)}${btn('Lĩnh thưởng','bounty()',b.done<b.k,'g')}`}
+ return `<h3>Tông môn nhiệm vụ #${S.bn+1}</h3>Trừ ${b.k} yêu vật tại ${PLACE[b.p][0]} (${b.done}/${b.k}). Thưởng ${bountyPay36(b.r)} linh thạch.${nav('Đến vùng săn',b.p)}${btn('Lĩnh thưởng','bounty()',b.done<b.k,'g')}`}
 function claim(){const q=Q[S.q];if(q&&!q[4]&&q[2]())questDone()}
-function bounty(){if(!S.b||S.b.done<S.b.k)return;S.stone+=S.b.r;S.bn++;S.b=null;log('Xong tông môn nhiệm vụ.')}
+function bounty(){if(!S.b||S.b.done<S.b.k)return;S.stone+=bountyPay36(S.b.r);S.bn++;S.b=null;log('Xong tông môn nhiệm vụ.')}
 function boss(){if(F||E!=null||!Q[S.q]?.[4]||!Q[S.q][2]())return;const b=Q[S.q][4];if(tab=='map')tab=b[0]=='Mặc đại phu'?'dong':'hu';F={n:b[0],hp:Math.round(b[1]*stagePower(Q_LV[S.q])[0]/(10+5*Q_LV[S.q])),max:Math.round(b[1]*stagePower(Q_LV[S.q])[0]/(10+5*Q_LV[S.q])),a:b[2]*stagePower(Q_LV[S.q])[1]/(60+25*Q_LV[S.q]),boss:1,pattern:I(4)}}
 
 /* CHIẾN ĐẤU */
@@ -642,7 +690,7 @@ function fight(k){
  }
 }
 
-function win(lured=false){S.ore=(S.ore||0)+1;seaLoot();S.wins=(S.wins||0)+1;if(way(5)&&S.wins%4===0)S.c.core++;const lv=lured?S.l:Math.min(S.l,({son:6,cam:12,hai:15,hu:18})[tab]??S.l),g=(10+I(20)+lv*3)*(lv<13?1:lv<16?3:6);S.stone+=g;log('Thắng! Được '+g+' linh thạch.');
+function win(lured=false){S.ore=(S.ore||0)+1;seaLoot();S.wins=(S.wins||0)+1;if(way(5)&&S.wins%4===0)S.c.core++;const lv=lured?S.l:Math.min(S.l,({son:6,cam:12,hai:15,hu:18})[tab]??S.l),g=Math.floor((10+I(20)+lv*3)*(lv<13?1:lv<16?3:6)*originEffect36('hunt'));S.stone+=g;log('Thắng! Được '+g+' linh thạch.');
  if(lured)reefLoot();else if(tab=='hai'&&(R(1)<.55||(S.noCore||0)>=2)){S.noCore=0;S.c.core++;log('Lấy được một viên nội đan.')}
  else if(tab=='hai')S.noCore=(S.noCore||0)+1;
  if(S.b&&S.b.p==tab)S.b.done++}
@@ -655,7 +703,7 @@ const EV=[
 function go(){if(!PLACE[tab]?.[4]||S.l<PLACE[tab][3]||F||E!=null)return;time(3);if(!S)return;if(resolveFate())return;const p=PLACE[tab],r=R(1);
  if(tab=='cam'&&S.c.main<3&&(r<.35+luck()||(S.dry||0)>=4)){const nm=MAIN[S.c.main++];S.dry=0;S.seed.push(nm);return log('Đào được mầm '+nm+'! Hãy trồng ở dược viên.')}
  if(tab=='cam'&&S.c.main<3)S.dry=(S.dry||0)+1;
- if(r<(way(5)?.30:.20)){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
+ if(r<(way(5)?.30:.20)+originEffect36('event',0)){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
  if(r<.4+luck()){const g=15+I(20);S.stone+=g;return log('Hái được linh vật, bán '+g+' linh thạch.')}
  const k=.8+R(.4);const enemy=[p[4],...SPECIES[tab]][I(3)];log('Chạm trán '+enemy+' tại '+p[0]+'.');F={n:enemy,hp:p[5]*k|0,max:p[5]*k|0,a:p[6]*k|0};trainEnemy(tab,k)}
 // Original optional campaign. Four chapters per cycle, preserving all main-story rewards.
@@ -715,6 +763,7 @@ function rebirth(name){
  const old=DB[name]
  if(!confirm('Chuyển sinh sẽ thay thế kiếp cũ. Giữ truyền thừa từ Trúc Cơ, các ấn Tàn đồ và cộng 50 linh thạch mỗi kiếp, tối đa 250. Nên xuất bản lưu trước.'))return
  const g=gen();S=fresh(name,g.r,I(PER.length),g.e)
+ birth36(old.origin36)
  S.legacy=[...new Set([...(old.legacy||[]),...(old.way&&old.l>=13?[old.way]:[])])];S.g=old.g||'nam';S.rebirth=(old.rebirth||0)+1;S.marks=old.marks||0;S.stone+=Math.min(250,50*S.rebirth);S.hp=hpMax()
  auto=0;F=E=null;tab='map';view='';page='home';log('Kiếp thứ '+(S.rebirth+1)+'. Bình cũ vẫn còn trên tay.')
 }
@@ -723,7 +772,7 @@ function choose(j){log(EV[E][1][j][1]());E=null}
 
 ;
 /* TU LUYỆN, DƯỢC VIÊN, ĐAN */
-function sit(){S.c.sit++;S.training=(S.training||0)+6*boost();S.x=Math.min(need(),S.x+50*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
+function sit(){S.c.sit++;S.training=(S.training||0)+6*boost();S.x=Math.min(need(),S.x+50*originEffect36('sit')*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
 const MAJ={12:['tc',35],15:['ht',30],18:['ka',25],21:['htd',20]};
 const unready=()=>S.l>=22&&!skyGate()?'Theo chính tuyến tại Bản đồ':S.l===24&&missingRoots().length?'Chưa hợp nhất ngũ hành':S.l<22&&!MAJ[S.l]?'':S.hp<hpMax()*.9?'Máu phải từ 90%':S.tox>30?'Đan độc phải từ 30 trở xuống':'';
 function odds33(){
@@ -752,7 +801,7 @@ htd:['Hóa Thần Đan',()=>enough34()&&ripe('Cửu Khúc Linh Sâm',1500)>=0,()
 function brewRate(k,mode=0){
  const exp=S.master?.[k]||0,pity=Math.min(4,S.pity?.[k]||0)
  if(pity===4)return 1
- return Math.min(.97,REC[k][3]+(P().br||0)+Math.min(.15,exp*.025)+(way(2)?.10:0)+(stance()===3?.08:0)+pity*.10+(S.kiln?.05:0)+[0,.12,-.15][mode])
+ return Math.min(.97,REC[k][3]+originEffect36('brew',0)+(P().br||0)+Math.min(.15,exp*.025)+(way(2)?.10:0)+(stance()===3?.08:0)+pity*.10+(S.kiln?.05:0)+[0,.12,-.15][mode])
 }
 const fuel=k=>({tk:15,tc:90,ht:160,ka:380,htd:550})[k]
 function kiln(){
@@ -799,7 +848,7 @@ function uproot(j){
 }
 function retreat(){
  if(S.x>=need()||S.l>=TOP||auto)return
- const n=Math.min(6,Math.ceil((need()-S.x)/(50*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14))))
+ const n=Math.min(6,Math.ceil((need()-S.x)/(50*originEffect36('sit')*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14))))
  if(16+(S.m+n*6)/12>=life())return log('Không đủ thọ nguyên để bế quan dài.')
  let i=0;while(i<n&&S&&S.x<need()){sit();i++}
  if(S)log('Xuất quan sau '+(i*6)+' tháng. Tu vi '+Math.floor(S.x)+' / '+need()+'.')
@@ -867,7 +916,7 @@ function finishDraft(name){
  rollDrafts.delete(name)
  try{localStorage.removeItem(draftKey(name))}catch{}
 }
-function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;S.hp=hpMax();draw();finishDraft(name)}
+function begin(){resumeRoll();if(!who||!roll||Object.prototype.hasOwnProperty.call(DB,who))return;const name=who;book34=-1;view='';page='home';stall='dan';tab='map';S={name,g:sex,p:I(PER.length),r:roll.r,e:roll.e,l:0,x:0,m:0,hp:60,stone:30,tox:0,lu:1,q:0,bn:0,plot:[null,null,null],seed:[],i:{tk:0,tc:0,ht:0,ka:0,phu:1},c:{sit:0,drop:0,brew:0,main:0,core:0},log:['Đạo đồ bắt đầu.']};S.firstPill=false;birth36(originPick36);S.hp=hpMax();draw();finishDraft(name)}
 const OPEN={
  7:'Huyết Sắc Cấm Địa đã mở. Sưu tầm ba mầm chủ dược.',
  13:'Vượt biển tới Loạn Tinh Hải. Thử mở rạn san hô để nuôi Phệ Kim Trùng.',
@@ -932,7 +981,7 @@ function pruneMarket(o){
 }
 const per=()=>S.m/6|0;
 const rnd=key=>{let h=2166136261;for(const c of S.name+per()+key)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return ((h^h>>>13)>>>0)/4294967296};
-const price=k=>IT[k][1]*(.85+rnd(k)*.35)|0, sellp=k=>IT[k][1]*(.4+rnd('s'+k)*.2)*(way(2)&&['tk','hl','dt','tl','tc','ht','ka','htd'].includes(k)?1.2:1)|0;
+const price=k=>IT[k][1]*(.85+rnd(k)*.35)*originEffect36('buy')|0, sellp=k=>IT[k][1]*(.4+rnd('s'+k)*.2)*(way(2)&&['tk','hl','dt','tl','tc','ht','ka','htd'].includes(k)?1.2:1)*originEffect36('sell')|0;
 const pick=(a,c,key)=>[...a].sort((x,y)=>rnd(key+x)-rnd(key+y)).slice(0,c);
 // quầy: [tên, hàng luôn có, hàng luân phiên, số món luân phiên]
 const STALL={dan:['Đan Dược Các',['tk','dt'],['hl','tl','tc','ht'],2],phu:['Phù Khí Phường',['phu','sword'],['khien','canh','si'],1],thao:['Linh Thảo Trai',[],['Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả','core','tho'],2]};
@@ -1109,7 +1158,7 @@ function hud(){
  const xp=S.l>=TOP?'Đã viên mãn':Math.floor(S.x)+' / '+need()
  return `<section class="paper hud"><div class="spread"><h2>${esc(S.name)}</h2><b>${realm()}</b></div>
  <details data-panel="vitals"><summary>Chi tiết · ${Math.floor(16+S.m/12)} tuổi · Công ${force()}</summary><small>${ROOT[S.r][0]}　·　${PER[S.p][0]}　·　${Math.floor(16+S.m/12)}${S.l<25?'/'+life():''} tuổi ${S.sky?' · '+skyTime():''}</small>
- </details><div class="bars"><div>Tu vi <b>${xp}</b><progress aria-label="Tu vi" max="${need()}" value="${S.l>=TOP?need():S.x}"></progress></div>
+ ${originCard36(S.origin36)}</details><div class="bars"><div>Tu vi <b>${xp}</b><progress aria-label="Tu vi" max="${need()}" value="${S.l>=TOP?need():S.x}"></progress></div>
  <div>Khí huyết <b>${Math.floor(S.hp)} / ${hpMax()}</b><progress aria-label="Khí huyết" class="hp" max="${hpMax()}" value="${S.hp}"></progress></div></div>
  <div class="spread"><span class="coin">◈ ${money(S.stone)}</span><span>Đan độc ${S.tox}　·　Công ${force()}</span></div>
  <details data-panel="growth-info"><summary>Tu hành & tích lũy</summary><small>${S.l>=TOP?'Đã đến Bắc Hàn Tiên Vực':S.l>=22?'Bản đồ · '+skyStatus():S.x>=need()?'Đã đầy tu vi • '+(unready()||'Về Động phủ để đột phá'):'Tĩnh tu +'+irate().toFixed(1)+'/giờ · khoảng '+dur((need()-S.x)/irate())+' nữa đầy'}</small>${growth()}</details></section>`
@@ -1277,7 +1326,7 @@ function draw(){
  scene();animate351();const a=$('app'),side=$('side')
  $('layout').className=!S?'guest':F?'combat':''
  if(!S){side.innerHTML='';view=view==='help'?'help':''}
- if(!S){if(!who){a.innerHTML=demo351()?menu351():showPreview()?preview342():cloud35.screen();return}resumeRoll();const r=roll&&ROOT[roll.r];a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${r?roll.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · Còn ${5-n} lượt chung trên ${cloud35.active?'tài khoản':'trình duyệt'}. ${n?'Hồi đủ lúc '+new Date(allowance.end).toLocaleString('vi-VN')+'.':'Hồi đủ sau 24 giờ từ lượt đầu.'} Nhập đạo sẽ giữ kết quả trắc gần nhất.</small><div>${btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?`${btn('Nhập đạo','begin()',0,'g')}`:''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
+ if(!S){if(!who){a.innerHTML=demo351()?menu351():showPreview()?preview342():cloud35.screen();return}resumeRoll();const r=roll&&ROOT[roll.r];a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${r?roll.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · Còn ${5-n} lượt chung trên ${cloud35.active?'tài khoản':'trình duyệt'}. ${n?'Hồi đủ lúc '+new Date(allowance.end).toLocaleString('vi-VN')+'.':'Hồi đủ sau 24 giờ từ lượt đầu.'} Nhập đạo sẽ giữ kết quả trắc gần nhất.</small><div>${btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?originPicker36():''}${r?`${btn('Nhập đạo','begin()',0,'g')}`:''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
  let lock=!!F||E!=null||!!S.mind
  if(lock)view=''
  
@@ -1576,7 +1625,7 @@ function mindUI(){
 for(const [k,v] of Object.entries({rend:'break',mirror:'normal',drain:'venom',charge:'open',crush:'heavy'}))EXTRA['move-'+k]=EXTRA['move-'+v]
 
 ;
-// v35.5. Authentication belongs to Firebase. Guest saves stay in pltsv29.
+// v36. Authentication belongs to Firebase. Guest saves stay in pltsv29.
 // v35.4 stored one JSON string. Encode each top-level field independently
 // so Firestore can patch a single field even if it contains nested arrays.
 const cloud35=(()=>{
@@ -1951,14 +2000,14 @@ const cloud35=(()=>{
  }
  function screen(){
   const note='<p role="status" id="cloudNote">'+esc(message)+'</p>'
-  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=35.5">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
+  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=36">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
   if(mode==='failed'||mode==='loading')return '<section class="card access35"><h2>'+(mode==='failed'?'Chưa tải được tài khoản':user?'Đang tải nhân vật…':'Đang kết nối Firebase…')+'</h2>'+note+'<button onclick="cloud35.start()">Thử lại</button>'+(user?'<button onclick="cloud35.leave()">Đăng xuất</button>':'')+'<button onclick="cloud35.guest()">Chơi trên máy</button></section>'
   if(mode==='account'){
    if(account.working)return '<div class="card">Đang cập nhật nhân vật…</div>'
    return '<section class="card access35"><small>TÀI KHOẢN · FIREBASE</small><h2>'+esc(user.email||user.displayName||'Đạo hữu')+'</h2>'+controls()+'<button onclick="cloud35.reload()">Tải lại từ máy chủ</button><button onclick="cloud35.leave()">Đăng xuất tài khoản</button>'+(Object.keys(guestDB).length?'<p>Có '+Object.keys(guestDB).length+' nhân vật lưu riêng trên trình duyệt này.</p><button class="g" onclick="cloud35.migrate()">Sao chép nhân vật lên Firebase</button>':'')+'</section>'+loginView()
   }
   return `<section class="card access35">
-   <small>PHÀM LỘ TRƯỜNG SINH　·　V35.5</small>
+   <small>PHÀM LỘ TRƯỜNG SINH　·　V36</small>
    <h2>Đăng nhập</h2>
    <p>Tiếp tục tu luyện trên điện thoại và máy tính.</p>
    <button class="google35" onclick="cloud35.sign('google')">Đăng nhập bằng Google</button>
@@ -2391,7 +2440,7 @@ const combatXP=()=>Math.min(6,Math.floor((S.wins||0)/5))
 const insight=()=>Math.min(5,Math.floor((S.doses||0)/3))
 const inherited=()=>Math.min(5,(S.legacy||[]).length)
 const stagePower=l=>l<=12?[10+l*5,60+l*25]:[70,360].map(v=>Math.round(v*1.15**(l-12)*1.18**[13,16,19,22,25,28,31].filter(t=>l>=t).length))
-const rawStats=l=>stagePower(l).map((v,i)=>Math.floor(v*(i?(P().hp||1)*(way(3)?1.18:1)*(1+practice()/100):(P().at||1)*(S.sword?1.5:1)*(S.canh?1.3:1)*(1+combatXP()/100))))
+const rawStats=l=>stagePower(l).map((v,i)=>Math.floor(v*originEffect36(i?'hp':'atk')*(i?(P().hp||1)*(way(3)?1.18:1)*(1+practice()/100):(P().at||1)*(S.sword?1.5:1)*(S.canh?1.3:1)*(1+combatXP()/100))))
 const healMax=()=>way(3)?3:2
 const swordRate=()=>way(1)?3.2:2.45
 const freeSeal=()=>way(4)&&!F?.sealSpent

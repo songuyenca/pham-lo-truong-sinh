@@ -238,3 +238,13 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 .medal354:nth-child(2) strong,.medal354:nth-child(2) b{color:#ffe29a}
 .medal354:nth-child(3) strong{color:#cde2ee}
 .medal354 small{font-size:12px}
+
+.birth36,.story36{font-size:14px;text-align:left;line-height:1.48}
+.birth36{margin:10px auto;max-width:440px}
+.birth36 label{font-weight:bold;margin-right:10px;color:#f5d398}
+.birth36 select{box-sizing:border-box;width:calc(100% - 94px);min-height:44px;font:inherit;font-size:16px;background:#102d30;color:#fff3d6;border:1px solid #aa9265;border-radius:8px;padding:6px}
+.story36{margin:8px 0;padding:11px 13px;border-radius:8px;background:#112f30;color:#eee6d3;border-left:3px solid #ceab69;overflow-wrap:anywhere}
+.story36 b{color:#ffda94;font:700 16px Georgia,serif}
+.story36 p{margin:5px 0 7px}
+.story36 div{color:#99eac6}
+.story36 div+div{color:#ffb698}

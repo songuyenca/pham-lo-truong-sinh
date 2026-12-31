@@ -41,7 +41,13 @@ async function test(){
  const sync=async page=>{assert(await page.evaluate(()=>cloud35.flush()))}
  const create=async(page,name)=>{
   await page.fill("#who",name);await button(page,'Vào game');await button(page,'Trắc linh căn')
+  await page.waitForSelector("#home36")
+  const rolls=await page.evaluate(()=>n)
+  await page.selectOption('#home36','3')
+  assert.equal(await page.evaluate(()=>n),rolls)
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   await button(page,'Nhập đạo');await page.waitForFunction(()=>!!S)
+  assert.equal(await page.evaluate(()=>S.origin36),3)
  }
  p=await freshPage(true);await p.waitForSelector('#email35')
  await button(p,'Chơi trên máy');await create(p,'Khách')
@@ -67,6 +73,7 @@ async function test(){
  const uid=await p.evaluate(()=>test35.auth.currentUser.uid)
  console.log('Guest migration, password registration and character save passed')
  const q=await freshPage();await login(q)
+ assert.equal(await q.evaluate(()=>DB['Sơn'].origin36),3)
  assert.equal(await q.evaluate(()=>DB['Sơn'].c.sit),1)
  await q.fill('#who','Đổi tên');await button(q,'Vào game')
  assert.equal(await q.evaluate(()=>n),1)
