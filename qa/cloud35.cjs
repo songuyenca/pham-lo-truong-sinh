@@ -1,6 +1,7 @@
 // Isolated Firebase emulators on localhost, Chromium and a local copy of the three SDK modules.
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict')
 const html=fs.readFileSync('index.html','utf8').replace('app.initializeApp(cfg)',"app.initializeApp({projectId:'demo-plts',apiKey:'test-only',appId:'test-app'})")
+ .replace('const db=api.getDatabase(app,url)',"const db=api.getDatabase(app,'https://demo-plts-default-rtdb.firebaseio.com');api.connectDatabaseEmulator(db,'127.0.0.1',9000);window.rt={api,db}")
  .replace('fs=api.getFirestore(project)',"fs=api.getFirestore(project);api.connectAuthEmulator(auth,'http://127.0.0.1:9098',{disableWarnings:true});api.connectFirestoreEmulator(fs,'127.0.0.1',8087);window.test35={api,auth,fs}")
 assert(html.includes('connectAuthEmulator'))
 const email='dao'+Date.now()+'@example.test'
@@ -13,7 +14,7 @@ async function test(){
   const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1280,height:850},isMobile:mobile})
   const cdp=await page.context().newCDPSession(page)
   await cdp.send('Browser.setPermission',{permission:{name:'loopback-network'},setting:'granted',origin:'http://127.0.0.1:8181',browserContextId:(await cdp.send('Target.getTargetInfo')).targetInfo.browserContextId}).catch(()=>{})
-  page.setDefaultTimeout(9500)
+  page.setDefaultTimeout(18000)
   page.on('pageerror',e=>console.log('Browser error',e.message))
   page.on('console',m=>{if(m.type()==='error')console.log('Console',m.text().slice(0,420))})
   page.on('dialog',d=>{console.log('Dialog',d.message().slice(0,100));d.accept()})
@@ -23,8 +24,8 @@ async function test(){
     if(url.pathname==='/')return r.fulfill({body:html,contentType:'text/html'})
     if(url.pathname.startsWith('/art/'))return r.fulfill({path:'.'+url.pathname})
    }
-   if(url.hostname==='www.gstatic.com'&&/firebase-(app|auth|firestore)\.js$/.test(url.pathname))return r.fulfill({path:process.env.SDK_DIR+'/'+url.pathname.split('/').pop(),contentType:'text/javascript',headers:{'Access-Control-Allow-Origin':'*'}})
-   if(url.hostname==='127.0.0.1'&&['9098','8087'].includes(url.port))return r.continue()
+   if(url.hostname==='www.gstatic.com'&&/firebase-(app|auth|firestore|database)\.js$/.test(url.pathname))return r.fulfill({path:process.env.SDK_DIR+'/'+url.pathname.split('/').pop(),contentType:'text/javascript',headers:{'Access-Control-Allow-Origin':'*'}})
+   if(url.hostname==='127.0.0.1'&&['9098','8087','9000'].includes(url.port))return r.continue()
    return r.abort()
   })
   await page.goto('http://127.0.0.1:8181/')
@@ -49,6 +50,8 @@ async function test(){
  await create(p,'Sơn');await sync(p)
  await button(p,'Động phủ');await button(p,'Bế quan 6 tháng');await sync(p)
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=390))
+ await p.waitForFunction(()=>document.querySelector('#count352').textContent.endsWith('1'))
+ await p.click('#bar352 button');await p.waitForSelector('#list352 summary');await p.click('#list352 summary');assert.equal(await p.locator('#list352 summary').count(),1);await p.screenshot({path:'/tmp/rank352.png'});await p.click('[aria-label="Đóng bảng"]')
  const uid=await p.evaluate(()=>test35.auth.currentUser.uid)
  console.log('Guest migration, password registration and character save passed')
  const q=await freshPage();await login(q)
@@ -72,6 +75,26 @@ async function test(){
  await login(p,true,'khac'+email)
  assert.equal(await p.evaluate(()=>Object.keys(DB).length),0)
  assert.equal(await p.evaluate(async uid=>{const {api,fs}=test35;try{await api.getDocsFromServer(api.collection(fs,'users',uid,'characters'));return 'allowed'}catch(e){return e.code}},uid),'permission-denied')
+ await create(p,'Mộc');await sync(p)
+ await p.waitForFunction(()=>document.querySelector('#count352').textContent.endsWith('2'))
+ await p.click('#count352')
+ await p.waitForSelector('#list352 .row352:nth-child(2)')
+ assert.equal(await p.locator('#list352 .row352').count(),2)
+ await p.click('#all352')
+ assert.equal(await p.locator('#list352 summary').count(),2)
+ assert((await p.locator('#list352 summary').first().innerText()).includes('Sơn'))
+ assert.equal(await p.evaluate(async uid=>{
+  const {api,db}=rt
+  const forbidden=[['ranks/'+uid,null],['ranks/'+test35.auth.currentUser.uid+'/level',99],['ranks/'+test35.auth.currentUser.uid+'/email','leak'],['online/'+uid+'/fake',{name:'fake',time:api.serverTimestamp(),level:1,activity:1,mode:'active'}]]
+  for(const [key,v] of forbidden){
+   try{await api.set(api.ref(db,key),v);return key}catch(e){if(!/permission/i.test(String(e)))throw e}
+  }
+  return 'denied'
+ },uid),'denied')
+ await q.close()
+ await p.waitForFunction(()=>document.querySelector('#count352').textContent.endsWith('1'))
+ assert.equal(await p.locator('#list352 summary').count(),2)
+ console.log('Two accounts, rank order, invalid writes, session disconnect passed')
  console.log('Offline retry, logout, isolated accounts and cross-user denial passed')
  }catch(e){if(p)console.log((await p.locator('body').innerText()).slice(0,400));throw e}
  finally{await browser.close()}

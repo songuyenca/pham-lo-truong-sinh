@@ -13,6 +13,7 @@ function remember343(group,op,args){
  const plantName=['drop','feed'].includes(op)?S.plot[args[0]]?.n:null
  replayOps[op](...args)
  if(!S||S!==owner||before===JSON.stringify([S.plot,S.lu,S.m,S.i]))return
+ rank352.work(group)
  if(book.last!==key||book.done||!book[group])book[group]=[]
  book[group].push({op,args,plantName})
  book[group]=book[group].slice(-6)

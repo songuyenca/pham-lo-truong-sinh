@@ -1,5 +1,5 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v35.1
+Phàm Lộ Trường Sinh · v35.2
 
 Sau khi hoàn thành 13 chương Nhân Giới, vào Bản đồ và chọn Vượt giới. Phần II tóm lược các mốc của chương 1209–2446 thành 42 chặng. Các số chương theo bản tiếng Việt do người chơi cung cấp. Phần thưởng, chỉ số và cơ chế chiến đấu được thiết kế cho game.
 
@@ -50,3 +50,13 @@ Xem [hai prompt bản đồ](Ban-do-v34.3.md) để thay hình vector Linh Giớ
 Từ màn hình đăng nhập, chọn Xem thần thông hoặc mở đường dẫn [xem thử](https://songuyenca.github.io/pham-lo-truong-sinh/?v=35.1#than-thong). Chọn lại một chiêu để phát lại. Tám thần thông sử dụng cùng hiệu ứng với chiến đấu. Ba Tâm Ma thay đổi theo ý đồ. Cảnh Tiểu thiên kiếp dùng cho Hóa Thần, Đại thiên kiếp từ Luyện Hư, tiên môn cho thử thách cuối. Tắt rung và âm thanh bằng nút âm, giảm chuyển động bằng cài đặt hệ điều hành.
 
 Sau khi dựng bản offline, chạy CHROME_PATH=/path/to/chromium node qa/effects351.cjs Pham-Lo-Truong-Sinh-v35.1.html với Playwright. Thử nghiệm dùng trang tệp riêng, không ghi Firebase.
+
+## v35.2 · Thiên Đạo Bảng
+
+Trong Firebase → Realtime Database → Rules, công bố nội dung [database.rules.json](database.rules.json) trên cơ sở dữ liệu mặc định của game ở Singapore. Giữ nguyên quy tắc Firestore. Nếu đã có các nhánh dữ liệu riêng, cần hợp nhất quy tắc trước khi công bố.
+
+Đăng nhập và chọn nhân vật để hiện trong danh sách online. Hạng tính theo nhân vật còn sống mạnh nhất của mỗi tài khoản sau khi tải hoặc đồng bộ. Các tài khoản cũ hiện khi vào bản mới. Thứ tự ưu tiên là cảnh giới, phần trăm tu vi tới hai chữ số thập phân, tuổi thấp hơn. Nếu vẫn bằng nhau, dùng đạo hiệu rồi mã tài khoản. Chọn một hàng để xem hồ sơ. Tài khoản có nhiều kết nối vẫn chỉ tính một lần. Khi rớt mạng, trạng thái cập nhật sau khi Firebase phát hiện mất kết nối.
+
+Chỉ tài khoản đã đăng nhập được đọc hai nhánh ranks và online. Mã UID dùng làm khóa. Không dùng email hay thông tin riêng tư làm đạo hiệu. Chỉ công bố các trường cho phép trong quy tắc, không gửi bản lưu lên Realtime Database. Dữ liệu do trình duyệt tính nên đây là bảng tham khảo. Không dùng để phát thưởng có giá trị. Với cộng đồng nhỏ, mỗi phiên theo dõi toàn bộ bảng tóm tắt. Cần theo dõi số kết nối và dung lượng tải tại Usage khi mở rộng.
+
+Kiểm thử qa/cloud35.cjs cần thêm firebase-database.js 11.10.0 trong SDK_DIR và RTDB Emulator tại 127.0.0.1:9000, namespace demo-plts-default-rtdb với database.rules.json. Dùng Chromium 149.

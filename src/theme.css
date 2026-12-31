@@ -207,3 +207,25 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 @keyframes gather351{to{transform:rotate(45deg) scale(1.1);filter:brightness(1.32)}}
 @keyframes slam351{from{transform:translateY(-9px)}65%{transform:translateY(4px)}}
 @keyframes warn351{from{transform:scale(.75);opacity:.4}60%{transform:scale(1.14)}}
+
+#bar352{position:sticky;top:0;z-index:12;height:42px;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,#081b20,#153d40,#081b20);box-shadow:0 3px 10px #02151666;border-bottom:1px solid #a5d9bb44}
+#bar352 button{margin:0;padding:0 9px;font-weight:600;font-size:clamp(12px,3.5vw,15px);color:var(--gold);background:none;border:none}
+#bar352 #count352{color:#adbdbc;border-left:1px solid #7fafa555;border-radius:0;min-height:28px}
+#bar352 #count352.connected,.stat352.active{color:#91f4c1}
+#app>nav{top:42px}
+#layout.combat aside,#layout:has(.spectacle351) aside{top:42px}
+@media(min-width:801px){aside{top:54px}}
+#board352{width:min(94vw,510px);padding:16px;border:1px solid #a68f57;border-radius:18px;background:linear-gradient(#163a3e,#081d22);color:#fff2da;box-shadow:0 24px 80px #0009;max-height:90vh;max-height:90dvh}
+#board352[open]{display:flex;flex-direction:column;gap:10px}
+#board352::backdrop{background:#020d13ce}
+#board352 .spread{justify-content:space-between}
+.tabs352{display:grid;grid-template-columns:1fr 1fr}
+#list352{overflow:auto;overscroll-behavior:contain;min-height:36px}
+#list352 details{padding:0;margin:0}
+#board352 .row352{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:7px;border-bottom:1px solid #d8c9a324;padding:12px 4px;font:14px system-ui;color:#fff2da;list-style:none;overflow-wrap:anywhere}
+.row352 strong,.stat352.auto{color:#ffd58d}
+.row352 small{font-size:12px}
+#board352 .self352{background:#22625d88;border-radius:9px}
+.right352{text-align:right}.stat352{font-size:12px;color:#afbdc2}.stat352.away{color:#ffb494}
+.profile352{display:flex;align-items:center;gap:14px;background:#04141b55;padding:10px;font-size:13px;line-height:1.7}
+.profile352 img{width:68px;height:84px;object-fit:contain}

@@ -1,4 +1,4 @@
-// v35.1. Authentication belongs to Firebase. Guest saves stay in pltsv29.
+// v35.2. Authentication belongs to Firebase. Guest saves stay in pltsv29.
 // Each character is a separate versioned document. A JSON string preserves
 // nested game arrays that Firestore cannot store as native array fields.
 const cloud35=(()=>{
@@ -96,6 +96,7 @@ const cloud35=(()=>{
   })
   if(!current(a))return
   a.revs[item.name]=item.rev;a.last=new Date()
+  rank352.change(a,JSON.parse(item.save))
   const latest=a.queue.get(item.name)
   if(latest===item){a.queue.delete(item.name);clearSlot(item)}
   else if(latest){latest.base=item.rev;journal(a,latest)}
@@ -204,6 +205,7 @@ const cloud35=(()=>{
   })}
  }
  function reset(){
+  rank352.stop()
   auto=0;S=F=E=roll=null;who=view='';tab='map';n=0;allowance={count:0,end:0};account=null
   DB=guestDB
  }
@@ -225,6 +227,7 @@ const cloud35=(()=>{
    setRoll(a,quotaData(prof.data()))
    recover(a,db)
    account=a;DB=db;mode='account'
+   rank352.start(auth.app,a)
    draw();status(a)
    if(a.recovered)alert('Có tiến độ chờ lưu khác phiên bản trên máy chủ. Đã giữ cả hai bản trong danh sách.')
    if(a.queue.size)flush()
@@ -284,6 +287,7 @@ const cloud35=(()=>{
    if(account&&!await flush()){
     if(!confirm('Chưa đồng bộ được. Bản chờ lưu chỉ nằm trên thiết bị này. Bạn nên xuất JSON trước. Vẫn đăng xuất?'))return
    }
+   await rank352.stop()
    await api.signOut(auth)
   }catch(e){notify(error(e),true)}
   finally{signingOut=false;draw()}
@@ -309,7 +313,7 @@ const cloud35=(()=>{
     tx.delete(target)
     return {...data,drafts}
    })
-   if(current(a)){setRoll(a,updated);delete DB[name];delete a.keys[name];delete a.revs[name]}
+   if(current(a)){setRoll(a,updated);delete DB[name];delete a.keys[name];delete a.revs[name];rank352.change(a,null,name)}
   }catch(e){alert(error(e))}
   finally{a.working=false;if(current(a))draw()}
  }
@@ -334,14 +338,14 @@ const cloud35=(()=>{
  }
  function screen(){
   const note='<p role="status" id="cloudNote">'+esc(message)+'</p>'
-  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=35.1">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
+  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=35.2">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
   if(mode==='failed'||mode==='loading')return '<section class="card access35"><h2>'+(mode==='failed'?'Chưa tải được tài khoản':user?'Đang tải nhân vật…':'Đang kết nối Firebase…')+'</h2>'+note+'<button onclick="cloud35.start()">Thử lại</button>'+(user?'<button onclick="cloud35.leave()">Đăng xuất</button>':'')+'<button onclick="cloud35.guest()">Chơi trên máy</button></section>'
   if(mode==='account'){
    if(account.working)return '<div class="card">Đang cập nhật nhân vật…</div>'
    return '<section class="card access35"><small>TÀI KHOẢN · FIREBASE</small><h2>'+esc(user.email||user.displayName||'Đạo hữu')+'</h2>'+controls()+'<button onclick="cloud35.reload()">Tải lại từ máy chủ</button><button onclick="cloud35.leave()">Đăng xuất tài khoản</button>'+(Object.keys(guestDB).length?'<p>Có '+Object.keys(guestDB).length+' nhân vật lưu riêng trên trình duyệt này.</p><button class="g" onclick="cloud35.migrate()">Sao chép nhân vật lên Firebase</button>':'')+'</section>'+loginView()
   }
   return `<section class="card access35">
-   <small>PHÀM LỘ TRƯỜNG SINH　·　V35.1</small>
+   <small>PHÀM LỘ TRƯỜNG SINH　·　V35.2</small>
    <h2>Đăng nhập</h2>
    <p>Tiếp tục tu luyện trên điện thoại và máy tính.</p>
    <button class="google35" onclick="cloud35.sign('google')">Đăng nhập bằng Google</button>
