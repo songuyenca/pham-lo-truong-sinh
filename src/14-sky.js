@@ -237,7 +237,7 @@ function skyPanel(){
  }else if(!mode){
   actions=btn(verb+' · +1 hộ ấn','skyAct()',0,'g')+btn('Mạo hiểm · +1 kiếm thế, +8 độc','skyAct(1)')
  }else actions=btn(verb+(mode==='battle'?' · '+p:''),'skyAct()',0,'g')
- return head+(skyDue()?'':info)+(mode==='battle'&&!skyDue()?toneUI():'')+'<div class="skchoice">'+actions+'</div><small>Hộ ấn '+s.ward+' · giảm '+Math.min(30,s.ward*3)+'% sát thương, +'+Math.min(10,s.ward)+' điểm % phá quan<br>Kiếm thế '+s.edge+' · +'+s.edge*5+'% công ở Linh Giới</small><div>'+btn(s.hurt?'Dưỡng thương · 1 năm':'Vận công '+(S.l<25?3:S.l<28?20:S.l<31?40:80)+' năm · hồi máu, −15 độc','skyRest()',!s.hurt&&(skyDue()||mode==='trial'&&s.ready||S.hp>=hpMax()&&!S.tox&&S.x>=need()&&(s.ready||s.med>=kitNeeds()[2])))+btn('Auto ưu tiên '+(s.mode?'Linh Giới':'tông môn')+' ⇄','S.sky.mode=1-S.sky.mode')+'</div>'+skyShop()+skyBook()+'</section>'
+ return head+(skyDue()?'':info)+(mode==='battle'&&!skyDue()?sense41.warn(S.l,p)+toneUI():'')+'<div class="skchoice">'+actions+'</div><small>Hộ ấn '+s.ward+' · giảm '+Math.min(30,s.ward*3)+'% sát thương, +'+Math.min(10,s.ward)+' điểm % phá quan<br>Kiếm thế '+s.edge+' · +'+s.edge*5+'% công ở Linh Giới</small><div>'+btn(s.hurt?'Dưỡng thương · 1 năm':'Vận công '+(S.l<25?3:S.l<28?20:S.l<31?40:80)+' năm · hồi máu, −15 độc','skyRest()',!s.hurt&&(skyDue()||mode==='trial'&&s.ready||S.hp>=hpMax()&&!S.tox&&S.x>=need()&&(s.ready||s.med>=kitNeeds()[2])))+btn('Auto ưu tiên '+(s.mode?'Linh Giới':'tông môn')+' ⇄','S.sky.mode=1-S.sky.mode')+'</div>'+skyShop()+skyBook()+'</section>'
 }
 JOURNAL.push(...[[25,'Ngũ hành hợp nhất'],[28,'Linh vân Húc Nhật'],[31,'Tam dương quán thể'],[32,'Cửa Tiên Giới']].map(([l,n])=>[n,'Đạt mốc '+realm(l),()=>S.l>=l,'Ghi tại chương '+({25:1467,28:1700,31:2186,32:2446})[l]+'.']))
 

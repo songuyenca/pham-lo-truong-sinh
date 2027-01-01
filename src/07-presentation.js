@@ -90,7 +90,7 @@ function fightUI(){
  ${F.sky?'<small>Hệ địch · '+elements31[S.sky.i%5]+' · '+tunes[S.tone||0]+'</small>':''}
  ${F.sky&&skyTraits[F.n]?"<p class=\"lore\">"+(F.sundered?"Đã phá phòng ngự.":skyTraits[F.n])+"</p>":""}
  <div class="intent ${key}">${art('move-'+key,MOVES[key][0])}<b>${F.broken?'Vỡ giáp · ':''}${MOVES[key][0]} · ${Math.floor(pow*.9)}–${Math.floor(pow*1.1)} sát thương</b><br>${hint}</div>
- <p class="spread"><span class="qi">${'◆'.repeat(v)+'◇'.repeat(3-v)}　Kiếm ý</span><small>${PATHS[stance()][0]}</small></p>
+ ${sense41.preview()}<p class="spread"><span class="qi">${'◆'.repeat(v)+'◇'.repeat(3-v)}　Kiếm ý</span><small>${PATHS[stance()][0]}</small></p>
  <div class="actions">${btn('Tấn công','fight(\'a\')',0,'g')+btn('Kiếm quyết ×'+swordRate().toString().replace('.',','),"fight('s')",v<3,v===3?'g':'')+btn(F.blocked?'Thủ · nghỉ 1 lượt':parryMove(key)?'Thủ & phản kích':'Thủ & điều tức',"fight('g')",F.blocked,parryMove(key)?'selected':'')+btn(sealLocked()?'Đã dùng phù · 1/1':freeSeal()?'Phù trận miễn phí':'Lôi Tiêu Phù ×'+S.i.phu,"fight('p')",sealLocked()||!S.i.phu&&!freeSeal())+btn('Dưỡng Tinh ×'+have('dt'),"fight('d')",!usable('dt'))+btn('Né · 1 lần',"fight('e')",F.dodged)+(S.relic?btn('Thanh Lôi ×'+(1+.4*S.relic).toFixed(1)+' · giảm nửa đòn',"fight('r')",F.cast):'')+btn('Độn tẩu '+(S.si?'100':'75')+'%',"fight('f')")}</div>
  ${skillPanel()}
  <small>${humanBoss()?'Tối đa một phù trong trận này. ':''}Thủ còn ${healMax()-(F.heals||0)} lần hồi máu. ${F.field?'Bại trận mất 8% thạch và 6 tháng.':F.sky?'Phù ×1,65 công và +1 kiếm ý. Thua mất 10% linh thạch và 35% tu vi, dưỡng thương 2 lần. Mỗi lần thua +6% công khi tái đấu, tối đa 30%.':'Phù ×3 công. Hồi máu mất một lượt. Thua mất '+(F.elite?15:50)+'% linh thạch và 2 năm.'}</small></section>`
@@ -133,5 +133,5 @@ function workbench343(){
 function expedition(){
  const p=PLACE[tab]
  if(!zones.includes(tab))return '<h3>'+p[0]+'</h3>'+repeatBtn('trip')+camp34()
- return '<h3>'+p[0]+'</h3><p>'+[p[4],...SPECIES[tab]].join(' · ')+'　·　'+(tab==='cam'?'Đã tìm '+S.c.main+'/3 mầm':tab==='hai'?'Nội đan ×'+S.c.core+' · Sau hai lần trắng tay, thắng lần sau chắc chắn có đan.':'Mỗi chiến thắng nhận 1 linh khoáng.')+'</p>'+btn('Thám hiểm · 3 tháng','go()',0,'g')+repeatBtn('trip')+nav('Về dưỡng thương','dong')+(tab==='hai'?reefUI():'')+camp34()
+ return sense41.warn(p[3],p[0])+'<h3>'+p[0]+'</h3><p>'+[p[4],...SPECIES[tab]].join(' · ')+'　·　'+(tab==='cam'?'Đã tìm '+S.c.main+'/3 mầm':tab==='hai'?'Nội đan ×'+S.c.core+' · Sau hai lần trắng tay, thắng lần sau chắc chắn có đan.':'Mỗi chiến thắng nhận 1 linh khoáng.')+'</p>'+btn('Thám hiểm · 3 tháng','go()',0,'g')+repeatBtn('trip')+nav('Về dưỡng thương','dong')+(tab==='hai'?reefUI():'')+camp34()
 }

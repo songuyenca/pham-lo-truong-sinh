@@ -51,7 +51,7 @@ function parley(i,kind){
  life40.remember(i,kind==='share'?0:1)
  S.visitAt=S.m+60
 }
-const duelOdds=o=>Math.max(10,Math.min(90,50+(S.l-o.l)*7+Math.min(8,S.i.phu)-Math.min(8,o.i.phu)))
+const duelOdds=o=>Math.max(10,Math.min(90,50+(sense41.hidden()?6:0)+(S.l-o.l)*7+Math.min(8,S.i.phu)-Math.min(8,o.i.phu)))
 function readRival(o,i){
  const a=unpackGame(JSON.stringify({...o,name:NAMES[i],npc:null,enc:{fight:o.F,event:o.E,area:o.area}}),true)[0]
  a.bot=1;a.F=a.enc?.fight||null;a.E=a.enc?.event??null;a.area=keys34.includes(o.area)?o.area:'dong';delete a.enc

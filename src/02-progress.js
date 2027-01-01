@@ -40,7 +40,7 @@ const Q=[
 
 function questDone(){const q=Q[S.q];life37.note('q'+S.q);S.stone+=q[3];log('✔ Hoàn thành “'+q[0]+'”, nhận '+q[3]+' linh thạch.');S.q++;}
 function quest(){
- if(S.q<Q.length){const q=Q[S.q],ok=q[2]();return `<h3>Chương ${S.q+1}: ${q[0]}</h3><div>${q[1]}</div><p><small>Thưởng • ${money(q[3])}</small></p>`+(q[4]?btn('Quyết chiến '+q[4][0],'boss()',!ok,'g'):btn('Lĩnh thưởng','claim()',!ok,'g'))}
+ if(S.q<Q.length){const q=Q[S.q],ok=q[2]();return `<h3>Chương ${S.q+1}: ${q[0]}</h3><div>${q[1]}</div><p><small>Thưởng • ${money(q[3])}</small></p>`+(q[4]?sense41.warn(Q_LV[S.q],q[4][0])+btn('Quyết chiến '+q[4][0],'boss()',!ok,'g'):btn('Lĩnh thưởng','claim()',!ok,'g'))}
  reroute34();const b=S.b||(S.b=newJob34());b.r=b.r||b.k*(20+S.l*8);
  return `<h3>Tông môn nhiệm vụ #${S.bn+1}</h3>Trừ ${b.k} yêu vật tại ${PLACE[b.p][0]} (${b.done}/${b.k}). Thưởng ${bountyPay36(b.r)} linh thạch.${nav('Đến vùng săn',b.p)}${btn('Lĩnh thưởng','bounty()',b.done<b.k,'g')}`}
 function claim(){const q=Q[S.q];if(q&&!q[4]&&q[2]())questDone()}

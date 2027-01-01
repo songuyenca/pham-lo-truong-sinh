@@ -23,7 +23,7 @@ for p in sorted((root/'art/extra').glob('*.webp')):
 html=html.replace('@@optional@@',json.dumps(optional))
 html=re.sub(r'@@([a-zA-Z0-9-]+\.(?:png|jpg))@@',image,html)
 assert not re.search('@@[A-Za-z0-9.-]+@@',html)
-target=dest/'index.html' if online else root/'Pham-Lo-Truong-Sinh-v40.html'
+target=dest/'index.html' if online else root/'Pham-Lo-Truong-Sinh-v41.html'
 if not online and len(html.encode('utf-8')) > 10_000_000:
     raise SystemExit('Bản HTML offline vượt quá 10 MB.')
 target.write_text(html,encoding='utf-8')

@@ -14,6 +14,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   for(const width of [320,360,390,430]){
    await p.setViewportSize({width,height:760})
    await p.evaluate(()=>{auto=0;view='';F=E=null;tab='map';S=fresh('Sơn Ca',0,0,EL.slice());S.hp=hpMax();draw()})
+   await tap('Thần thức');await tap('Minh Tâm Quyết');await p.locator('.path40 summary').first().tap();await fits();assert(await p.evaluate(()=>S.art41===1))
    await tap('Nhân mạch');await p.locator('.path40 summary').first().tap();await fits()
    await tap('Thăm nhà · 3 tháng, 10 thạch')
    await tap('Tu luyện · Auto');await tap('Cảm ngộ')

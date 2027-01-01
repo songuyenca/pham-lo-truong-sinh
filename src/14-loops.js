@@ -99,4 +99,4 @@ function gift343(){
  if(!o||o.dead||!(o.bond>0))return
  S.i.phu++;note(o,'Gửi phù đáp lễ');log(o.name+' gửi 1 Lôi Tiêu Phù đáp lễ.')
 }
-const grudge343=()=>S.npc?.some(o=>!o.dead&&o.bond<0)?.1:0
+const grudge343=()=>S.npc?.some(o=>!o.dead&&o.bond<0)&&!sense41.hidden()?.1:0

@@ -115,7 +115,7 @@ function atlas34(){
 }
 function camp34(){
  const p=lands[tab],w=wealth34(S),n=w.kills[tab]||0
- return '<div class="zone34"><small>'+realm(p.l)+' · '+p.mat+' ×'+(w.mat[tab]||0)+'</small><p>'+p.names.slice(0,3).join(' · ')+'</p>'+[0,1,2].map((h)=>btn((h===0?'Săn thường':h===1?'Tinh anh · '+p.names[3]:'Trấn thủ · '+p.names[4]+(n<3?' ('+n+'/3)':''))+' · 3 tháng',"hunt34('"+tab+"',"+h+")",fieldBlocked()||h===2&&n<3,h===0?'g':'')).join('')+surveyUI(p)+btn('Sơn hà',toggle('atlas'))+nav('Dưỡng thương','dong')+depot34()+'</div>'
+ return sense41.warn(p.l,p.name)+'<div class="zone34"><small>'+realm(p.l)+' · '+p.mat+' ×'+(w.mat[tab]||0)+'</small><p>'+p.names.slice(0,3).join(' · ')+'</p>'+[0,1,2].map((h)=>btn((h===0?'Săn thường':h===1?'Tinh anh · '+p.names[3]:'Trấn thủ · '+p.names[4]+(n<3?' ('+n+'/3)':''))+' · 3 tháng',"hunt34('"+tab+"',"+h+")",fieldBlocked()||h===2&&n<3,h===0?'g':'')).join('')+surveyUI(p)+btn('Sơn hà',toggle('atlas'))+nav('Dưỡng thương','dong')+depot34()+'</div>'
 }
 function recommend34(){
  const p=lands[pick34(S)]

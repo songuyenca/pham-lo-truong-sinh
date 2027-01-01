@@ -1,5 +1,11 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v40
+Phàm Lộ Trường Sinh · v41
+
+## v41 · Thần thức và tình báo
+
+Mở Thần thức để dò tu sĩ, xem xác suất tranh khoáng và chọn một công pháp trước trận. Minh Tâm dự đoán thế đánh, Liễm Tức giấu tu vi trước đối thủ máy và Hộ Thần giảm sát thương hai lượt đầu. Thông tin công khai trên Thiên Đạo Bảng giữ nguyên.
+
+Kiểm tra bằng python check.py và qa/sense41.cjs. Tiến độ 6/10 nhóm nâng cấp. Giữ dữ liệu nhân vật cũ và Firebase Rules.
 
 ## v40 · Nhân mạch, tu luyện và Top 10
 

@@ -8,7 +8,9 @@ function levelHelp(){if(S.l>=22)return '<h3>'+realm()+'</h3>'+skyStatus()+'<p>V�
   if(S.l==21)s=t(enough34(),`Săn tại vùng Nguyên Anh trong Sơn hà (${S.c.core+(S.stock34?.cores[3]||0)}/8).`)+t(has('Cửu Khúc Linh Sâm',1500),'Thúc Linh Sâm đủ 1500 năm.');
   h+=(pill?'':s)+t(pill,`Luyện ${REC[m[0]][0]} ở Lò đan.`)+t(S.hp>=hpMax()*.9,'Máu từ 90% (bế quan để hồi).')+t(S.tox<=30,`Đan độc từ 30 trở xuống (đang ${S.tox}).`)}
  return h+`<p>${S.l<TOP&&S.x>=need()&&!unready()?'👉':'Sau đó'} bấm <b>Đột phá</b> ở Động phủ. Tỉ lệ hiện tại: ${chance()}%.</p>`}
-const GUIDE=`<h3>Nhân mạch và tu luyện · v40</h3>
+const GUIDE=`<h3>Thần thức và tình báo · v41</h3>
+<p>Mở Thần thức để dò tu sĩ, xem xác suất tranh khoáng và chọn một công pháp trước trận. Minh Tâm dự đoán thế đánh, Liễm Tức giấu tu vi trước đối thủ máy và Hộ Thần giảm sát thương hai lượt đầu. Thông tin công khai trên Thiên Đạo Bảng giữ nguyên.</p>
+<h3>Nhân mạch và tu luyện · v40</h3>
 <p>Trong Nhân mạch, về quê rồi mở thư nhà sau một năm. Kết giao, tặng lễ hoặc trả lời thư để tăng giao tình. Từ 1 điểm có thể bái sư hoặc thu đồ theo tu vi, đủ 3 điểm có thể kết đạo lữ. Luận đạo với người thân thiết tăng cảm ngộ. Hãy hòa giải ân oán để tránh bị tranh giá. Tiên Lộ ghi lại các cuộc gặp gần đây.</p>
 <p>Mở Tu luyện · Auto, chọn 6–120 tháng để tích tu vi, điều tức hoặc cảm ngộ. Kiểm tra thọ nguyên và sự kiện sẽ lỡ trước khi bế quan. Lịch luyện mất 3 tháng mỗi trận. Mỗi 10 cảm ngộ cộng 1 điểm phần trăm khi phá đại cảnh giới đủ điều kiện, tối đa 6 điểm, vẫn cần đan và chịu trần.</p>
 <p>Auto theo mục tiêu chạy tối đa 10 kỳ, tự dừng khi gặp nguy hiểm. Mặc định dừng trước hạn biến cố thiên hạ. Có thể tắt riêng điều kiện này. Auto tu luyện thông thường vẫn theo chính tuyến.</p>

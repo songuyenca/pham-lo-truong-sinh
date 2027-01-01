@@ -15,23 +15,23 @@ const patterns=[
  ['venom','heavy','normal','open','normal','heavy'],
  ['normal','venom','open','heavy','normal','heavy']
 ]
-function intent(){
- if(F.trick!=null)return tactics[F.trick][(F.turn||0)%4]
+function intent(turn=F.turn||0){
+ if(F.trick!=null)return tactics[F.trick][turn%4]
  if(F.sky){
   const seq=patterns[(F.pattern+S.sky.i+(F.shifted?1:0))%4]
-  const j=(F.turn||0)-(F.shifted||0)
+  const j=turn-(F.shifted||0)
   return (F.shifted?['break',...seq,'open']:seq)[j%(F.shifted?8:6)]
  }
  if(F.boss){
   const i=F.pattern||0
-  if(F.shifted)return ['break',...patterns[(i+1)%4],'break','open'][(F.turn-F.shifted)%9]
-  return patterns[i][(F.turn||0)%6]
+  if(F.shifted)return ['break',...patterns[(i+1)%4],'break','open'][(turn-F.shifted)%9]
+  return patterns[i][turn%6]
  }
- let seq=BEHAVIOR[F.n]||['normal'];return seq[(F.turn||0)%seq.length]}
+ let seq=BEHAVIOR[F.n]||['normal'];return seq[turn%seq.length]}
 const stance=()=>S.path||0
 const spiritForce=()=>Math.floor(stagePower(S.l)[0]*(1+destiny38.bonus('atk')/100)*(P().at||1)*(1+combatXP()/100)*(1+(S.sword?.025:0)+(S.canh?.015:0)+.01*(S.relic||0)+.06*S.sky.learn+.05*S.sky.edge)*(stance()===1?1.1:1))
 const force=()=>F?.field&&lands[F.field].g>=4?Math.floor(stagePower(S.l)[0]*(1+destiny38.bonus('atk')/100)*(P().at||1)*(1+combatXP()/100)*(1+(S.sword?.15:0)+(S.canh?.1:0)+.05*(S.relic||0))*(stance()===1?1.1:1)):F?.sky?spiritForce():Math.max(1,atk()*(1+.1*(S.relic||0))*(stance()==1?1.1:1)|0)
-const enemyPower=()=>F.a*(F.broken?1.8:1)*(F.sky&&F.n==='Nguyên Sát'&&S.tox>30?1.25:1)*(F.sky?1-Math.min(.3,S.sky.ward*.03):1)*(F.shifted?1.15:1)*MOVES[intent()][1]*(S.khien?(F.sky?.96:.75):1)
+const enemyPower=()=>F.a*sense41.defense()*(F.broken?1.8:1)*(F.sky&&F.n==='Nguyên Sát'&&S.tox>30?1.25:1)*(F.sky?1-Math.min(.3,S.sky.ward*.03):1)*(F.shifted?1.15:1)*MOVES[intent()][1]*(S.khien?(F.sky?.96:.75):1)
 const humanBoss=()=>F?.boss&&!F.sky&&(!F.field||lands[F.field].l<22)
 const sealLocked=()=>humanBoss()&&(F.used||F.sealSpent)
 function fight(k){
