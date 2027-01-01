@@ -275,3 +275,9 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 .dyn39 details{border-bottom:1px solid #46615d;padding:9px 0}
 .dyn39 section button{max-width:100%;white-space:normal}
 .dyn39 summary{min-height:44px;cursor:pointer}
+.path40{overflow-wrap:anywhere;line-height:1.55}
+.path40 section,.path40 details{padding:12px;margin:10px 0;border:1px solid #87bca24a;border-radius:12px;background:#42797717}
+.path40 summary{cursor:pointer;min-height:34px;padding-top:5px}
+.path40 input[type=range]{display:block;width:100%;accent-color:#eabc73;min-height:40px}
+.path40 button{max-width:100%;margin:3px 3px 3px 0;white-space:normal;min-height:44px}
+.path40 .warn40{color:#ffa381}

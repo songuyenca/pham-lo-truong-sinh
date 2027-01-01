@@ -8,7 +8,12 @@ function levelHelp(){if(S.l>=22)return '<h3>'+realm()+'</h3>'+skyStatus()+'<p>V�
   if(S.l==21)s=t(enough34(),`Săn tại vùng Nguyên Anh trong Sơn hà (${S.c.core+(S.stock34?.cores[3]||0)}/8).`)+t(has('Cửu Khúc Linh Sâm',1500),'Thúc Linh Sâm đủ 1500 năm.');
   h+=(pill?'':s)+t(pill,`Luyện ${REC[m[0]][0]} ở Lò đan.`)+t(S.hp>=hpMax()*.9,'Máu từ 90% (bế quan để hồi).')+t(S.tox<=30,`Đan độc từ 30 trở xuống (đang ${S.tox}).`)}
  return h+`<p>${S.l<TOP&&S.x>=need()&&!unready()?'👉':'Sau đó'} bấm <b>Đột phá</b> ở Động phủ. Tỉ lệ hiện tại: ${chance()}%.</p>`}
-const GUIDE=`<h3>Thiên Hạ Đại Thế · v39</h3>
+const GUIDE=`<h3>Nhân mạch và tu luyện · v40</h3>
+<p>Trong Nhân mạch, về quê rồi mở thư nhà sau một năm. Kết giao, tặng lễ hoặc trả lời thư để tăng giao tình. Từ 1 điểm có thể bái sư hoặc thu đồ theo tu vi, đủ 3 điểm có thể kết đạo lữ. Luận đạo với người thân thiết tăng cảm ngộ. Hãy hòa giải ân oán để tránh bị tranh giá. Tiên Lộ ghi lại các cuộc gặp gần đây.</p>
+<p>Mở Tu luyện · Auto, chọn 6–120 tháng để tích tu vi, điều tức hoặc cảm ngộ. Kiểm tra thọ nguyên và sự kiện sẽ lỡ trước khi bế quan. Lịch luyện mất 3 tháng mỗi trận. Mỗi 10 cảm ngộ cộng 1 điểm phần trăm khi phá đại cảnh giới đủ điều kiện, tối đa 6 điểm, vẫn cần đan và chịu trần.</p>
+<p>Auto theo mục tiêu chạy tối đa 10 kỳ, tự dừng khi gặp nguy hiểm. Mặc định dừng trước hạn biến cố thiên hạ. Có thể tắt riêng điều kiện này. Auto tu luyện thông thường vẫn theo chính tuyến.</p>
+<p>Thiên Đạo Bảng → Kỷ lục ghi 10 tài khoản trẻ nhất ở từng đại cảnh giới. Mỗi tài khoản chỉ lấy thành tích tốt nhất tại mỗi mốc.</p>
+<h3>Thiên Hạ Đại Thế · v39</h3>
 <p>Mở từ Bản đồ hoặc Chỉ dẫn · Sổ tay. Lịch riêng từng nhân vật có 6 biến cố luân phiên. Xem 3 kỳ sắp tới trước khi bế quan. Hạn tính theo thời gian trong game, kể cả Auto. Mở xem vẫn chạy Auto, chọn bên sẽ dừng.</p>
 <p>Viện trợ tốn 15 thạch để nhận vật phẩm hoặc lợi ích ghi trên thẻ. Làm việc cho bên kia để nhận thạch. Mỗi kỳ chỉ chọn một lần. Danh vọng tăng 1, tối đa 5 mỗi nhóm. Có sẵn 3 điểm sẽ nhận thêm một phù khi viện trợ. Bỏ qua không mất gì, hai bên tự định thắng thua. Tu sĩ cảnh giới cao có lợi thế.</p>
 <p>Phong vân lục lưu 8 kết quả gần nhất. Bên thắng cộng 18 thế lực trong thời gian đó và người thắng được cộng 15 điểm tiến độ tu luyện, tối đa 99%. Mở từng thế lực để xem 108 tu sĩ đổi thế hệ, nhập môn và gặp biến cố. 12 đối thủ quen thuộc vẫn ở Tu Tiên Bảng. Tiên Lộ kể lại tối đa 8 lần bạn tham gia gần nhất.</p>
@@ -24,7 +29,7 @@ const GUIDE=`<h3>Thiên Hạ Đại Thế · v39</h3>
 <h3>Hướng dẫn từ A đến Z</h3>
 <p><b>Mục tiêu.</b> Hoàn thành 13 chương Nhân Giới, rồi chọn Vượt giới ở Bản đồ. 42 chặng Linh Giới dẫn đến chương 2446. Chỉ số, chi phí, cơ chế lựa chọn và trận đấu là quy ước của game.</p>
 <p><b>Màn hình.</b> Bản đồ để chọn nơi đến (ổ khóa là chưa đủ cảnh giới), thẻ nhân vật ghi tu vi, máu, tuổi, đan độc, linh thạch, bên dưới là nhiệm vụ và nhật ký.</p>
-<p><b>1. Tạo nhân vật · v39.2.</b> Chọn Đổi nhân vật, nhập tên mới rồi bấm Vào game. Mỗi nhân vật mới có 5 lượt trắc riêng, gồm lần đầu và 4 lần trắc lại. Quay lại đúng tên để tiếp tục. Nếu chưa nhập đạo, lượt hồi đủ sau 24 giờ từ lần trắc đầu của nhân vật đó. Bấm Nhập đạo để chốt kết quả gần nhất. Nhân vật đã nhập đạo không thể trắc lại.</p>
+<p><b>1. Tạo nhân vật · v40.</b> Chọn Đổi nhân vật, nhập tên mới rồi bấm Vào game. Mỗi nhân vật mới có 5 lượt trắc riêng, gồm lần đầu và 4 lần trắc lại. Quay lại đúng tên để tiếp tục. Nếu chưa nhập đạo, lượt hồi đủ sau 24 giờ từ lần trắc đầu của nhân vật đó. Bấm Nhập đạo để chốt kết quả gần nhất. Nhân vật đã nhập đạo không thể trắc lại.</p>
 <p><b>2. Năm đầu tiên.</b> Vào Động phủ, bế quan một lần, gieo linh thảo, nhỏ lục dịch một lần (đủ 100 năm), luyện Tụ Khí Đan. Về bản đồ lĩnh thưởng nhiệm vụ.</p>
 <p><b>3. Tu vi và đột phá.</b> Đầy thanh tu vi thì bấm Đột phá. Đan độc làm giảm tỉ lệ thành công, bế quan hoặc dùng Thanh Linh Tán để giải.</p>
 <p><b>V34.3 · Đọc ý đồ.</b> Thủ để chặn Phá giáp, Hút máu và Phản đòn. Tấn công khi địch tụ lực rồi thủ lúc Thiên chấn. Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim. Mỗi chiêu nghỉ ba lượt.</p>

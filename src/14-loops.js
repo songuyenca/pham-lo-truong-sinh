@@ -86,6 +86,7 @@ function reply343(accept){
   result=(accept?'Mua ':'Nhường ')+IT[k][0]
  }
  o.bond=Math.max(-3,Math.min(3,(o.bond||0)+delta))
+ life40.remember(S.npc.indexOf(o),delta>0?2:3)
  S.mailAt=S.m+96;S.mailCount=(S.mailCount||0)+1
  if(o.bond>0)S.returnGift={i:S.npc.indexOf(o),at:S.m+48}
  note(o,result);log(o.name+' · '+result+' · Giao tình '+o.bond)

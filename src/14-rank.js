@@ -35,30 +35,43 @@ const rank352=(()=>{
   sendYoung(a)
  }
  function showYoung(a,box){
-  $('hint352').textContent='Top 3 trẻ nhất khi đột phá · Mỗi tài khoản một hạng ở mỗi mốc'
+  $('hint352').textContent='Top 10 trẻ nhất khi đột phá · Mỗi tài khoản một hạng ở mỗi mốc'
   $('foot352').textContent='* Đạo ký cũ chỉ có năm tuổi, xếp sau mốc biết rõ tháng trong cùng năm. Đồng tuổi đến tháng thì phân thứ tự theo mã tài khoản.'
   if(!a||!a.connected||a.ageError){
    $('hint352').textContent=!a?'Đăng nhập trên bản online để xem kỷ lục.':a.ageError?'Chưa đọc được kỷ lục. Kiểm tra mạng và Rules v35.4.':'Đang kết nối…'
    box.innerHTML=a?.ageError?'<button onclick="rank352.retry()">Thử lại</button>':''
    return
   }
-  if(!a.readers){
-   a.readers=[]
+  if(!a.readers&&!document.hidden){
+   const readers=a.readers=[],api=a.api
    for(const level of gates354){
-    const q=a.api.query(a.ref('youngest/'+level),a.api.orderByChild('score'),a.api.limitToFirst(3))
-    a.readers.push(a.api.onValue(q,snap=>{
-     if(a!==state)return
-     const rows=[]
-     snap.forEach(n=>{rows.push({...n.val(),mine:n.key===a.uid})})
-     a.medals[level]=rows
-     if(young)render()
-    },()=>failedYoung(a)))
+    // Existing Rules require exactly three rows per query. Use the UID to break score ties.
+    const pages=[]
+    function trim(n){while(pages.length>n)pages.pop().off?.()}
+    function watch(prefix){
+     const last=prefix.at(-1),page={},i=pages.length
+     pages.push(page)
+     const current=()=>a===state&&a.readers===readers&&pages[i]===page
+     const q=api.query(a.ref('youngest/'+level),api.orderByChild('score'),
+      ...(last?[api.startAfter(last.score,last.key)]:[]),api.limitToFirst(3))
+     page.off=api.onValue(q,snap=>{
+      if(!current())return
+      trim(i+1)
+      const rows=prefix.slice()
+      snap.forEach(n=>{if(!rows.some(r=>r.key===n.key))rows.push({...n.val(),key:n.key,mine:n.key===a.uid})})
+      a.medals[level]=rows.slice(0,10)
+      if(young)render()
+      if(rows.length<10&&rows.length===prefix.length+3)watch(rows)
+     },()=>{if(current())failedYoung(a)})
+    }
+    readers.push(()=>trim(0))
+    watch([])
    }
   }
   const top=box.scrollTop
   box.innerHTML=gates354.map((level,k)=>{
    const rows=a.medals[level]
-   const html=['I','II','III'].map((medal,i)=>{
+   const html=Array.from({length:10},(_,i)=>i+1).map((medal,i)=>{
     const v=rows?.[i]
     const name=v?esc(v.name)+(v.mine?' · Bạn':''):rows?'Chưa có':'Đang tải…'
     const age=v?Math.floor(v.score/12)+' tuổi'+(v.yearOnly?'*':v.score%12?' '+v.score%12+' tháng':''):'—'

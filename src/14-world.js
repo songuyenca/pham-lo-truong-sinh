@@ -57,7 +57,7 @@ function resolveFate(){
   if(i%3===2){S.tox=Math.min(100,S.tox+30);result='+30 đan độc'}
  }
  const o=S.npc?.[i]
- if(o&&!o.dead){o.bond=Math.max(-3,Math.min(3,(o.bond||0)+(good?1:-1)));note(o,good?'Gặp lại ân nhân':'Tranh cơ duyên với cố nhân')}
+ if(o&&!o.dead){o.bond=Math.max(-3,Math.min(3,(o.bond||0)+(good?1:-1)));life40.remember(S.npc.indexOf(o),good?4:5);note(o,good?'Gặp lại ân nhân':'Tranh cơ duyên với cố nhân')}
  log('Nhân quả · '+NAMES[i]+' · '+tales[i][good?3:4]+' · '+result+'.');return true
 }
 function regionEvent(){

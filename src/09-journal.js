@@ -42,6 +42,6 @@ function objective(){
 }
 function setAuto(){
  if(F?.elite||S.mind)return
- auto=!auto;view=''
+ life40.reset();auto=!auto;view=''
  if(auto&&S.l>=TOP&&!S.b&&S.q>=Q.length)quest()
 }

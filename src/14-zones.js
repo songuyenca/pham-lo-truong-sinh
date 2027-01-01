@@ -77,6 +77,7 @@ function hunt34(key,h=0){
  log(p.name+' · '+n+' · '+realm(p.l))
 }
 function fieldWin(f){
+ if(!busy&&!S.bot)life40.learn(2)
  const p=lands[f.field],w=wealth34(S),j=p.names.indexOf(f.n),qty=j===4?3:j===3?2:1
  const gold=[15,40,95,160,240,360,530,800][p.g]*qty
  S.stone+=gold;S.ore=(S.ore||0)+qty;S.wins=(S.wins||0)+1

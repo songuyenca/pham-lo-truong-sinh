@@ -9,6 +9,6 @@ function autoWarning(){
  log('Auto tạm dừng · còn '+Math.max(0,Math.ceil(left*12))+' tháng thọ. '+(left<=risk?'Phá quan thất bại có thể hết thọ. ':'')+'Bật lại để chấp nhận rủi ro.')
  return true
 }
-setInterval(()=>{if(auto&&S&&!busy){if(!autoWarning())step();draw()}},4000)
+setInterval(()=>{if(auto&&S&&!busy){if(!autoWarning())life40.tick();draw()}},4000)
 draw()
 cloud35.start()

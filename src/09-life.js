@@ -145,7 +145,7 @@ const life37=(()=>{
    const m=(s.earned?.[i]-16)*12
    if(m>=0&&m<=s.m&&!(i===3&&a.q5))add(m,t)
   })
-  dynasty39.stories(s,add)
+  dynasty39.stories(s,add);life40.stories(s,add)
   const groups=new Map()
   for(const r of rows.sort((x,y)=>x.m-y.m)){
    const year=age(r.m)

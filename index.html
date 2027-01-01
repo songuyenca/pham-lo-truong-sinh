@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 39.2</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 40</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091e23;color:#f2ecd6;font:15px/1.5 system-ui}main{max-width:820px;margin:auto;padding:12px}
 .card{background:#102b30;border:1px solid #365452;border-radius:14px;padding:14px;margin-top:10px}svg{display:block;width:100%;border-radius:14px}
@@ -276,8 +276,14 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 .dyn39 details{border-bottom:1px solid #46615d;padding:9px 0}
 .dyn39 section button{max-width:100%;white-space:normal}
 .dyn39 summary{min-height:44px;cursor:pointer}
+.path40{overflow-wrap:anywhere;line-height:1.55}
+.path40 section,.path40 details{padding:12px;margin:10px 0;border:1px solid #87bca24a;border-radius:12px;background:#42797717}
+.path40 summary{cursor:pointer;min-height:34px;padding-top:5px}
+.path40 input[type=range]{display:block;width:100%;accent-color:#eabc73;min-height:40px}
+.path40 button{max-width:100%;margin:3px 3px 3px 0;white-space:normal;min-height:44px}
+.path40 .warn40{color:#ffa381}
 </style>
-<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.39.2</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
+<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.40</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
 <div id="bar352"><button onclick="rank352.open(0)">♛　Thiên Đạo Bảng　<span id="place352"></span></button><button onclick="rank352.open(1)" id="count352">● Online</button><button id="road37" hidden onclick="life37.open()" aria-haspopup="dialog"></button></div>
 <dialog id="book37" aria-labelledby="title37"><header><h2 id="title37"></h2><button aria-label="Đóng Tiên Lộ" onclick="this.closest('dialog').close()">✕</button></header><article id="story37" tabindex="0"></article></dialog>
 <dialog id="board352" aria-labelledby="heading352"><div class="spread"><h2 id="heading352">Thiên Đạo Bảng</h2><button aria-label="Đóng bảng" onclick="this.closest('dialog').close()">✕</button></div><div class="tabs352"><button id="all352" onclick="rank352.open(0)">Xếp hạng</button><button id="live352" onclick="rank352.open(1)">Online</button><button id="young354" onclick="rank352.open(2)">Kỷ lục</button></div><small id="hint352"></small><div id="list352"></div><small id="foot352"></small></dialog>
@@ -615,6 +621,7 @@ function unpackGame(raw,bot=false){
    }else if(Number.isInteger(a.event)&&EV[a.event])t.enc={area:a.area,event:a.event}
   }
   for(const k of gates354){const m=o.ages354?.[k];if(k<=t.l&&Number.isSafeInteger(m)&&m>=192&&m<=192+t.m)(t.ages354??={})[k]=m}
+  if(!bot&&o.path40) t.path40=life40.read(o.path40,t.m)
   if(!bot&&o.world39){const w=dynasty39.read(t,o.world39);if(w)t.world39=w}
   if(!bot&&destiny38.valid(o.seed38))t.seed38=o.seed38
   if(!bot&&o.life37)t.life37=life37.clean({...t,life37:o.life37})
@@ -643,7 +650,7 @@ async function restoreGame(input){
 
 ;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';book34=-1;S=DB[name];migrateLeg(S.sky,!!S.enc?.fight?.sky);who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
+function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';book34=-1;S=DB[name];if(S.path40)S.path40=life40.read(S.path40,S.m);migrateLeg(S.sky,!!S.enc?.fight?.sky);who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
 function login(){const t=$('who').value.trim();if(!t||['__proto__','constructor','prototype'].includes(t)||t.length>20)return alert('Hãy nhập tên nhân vật hợp lệ từ 1 đến 20 ký tự.');if(Object.prototype.hasOwnProperty.call(DB,t))enter(t);else{who=t;originPick36=1;resumeRoll()}}
 function logout(){auto=0;view='';save();if(cloud35.active)cloud35.flush();S=null;who='';roll=null;F=E=null;tab='map'}
 function remove(i){const k=Object.keys(DB)[i];if(cloud35.active)return cloud35.remove(k);if(confirm('Xóa vĩnh viễn nhân vật '+k+'?')){delete DB[k];store()}}
@@ -881,7 +888,8 @@ function choose(j){const result=EV[E][1][j][1]();life37.choice(E,j,result);log(r
 
 ;
 /* TU LUYỆN, DƯỢC VIÊN, ĐAN */
-function sit(){S.c.sit++;S.training=(S.training||0)+6*boost();S.x=Math.min(need(),S.x+50*originEffect36('sit')*(1+destiny38.bonus('sit')/100)*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
+const sitGain40=()=>50*originEffect36('sit')*(1+destiny38.bonus('sit')/100)*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)
+function sit(){S.c.sit++;S.training=(S.training||0)+6*boost();S.x=Math.min(need(),S.x+sitGain40()*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
 const MAJ={12:['tc',35],15:['ht',30],18:['ka',25],21:['htd',20]};
 const unready=()=>S.l>=22&&!skyGate()?'Theo chính tuyến tại Bản đồ':S.l===24&&missingRoots().length?'Chưa hợp nhất ngũ hành':S.l<22&&!MAJ[S.l]?'':S.hp<hpMax()*.9?'Máu phải từ 90%':S.tox>30?'Đan độc phải từ 30 trở xuống':'';
 function odds33(){
@@ -891,8 +899,8 @@ function odds33(){
  if(m&&!S.i[m[0]])return [1,'Thiếu '+REC[m[0]][0]+' · không dùng hay cộng trợ lực']
  const base=sky?(skyMajor()?58:85):m[1],talent=S.r*3,other=sky?Math.min(10,S.sky.ward):insight()+inherited()
  const streak=Math.min(8,S.fail||0),cost=Math.min(6,Math.ceil(S.tox*.3)),cap=sky?96:90
- const value=streak===8?100:Math.min(cap,base+talent+other+destiny38.bonus('gate')+streak*7-cost)
- return [value,base+' gốc + '+talent+' căn + '+other+(sky?' hộ ấn':' ngộ tính & truyền thừa')+(destiny38.bonus('gate')?' + '+destiny38.bonus('gate')+' mệnh cách & thiên phú':'')+' + '+streak*7+' tích lũy − '+cost+' độc · trần '+cap+'%. '+streak+'/8 lần trượt có chuẩn bị. Đủ 8 lần, lượt đủ điều kiện kế tiếp đạt 100%']
+ const value=streak===8?100:Math.min(cap,base+talent+other+life40.bonus()+destiny38.bonus('gate')+streak*7-cost)
+ return [value,base+' gốc + '+talent+' căn + '+other+(sky?' hộ ấn':' ngộ tính & truyền thừa')+(life40.bonus()?' + '+life40.bonus()+' cảm ngộ':'')+(destiny38.bonus('gate')?' + '+destiny38.bonus('gate')+' mệnh cách & thiên phú':'')+' + '+streak*7+' tích lũy − '+cost+' độc · trần '+cap+'%. '+streak+'/8 lần trượt có chuẩn bị. Đủ 8 lần, lượt đủ điều kiện kế tiếp đạt 100%']
 }
 const chance=()=>odds33()[0]
 function rateText(){const [v,why]=odds33();return '<p class="lore">'+why+' → <b>'+v+'%</b></p>'}
@@ -957,7 +965,7 @@ function uproot(j){
 }
 function retreat(){
  if(S.x>=need()||S.l>=TOP||auto)return
- const n=Math.min(6,Math.ceil((need()-S.x)/(50*originEffect36('sit')*(1+destiny38.bonus('sit')/100)*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14))))
+ const n=Math.min(6,Math.ceil((need()-S.x)/(sitGain40())))
  if(16+(S.m+n*6)/12>=life())return log('Không đủ thọ nguyên để bế quan dài.')
  let i=0;while(i<n&&S&&S.x<need()){sit();i++}
  if(S)log('Xuất quan sau '+(i*6)+' tháng. Tu vi '+Math.floor(S.x)+' / '+need()+'.')
@@ -1323,7 +1331,7 @@ function oven(){
 }
 function house(){
  const m=MAJ[S.l]
- return '<div class="spread"><h3>Động phủ</h3><small>Đan độc '+S.tox+' / 100</small></div><div class="actions">'+btn('Bế quan 6 tháng','sit()')+btn('Bế quan tới đầy · ≤3 năm','retreat()',S.l>=TOP||S.x>=need())+btn('Uống Tụ Khí ×'+S.i.tk,'eat()',!usable('tk'))+btn(S.l>=TOP?'Đã viên mãn':'Đột phá '+chance()+'%','safeUp()',S.x<need()||S.l>=TOP||!!unready(),'g')+'</div><small>Bế quan nửa năm hồi đầy máu, giảm 5 đan độc. Thất bại mất '+(S.l>=22?'10 năm, +15 độc':m?penalty()+' năm, +25 độc':'2 năm')+'. </small>'+(S.l>=22?'<div>'+nav('Linh Giới · '+skyStatus(),'map')+'</div>':'')+(m?'<div class="intent">'+'Có thể thử tối đa '+Math.max(0,Math.ceil((life()-16-S.m/12)/penalty()))+' lần nếu chỉ tính phạt thọ, gồm lượt cuối có thể hết thọ. <br>'+REC[m[0]][0]+' ×'+S.i[m[0]]+' · '+(unready()||(S.i[m[0]]?'Tự dùng 1 viên khi phá quan.':'Thiếu đan, chỉ 1% thành công.'))+'</div>':'')+rateText()+workbench343()
+ return '<div class="spread"><h3>Động phủ</h3><small>Đan độc '+S.tox+' / 100</small></div><div class="actions">'+btn('Bế quan · Lịch luyện',toggle('train40'))+btn('Bế quan 6 tháng','sit()')+btn('Bế quan tới đầy · ≤3 năm','retreat()',S.l>=TOP||S.x>=need())+btn('Uống Tụ Khí ×'+S.i.tk,'eat()',!usable('tk'))+btn(S.l>=TOP?'Đã viên mãn':'Đột phá '+chance()+'%','safeUp()',S.x<need()||S.l>=TOP||!!unready(),'g')+'</div><small>Bế quan nửa năm hồi đầy máu, giảm 5 đan độc. Thất bại mất '+(S.l>=22?'10 năm, +15 độc':m?penalty()+' năm, +25 độc':'2 năm')+'. </small>'+(S.l>=22?'<div>'+nav('Linh Giới · '+skyStatus(),'map')+'</div>':'')+(m?'<div class="intent">'+'Có thể thử tối đa '+Math.max(0,Math.ceil((life()-16-S.m/12)/penalty()))+' lần nếu chỉ tính phạt thọ, gồm lượt cuối có thể hết thọ. <br>'+REC[m[0]][0]+' ×'+S.i[m[0]]+' · '+(unready()||(S.i[m[0]]?'Tự dùng 1 viên khi phá quan.':'Thiếu đan, chỉ 1% thành công.'))+'</div>':'')+rateText()+workbench343()
 }
 function workbench343(){
  if(!globalThis.matchMedia?.('(max-width:800px)').matches)return farm()+oven()
@@ -1423,7 +1431,7 @@ function objective(){
 }
 function setAuto(){
  if(F?.elite||S.mind)return
- auto=!auto;view=''
+ life40.reset();auto=!auto;view=''
  if(auto&&S.l>=TOP&&!S.b&&S.q>=Q.length)quest()
 }
 
@@ -1575,7 +1583,7 @@ const life37=(()=>{
    const m=(s.earned?.[i]-16)*12
    if(m>=0&&m<=s.m&&!(i===3&&a.q5))add(m,t)
   })
-  dynasty39.stories(s,add)
+  dynasty39.stories(s,add);life40.stories(s,add)
   const groups=new Map()
   for(const r of rows.sort((x,y)=>x.m-y.m)){
    const year=age(r.m)
@@ -1638,10 +1646,10 @@ function draw(){
  if(S.mind)content=mindUI()
  else if(F)content=fightUI()
  else if(E!=null)content='<section class="paper"><small>CƠ DUYÊN · '+here+'</small><h3>'+EV[E][0]+'</h3>'+EV[E][1].map((c,j)=>btn(c[0],'choose('+j+')',j===0&&[!S.i.tk,false,S.lu<1,S.stone<30||S.favor,false][E])).join('')+'</section>'
- else if(view)content='<section class="paper">'+btn('Đóng ×',"view=''",0,'sub close')+({atlas:atlas34,world39:dynasty39.panel,way:wayPanel,help:()=>GUIDE,now:handbook,top:board,journal:journalUI,trail:trailUI,bag:bag}[view]||levelHelp)()+'</section>'
+ else if(view)content='<section class="paper">'+btn('Đóng ×',"view=''",0,'sub close')+({atlas:atlas34,social40:life40.social,train40:life40.train,world39:dynasty39.panel,way:wayPanel,help:()=>GUIDE,now:handbook,top:board,journal:journalUI,trail:trailUI,bag:bag}[view]||levelHelp)()+'</section>'
  else content='<section class="paper">'+(tab==='map'?(S.sky?'':'<small>NHÂN GIỚI · '+Math.min(Q.length,S.q+1)+' / '+Q.length+'</small>')+journey()+recommend34()+'<hr><h3>Đường cũ · Nhân Giới</h3>'+['son','cam','hai','hu'].map(k=>btn(PLACE[k][0]+(S.l<PLACE[k][3]?' · '+realm(PLACE[k][3]):''),"home('"+k+"')",S.l<PLACE[k][3])).join('')+'<hr>'+btn('Tàn đồ · '+TRAIL[part()][1]+' →',toggle('trail'),0,'selected'):(tab==='dong'?house():tab==='cho'?market():expedition()))+'</section>'
  side.innerHTML='<div class="sideinfo"><span>'+here+'</span><span>'+PATHS[stance()][0]+'　·　'+marks()+' ấn</span></div><div class="desklog">'+historyUI()+'</div>'
- const tools=(lock?switchAuto:'')+(lock?'':btn(S.way?WAYS[S.way][0]:'Chọn đạo',toggle('way'))+btn('Chỉ dẫn · Sổ tay',toggle('now'))+btn('Đạo ký '+Object.keys(S.earned).length+'/'+JOURNAL.length,toggle('journal'))+btn('Thiên Hạ Đại Thế',toggle('world39'))+btn('Tu Tiên Bảng',toggle('top'))+btn('Hướng dẫn',toggle('help')))
+ const tools=(lock?switchAuto:'')+(lock?'':btn(S.way?WAYS[S.way][0]:'Chọn đạo',toggle('way'))+btn('Chỉ dẫn · Sổ tay',toggle('now'))+btn('Đạo ký '+Object.keys(S.earned).length+'/'+JOURNAL.length,toggle('journal'))+btn('Nhân mạch',toggle('social40'))+btn('Tu luyện · Auto',toggle('train40'))+btn('Thiên Hạ Đại Thế',toggle('world39'))+btn('Tu Tiên Bảng',toggle('top'))+btn('Hướng dẫn',toggle('help')))
  a.innerHTML=mainNav+hud()+'<div class="notice" role="status">'+(lock?'':switchAuto)+esc(S.log[0]||'')+'</div>'+(!lock&&!view&&tab==='map'&&S.l<TOP?'<button class="news39" onclick="view=\'world39\';draw()"><b>Thiên Hạ Đại Thế</b> · '+dynasty39.hint()+' ›</button>':'')+(auto?'<div class="running">'+(lock?btn('Dừng Auto','auto=0',0,'g'):'')+' Mỗi 4 giây một thao tác. Xem bảng vẫn chạy. Hành động thủ công sẽ dừng Auto.</div>':'')+(lock?'':ascension()+objective())+letter343()+content+(lock?'':firstTip())+'<div class="tools">'+tools+'</div><div class="automation"><label><input type="checkbox" onchange="S.pauseMajor=this.checked;save()" '+(S.pauseMajor?'checked':'')+'> Auto dừng trước khi phá đại cảnh giới</label></div><details class="moblog" data-panel="story343"><summary>Nhật ký hành trình</summary>'+historyUI()+'</details>'+cloud35.controls()+'<footer>'+btn('Xuất bản lưu','backupGame()')+btn(cloud35.active?'Đổi nhân vật':'Đăng xuất','logout()')+(cloud35.active?'<button onclick="cloud35.leave()">Đăng xuất tài khoản</button>':'')+'</footer>'
  for(const [j,el] of [...(a.querySelectorAll?.('details')||[])].entries())if(openPanels.has(keyFor(el,j)))el.open=true
  if(globalThis.matchMedia?.('(max-width:800px)').matches){
@@ -1835,6 +1843,7 @@ function parley(i,kind){
   note(o,won?'Thua bạn ở mạch khoáng':'Đoạt mạch khoáng trước bạn')
   log((won?'Bạn':o.name)+' đoạt 3 linh khoáng và 1 nội đan. Giao tình −1.')
  }
+ life40.remember(i,kind==='share'?0:1)
  S.visitAt=S.m+60
 }
 const duelOdds=o=>Math.max(10,Math.min(90,50+(S.l-o.l)*7+Math.min(8,S.i.phu)-Math.min(8,o.i.phu)))
@@ -1926,7 +1935,7 @@ function mindUI(){
 for(const [k,v] of Object.entries({rend:'break',mirror:'normal',drain:'venom',charge:'open',crush:'heavy'}))EXTRA['move-'+k]=EXTRA['move-'+v]
 
 ;
-// v39.2. Authentication belongs to Firebase. Guest saves stay in pltsv29.
+// v40. Authentication belongs to Firebase. Guest saves stay in pltsv29.
 // v35.4 stored one JSON string. Encode each top-level field independently
 // so Firestore can patch a single field even if it contains nested arrays.
 const cloud35=(()=>{
@@ -2296,14 +2305,14 @@ const cloud35=(()=>{
  }
  function screen(){
   const note='<p role="status" id="cloudNote">'+esc(message)+'</p>'
-  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=39.2">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
+  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=40">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
   if(mode==='failed'||mode==='loading')return '<section class="card access35"><h2>'+(mode==='failed'?'Chưa tải được tài khoản':user?'Đang tải nhân vật…':'Đang kết nối Firebase…')+'</h2>'+note+'<button onclick="cloud35.start()">Thử lại</button>'+(user?'<button onclick="cloud35.leave()">Đăng xuất</button>':'')+'<button onclick="cloud35.guest()">Chơi trên máy</button></section>'
   if(mode==='account'){
    if(account.working)return '<div class="card">Đang cập nhật nhân vật…</div>'
    return '<section class="card access35"><small>TÀI KHOẢN · FIREBASE</small><h2>'+esc(user.email||user.displayName||'Đạo hữu')+'</h2>'+controls()+'<button onclick="cloud35.reload()">Tải lại từ máy chủ</button><button onclick="cloud35.leave()">Đăng xuất tài khoản</button>'+(Object.keys(guestDB).length?'<p>Có '+Object.keys(guestDB).length+' nhân vật lưu riêng trên trình duyệt này.</p><button class="g" onclick="cloud35.migrate()">Sao chép nhân vật lên Firebase</button>':'')+'</section>'+loginView()
   }
   return `<section class="card access35">
-   <small>PHÀM LỘ TRƯỜNG SINH　·　V39.2</small>
+   <small>PHÀM LỘ TRƯỜNG SINH　·　V40</small>
    <h2>Đăng nhập</h2>
    <p>Tiếp tục tu luyện trên điện thoại và máy tính.</p>
    <button class="google35" onclick="cloud35.sign('google')">Đăng nhập bằng Google</button>
@@ -2347,7 +2356,7 @@ function guardStorm(){
 }
 function handbook(){
  const s=S.sky,r=skyRow(),m=MAJ[S.l]
- const info='<h2>Sổ tay tu luyện</h2><div class="news39"><b>Thiên Hạ Đại Thế</b> · '+dynasty39.hint()+'<br><small>Thời gian bế quan, lịch luyện và Auto đều tính vào hạn. Chọn một bên hoặc để các tu sĩ tự tranh cơ duyên.</small><br>'+btn('Xem đại thế',toggle('world39'))+'</div><b>'+realm()+'</b> · '+(s?'Phần II '+Math.min(42,s.i+1)+'/42 · '+skyStatus():'Nhân Giới '+Math.min(13,S.q+1)+'/13 · '+(Q[S.q]?.[0]||'Đã hoàn thành'))+'<p>'+(Q[S.q]?.[1]||'')+'</p>'
+ const info='<h2>Sổ tay tu luyện</h2><p>Thăm nhà để nhận đan, kết giao để luận đạo. Mỗi 10 cảm ngộ tăng 1 điểm % phá đại cảnh giới khi đủ điều kiện. Xem hạn biến cố trước khi chọn kỳ tu luyện.</p>'+btn('Nhân mạch',toggle('social40'))+btn('Tu luyện · Auto',toggle('train40'))+'<div class="news39"><b>Thiên Hạ Đại Thế</b> · '+dynasty39.hint()+'<br><small>Thời gian bế quan, lịch luyện và Auto đều tính vào hạn. Chọn một bên hoặc để các tu sĩ tự tranh cơ duyên.</small><br>'+btn('Xem đại thế',toggle('world39'))+'</div><b>'+realm()+'</b> · '+(s?'Phần II '+Math.min(42,s.i+1)+'/42 · '+skyStatus():'Nhân Giới '+Math.min(13,S.q+1)+'/13 · '+(Q[S.q]?.[0]||'Đã hoàn thành'))+'<p>'+(Q[S.q]?.[1]||'')+'</p>'
  if(!s)return info+levelHelp()+(m?rateText():'')+fateLedger()
  if(!r)return info+epilogue(s)+fateLedger()
  const next=SKY.slice(s.i).find(x=>x[5]==='gate'),[x,y,z]=kitNeeds()
@@ -2874,7 +2883,12 @@ function levelHelp(){if(S.l>=22)return '<h3>'+realm()+'</h3>'+skyStatus()+'<p>V�
   if(S.l==21)s=t(enough34(),`Săn tại vùng Nguyên Anh trong Sơn hà (${S.c.core+(S.stock34?.cores[3]||0)}/8).`)+t(has('Cửu Khúc Linh Sâm',1500),'Thúc Linh Sâm đủ 1500 năm.');
   h+=(pill?'':s)+t(pill,`Luyện ${REC[m[0]][0]} ở Lò đan.`)+t(S.hp>=hpMax()*.9,'Máu từ 90% (bế quan để hồi).')+t(S.tox<=30,`Đan độc từ 30 trở xuống (đang ${S.tox}).`)}
  return h+`<p>${S.l<TOP&&S.x>=need()&&!unready()?'👉':'Sau đó'} bấm <b>Đột phá</b> ở Động phủ. Tỉ lệ hiện tại: ${chance()}%.</p>`}
-const GUIDE=`<h3>Thiên Hạ Đại Thế · v39</h3>
+const GUIDE=`<h3>Nhân mạch và tu luyện · v40</h3>
+<p>Trong Nhân mạch, về quê rồi mở thư nhà sau một năm. Kết giao, tặng lễ hoặc trả lời thư để tăng giao tình. Từ 1 điểm có thể bái sư hoặc thu đồ theo tu vi, đủ 3 điểm có thể kết đạo lữ. Luận đạo với người thân thiết tăng cảm ngộ. Hãy hòa giải ân oán để tránh bị tranh giá. Tiên Lộ ghi lại các cuộc gặp gần đây.</p>
+<p>Mở Tu luyện · Auto, chọn 6–120 tháng để tích tu vi, điều tức hoặc cảm ngộ. Kiểm tra thọ nguyên và sự kiện sẽ lỡ trước khi bế quan. Lịch luyện mất 3 tháng mỗi trận. Mỗi 10 cảm ngộ cộng 1 điểm phần trăm khi phá đại cảnh giới đủ điều kiện, tối đa 6 điểm, vẫn cần đan và chịu trần.</p>
+<p>Auto theo mục tiêu chạy tối đa 10 kỳ, tự dừng khi gặp nguy hiểm. Mặc định dừng trước hạn biến cố thiên hạ. Có thể tắt riêng điều kiện này. Auto tu luyện thông thường vẫn theo chính tuyến.</p>
+<p>Thiên Đạo Bảng → Kỷ lục ghi 10 tài khoản trẻ nhất ở từng đại cảnh giới. Mỗi tài khoản chỉ lấy thành tích tốt nhất tại mỗi mốc.</p>
+<h3>Thiên Hạ Đại Thế · v39</h3>
 <p>Mở từ Bản đồ hoặc Chỉ dẫn · Sổ tay. Lịch riêng từng nhân vật có 6 biến cố luân phiên. Xem 3 kỳ sắp tới trước khi bế quan. Hạn tính theo thời gian trong game, kể cả Auto. Mở xem vẫn chạy Auto, chọn bên sẽ dừng.</p>
 <p>Viện trợ tốn 15 thạch để nhận vật phẩm hoặc lợi ích ghi trên thẻ. Làm việc cho bên kia để nhận thạch. Mỗi kỳ chỉ chọn một lần. Danh vọng tăng 1, tối đa 5 mỗi nhóm. Có sẵn 3 điểm sẽ nhận thêm một phù khi viện trợ. Bỏ qua không mất gì, hai bên tự định thắng thua. Tu sĩ cảnh giới cao có lợi thế.</p>
 <p>Phong vân lục lưu 8 kết quả gần nhất. Bên thắng cộng 18 thế lực trong thời gian đó và người thắng được cộng 15 điểm tiến độ tu luyện, tối đa 99%. Mở từng thế lực để xem 108 tu sĩ đổi thế hệ, nhập môn và gặp biến cố. 12 đối thủ quen thuộc vẫn ở Tu Tiên Bảng. Tiên Lộ kể lại tối đa 8 lần bạn tham gia gần nhất.</p>
@@ -2890,7 +2904,7 @@ const GUIDE=`<h3>Thiên Hạ Đại Thế · v39</h3>
 <h3>Hướng dẫn từ A đến Z</h3>
 <p><b>Mục tiêu.</b> Hoàn thành 13 chương Nhân Giới, rồi chọn Vượt giới ở Bản đồ. 42 chặng Linh Giới dẫn đến chương 2446. Chỉ số, chi phí, cơ chế lựa chọn và trận đấu là quy ước của game.</p>
 <p><b>Màn hình.</b> Bản đồ để chọn nơi đến (ổ khóa là chưa đủ cảnh giới), thẻ nhân vật ghi tu vi, máu, tuổi, đan độc, linh thạch, bên dưới là nhiệm vụ và nhật ký.</p>
-<p><b>1. Tạo nhân vật · v39.2.</b> Chọn Đổi nhân vật, nhập tên mới rồi bấm Vào game. Mỗi nhân vật mới có 5 lượt trắc riêng, gồm lần đầu và 4 lần trắc lại. Quay lại đúng tên để tiếp tục. Nếu chưa nhập đạo, lượt hồi đủ sau 24 giờ từ lần trắc đầu của nhân vật đó. Bấm Nhập đạo để chốt kết quả gần nhất. Nhân vật đã nhập đạo không thể trắc lại.</p>
+<p><b>1. Tạo nhân vật · v40.</b> Chọn Đổi nhân vật, nhập tên mới rồi bấm Vào game. Mỗi nhân vật mới có 5 lượt trắc riêng, gồm lần đầu và 4 lần trắc lại. Quay lại đúng tên để tiếp tục. Nếu chưa nhập đạo, lượt hồi đủ sau 24 giờ từ lần trắc đầu của nhân vật đó. Bấm Nhập đạo để chốt kết quả gần nhất. Nhân vật đã nhập đạo không thể trắc lại.</p>
 <p><b>2. Năm đầu tiên.</b> Vào Động phủ, bế quan một lần, gieo linh thảo, nhỏ lục dịch một lần (đủ 100 năm), luyện Tụ Khí Đan. Về bản đồ lĩnh thưởng nhiệm vụ.</p>
 <p><b>3. Tu vi và đột phá.</b> Đầy thanh tu vi thì bấm Đột phá. Đan độc làm giảm tỉ lệ thành công, bế quan hoặc dùng Thanh Linh Tán để giải.</p>
 <p><b>V34.3 · Đọc ý đồ.</b> Thủ để chặn Phá giáp, Hút máu và Phản đòn. Tấn công khi địch tụ lực rồi thủ lúc Thiên chấn. Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim. Mỗi chiêu nghỉ ba lượt.</p>
@@ -3038,6 +3052,7 @@ function reply343(accept){
   result=(accept?'Mua ':'Nhường ')+IT[k][0]
  }
  o.bond=Math.max(-3,Math.min(3,(o.bond||0)+delta))
+ life40.remember(S.npc.indexOf(o),delta>0?2:3)
  S.mailAt=S.m+96;S.mailCount=(S.mailCount||0)+1
  if(o.bond>0)S.returnGift={i:S.npc.indexOf(o),at:S.m+48}
  note(o,result);log(o.name+' · '+result+' · Giao tình '+o.bond)
@@ -3090,30 +3105,43 @@ const rank352=(()=>{
   sendYoung(a)
  }
  function showYoung(a,box){
-  $('hint352').textContent='Top 3 trẻ nhất khi đột phá · Mỗi tài khoản một hạng ở mỗi mốc'
+  $('hint352').textContent='Top 10 trẻ nhất khi đột phá · Mỗi tài khoản một hạng ở mỗi mốc'
   $('foot352').textContent='* Đạo ký cũ chỉ có năm tuổi, xếp sau mốc biết rõ tháng trong cùng năm. Đồng tuổi đến tháng thì phân thứ tự theo mã tài khoản.'
   if(!a||!a.connected||a.ageError){
    $('hint352').textContent=!a?'Đăng nhập trên bản online để xem kỷ lục.':a.ageError?'Chưa đọc được kỷ lục. Kiểm tra mạng và Rules v35.4.':'Đang kết nối…'
    box.innerHTML=a?.ageError?'<button onclick="rank352.retry()">Thử lại</button>':''
    return
   }
-  if(!a.readers){
-   a.readers=[]
+  if(!a.readers&&!document.hidden){
+   const readers=a.readers=[],api=a.api
    for(const level of gates354){
-    const q=a.api.query(a.ref('youngest/'+level),a.api.orderByChild('score'),a.api.limitToFirst(3))
-    a.readers.push(a.api.onValue(q,snap=>{
-     if(a!==state)return
-     const rows=[]
-     snap.forEach(n=>{rows.push({...n.val(),mine:n.key===a.uid})})
-     a.medals[level]=rows
-     if(young)render()
-    },()=>failedYoung(a)))
+    // Existing Rules require exactly three rows per query. Use the UID to break score ties.
+    const pages=[]
+    function trim(n){while(pages.length>n)pages.pop().off?.()}
+    function watch(prefix){
+     const last=prefix.at(-1),page={},i=pages.length
+     pages.push(page)
+     const current=()=>a===state&&a.readers===readers&&pages[i]===page
+     const q=api.query(a.ref('youngest/'+level),api.orderByChild('score'),
+      ...(last?[api.startAfter(last.score,last.key)]:[]),api.limitToFirst(3))
+     page.off=api.onValue(q,snap=>{
+      if(!current())return
+      trim(i+1)
+      const rows=prefix.slice()
+      snap.forEach(n=>{if(!rows.some(r=>r.key===n.key))rows.push({...n.val(),key:n.key,mine:n.key===a.uid})})
+      a.medals[level]=rows.slice(0,10)
+      if(young)render()
+      if(rows.length<10&&rows.length===prefix.length+3)watch(rows)
+     },()=>{if(current())failedYoung(a)})
+    }
+    readers.push(()=>trim(0))
+    watch([])
    }
   }
   const top=box.scrollTop
   box.innerHTML=gates354.map((level,k)=>{
    const rows=a.medals[level]
-   const html=['I','II','III'].map((medal,i)=>{
+   const html=Array.from({length:10},(_,i)=>i+1).map((medal,i)=>{
     const v=rows?.[i]
     const name=v?esc(v.name)+(v.mine?' · Bạn':''):rows?'Chưa có':'Đang tải…'
     const age=v?Math.floor(v.score/12)+' tuổi'+(v.yearOnly?'*':v.score%12?' '+v.score%12+' tháng':''):'—'
@@ -3630,6 +3658,185 @@ function skyRoute(i){
 }
 
 ;
+// The current Auto order belongs to one live character only. Never resume it on login.
+const life40=(()=>{
+ const roles=['Sư phụ','Đệ tử','Đạo lữ']
+ const memories=['Chia linh thạch','Tranh mạch khoáng','Thư kết nghĩa','Thư bất hòa','Báo ân','Kết oán','Bái sư','Thu đồ','Kết duyên','Đoạn duyên','Luận đạo','Hòa giải','Về thăm nhà','Nhận thư nhà','Ngộ đạo','Lịch luyện']
+ const goals=['Tích tu vi','Điều tức','Cảm ngộ','Lịch luyện']
+ let order=null
+ function read(raw,m){
+  const num=(n,max,def=0)=>Number.isInteger(n)&&n>=0&&n<=max?n:def
+  const ties=[-1,-1,-1]
+  for(let j=0;j<3;j++){
+   const i=num(raw.ties?.[j],11,-1)
+   if(!ties.includes(i))ties[j]=i
+  }
+  const past=Array.isArray(raw.past)?raw.past.slice(-24).filter(x=>Array.isArray(x)&&x.length===3&&Number.isFinite(x[0])&&x[0]>=0&&x[0]<=m&&Number.isInteger(x[1])&&x[1]>=-1&&x[1]<12&&num(x[2],15,-1)>=0):[]
+  return {ties,past,kin:num(raw.kin,3),wis:num(raw.wis,60),letter:num(raw.letter,m+24),meet:num(raw.meet,m+12),goal:num(raw.goal,3),months:num(raw.months,120)||6,guard:raw.guard!==false}
+ }
+ const data=()=>S.path40||read({},S.m)
+ const save=()=>S.path40??=read({},S.m)
+ const bonus=()=>Math.floor((S.path40?.wis||0)/10)
+ function remember(i,k){
+  if(busy||S.bot)return
+  const p=save()
+  p.past.push([S.m,i,k])
+  if(p.past.length>24)p.past.shift()
+ }
+ function stories(s,add){
+  if(!s.path40)return
+  for(const [m,i,k] of read(s.path40,s.m).past){
+   const n=NAMES[i]
+   add(m,[,,,,,,'Một lạy dưới hiên, '+n+' từ đó là ân sư.','Bên đèn, người truyền tâm pháp cho '+n+'.','Giữa đường trường sinh, người hẹn cùng '+n+' đi hết kiếp này.','Từ biệt '+n+', mỗi người một ngả.',,,'Trở về cố hương, người lại thấy khói bếp năm nào.',,'Sau bao mùa tĩnh tọa, một niệm bỗng thông.'][k]||memories[k]+(n?' cùng '+n:'')+'.')
+  }
+ }
+ function learn(n){
+  const p=save(),old=p.wis
+  p.wis=Math.min(60,old+n)
+  if(Math.floor(old/10)<bonus())remember(-1,14)
+  return p.wis-old
+ }
+ function risk(m){
+  if(S.l>=TOP)return 'Đã phi thăng.'
+  if(fieldBlocked()||S.mind||S.dead)return 'Hãy giải quyết biến cố hoặc thương thế trước khi đi.'
+  if(m>=(life()-16)*12-S.m)return 'Không đủ thọ nguyên.'
+  if(S.sky&&S.m+m>=S.sky.next)return 'Thiên kiếp sắp tới. Hãy chọn kỳ ngắn hơn.'
+  return ''
+ }
+ function home(){
+  const p=data()
+  if(risk(3)||p.letter||S.stone<10)return
+  S.stone-=10;time(3)
+  save().kin=Math.min(3,p.kin+1);save().letter=S.m+12
+  remember(-1,12);log('Đã gửi 10 linh thạch về quê. Một năm sau sẽ có hồi âm.')
+ }
+ function letter(){
+  const p=data()
+  if(fieldBlocked()||S.mind||!p.letter||S.m<p.letter)return
+  p.letter=0;S.i.tk+=p.kin;remember(-1,13)
+  log('Thư nhà · Cả nhà vẫn bình an. Gửi con '+p.kin+' Tụ Khí Đan.')
+ }
+ function can(p,o,j){
+  return p.ties[j]===-1&&o.bond>=(j===2?3:1)&&(j===0?o.l>S.l:j===1?o.l<S.l:true)
+ }
+ function meet(i,j){
+  const o=S.npc?.[i],p=data(),role=p.ties.indexOf(i)
+  if(!o||fieldBlocked()||S.mind)return
+  if(j===3&&role>=0){p.ties[role]=-1;remember(i,9);log('Khép lại mối duyên với '+o.name+'.');return}
+  if(o.dead||p.meet>S.m)return
+  if(j===4){
+   if(risk(3))return
+   const b=o.bond||0
+   time(3)
+   o.bond=Math.min(3,b+1)
+   let msg=b<0?'Gác chuyện cũ, giao tình +1.':b===0?'Kết giao, giao tình +1.':'Luận đạo, cảm ngộ +'+learn([5,4,3][role]??2)+'.'
+   if(role===2&&b>0){S.hp=hpMax();S.tox=Math.max(0,S.tox-10);msg+=' Song tu hồi đầy máu, giải tối đa 10 độc.'}
+   if(role===1&&b>0)o.x=Math.min(needAt(o.l),o.x+needAt(o.l)*.2)
+   note(o,msg);remember(i,b<0?11:10);log(o.name+' · '+msg)
+  }else{
+   if(role>=0||!roles[j]||!can(p,o,j))return
+   save().ties[j]=i;remember(i,6+j);log(memories[6+j]+' · '+o.name)
+  }
+  save().meet=S.m+12
+ }
+ function social(){
+  const p=data(),left=p.meet-S.m
+  const family=S.origin36===6?'Nghĩa thân ở Miếu Sơn Thần':'Gia đình · '+(origins36[S.origin36]?.[1]||'Cố hương')
+  return '<div class="path40"><h2>Nhân mạch</h2><section><b>'+family+' · '+p.kin+'/3</b><p>Mỗi lần về quê tăng một bậc thân tình. Sau một năm, thư nhà gửi số Tụ Khí Đan bằng bậc thân tình.</p>'+
+   (p.letter?btn(p.letter>S.m?'Thư về sau '+Math.ceil(p.letter-S.m)+' tháng':'Mở thư nhà · +'+p.kin+' đan','life40.letter()',p.letter>S.m):btn('Thăm nhà · 3 tháng, 10 thạch','life40.home()',S.stone<10||risk(3)))+'</section>'+
+   '<p>'+roles.map((r,j)=>r+' · '+(NAMES[p.ties[j]]||'—')).join('<br>')+'</p><small>Giao tình ≥ 1 để bái người cao hơn hoặc nhận đồ đệ thấp hơn. Đạt 3 để kết duyên. Mỗi người một vai. Bất hòa cần làm lành trước khi luận đạo. '+(left>0?'Hẹn lại sau '+Math.ceil(left)+' tháng.':'Mỗi năm gặp một lần.')+'</small>'+
+   S.npc.map((o,i)=>{
+    const j=p.ties.indexOf(i),b=o.bond||0,act=(t,k,off)=>btn(t,'life40.meet('+i+','+k+')',off)
+    return '<details data-panel="tie40-'+i+'"><summary>'+o.name+' · '+(o.dead?'Đã khuất':j>=0?roles[j]:b<0?'Oán':b>=2?'Tri kỷ':b?'Bạn':'Sơ giao')+' ('+b+')</summary><p>'+realm(o.l)+' · '+p.past.filter(x=>x[1]===i).slice(-3).map(x=>memories[x[2]]).join(' · ')+'</p>'+
+     (o.dead?'':act((b<0?'Hòa giải':b===0?'Kết giao':'Luận đạo +'+([5,4,3][j]??2)+' cảm ngộ')+' · 3 tháng',4,left>0||risk(3))+
+     (j<0?roles.map((_,k)=>can(p,o,k)?act(memories[k],k,left>0):'').join(''):j===2?' Song tu hồi máu và giải độc.':j===1?' Đệ tử cũng tăng tu vi.':'')+
+     btn('Tặng 30 thạch',"parley("+i+",'share')",S.stone<30||S.m<S.visitAt)+btn('Tranh khoáng',"parley("+i+",'duel')",S.m<S.visitAt))+
+     (j>=0?act(o.dead?'Mãn tang':'Từ biệt',3):'')+'</details>'
+   }).join('')+'</div>'
+ }
+ function forecast(){
+  const p=data(),g=p.goal,m=g===3?3:p.months,end=S.m+m
+  const missed=[],w=dynasty39.state(S)
+  for(let id=dynasty39.index(S.m);id<=dynasty39.index(end);id++){
+   const e=dynasty39.event(w,id)
+   if(!e.row&&e.end>S.m&&e.end<=end)missed.push(e.title)
+  }
+  const xp=Math.max(0,Math.min(need()-S.x,sitGain40()*[1,.4,.25,0][g]*m/6))
+  const tox=Math.min(S.tox,[5,15,3,0][g]*m/6)
+  const gain=Math.min(60-p.wis,g===2?Math.floor(m/3):0)
+  const key=pick34(S)
+  const danger=risk(m)||(g===3&&S.hp<hpMax()*.7?'Cần ít nhất 70% máu.':'')
+  return {g,m,missed,xp,tox,gain,key,danger,left:(life()-16)*12-end}
+ }
+ function perform(){
+  const {g,m,xp,tox,gain,key,danger}=forecast()
+  if(danger)return log(danger)
+  if(g===3){
+   hunt34(key)
+   if(F){F.campaign=false;remember(-1,15)}
+   return
+  }
+  S.training=(S.training||0)+m;S.c.sit++
+  S.x=Math.min(need(),S.x+xp);S.tox-=tox;S.hp=hpMax()
+  time(m);learn(gain)
+  log(goals[g]+' · '+m+' tháng, +'+xp.toFixed(1)+' tu vi, +'+gain+' cảm ngộ.')
+ }
+ function config(k,v){
+  if(k==='months'&&Number.isInteger(v)&&v>=6&&v<=120||k==='goal'&&goals[v]&&Number.isInteger(v)||k==='guard'&&typeof v==='boolean')save()[k]=v
+ }
+ function reset(){order=null}
+ function stop(s){auto=0;reset();log('Auto dừng · '+s)}
+ function reason(f){
+  const p=data()
+  return f.danger||(S.hp<hpMax()*.5?'Máu dưới 50%.':
+   f.left<=48?'Thọ nguyên sắp cạn.':
+   f.g===0&&S.x>=need()?'Tu vi đã đầy.':
+   f.g===1&&S.hp>=hpMax()&&!S.tox?'Đã bình phục.':
+   f.g===2&&p.wis>=60?'Đã đủ cảm ngộ.':
+   p.guard&&f.missed.length?'Sắp lỡ '+f.missed[0]+'.':'')
+ }
+ function start(){
+  const why=reason(forecast())
+  if(why)return stop(why)
+  order={owner:S,left:10};auto=1;view=''
+  log('Auto · '+goals[data().goal]+' · tối đa 10 kỳ.')
+ }
+ function tick(){
+  if(!order)return step()
+  if(order.owner!==S)return stop('Đổi nhân vật.')
+  if(F&&order.fight===F){
+   if(S.hp<hpMax()*.5||enemyPower()*1.25>=S.hp||intent()==='mirror')return stop('Đòn nguy hiểm, hãy tự ứng phó.')
+   step()
+   if(F||!auto)return
+   order.fight=null
+  }else{
+   const why=reason(forecast())
+   if(why)return stop(why)
+   perform()
+   if(F?.field&&!F.boss){order.fight=F;return}
+  }
+  if(F||E!=null||S.mind)return stop('Gặp biến cố, hãy tự ứng phó.')
+  const next=reason(forecast())
+  if(next||!--order.left)return stop(next||'Đủ 10 kỳ.')
+ }
+ function train(){
+  const p=data(),f=forecast(),why=reason(f)
+  return '<div class="path40"><h2>Tu luyện · Auto</h2><div class="actions">'+goals.map((t,i)=>btn(t,"life40.config('goal',"+i+")",false,i===f.g?'g':'')).join('')+'</div><section>'+
+   (f.g===3?'<b>'+lands[f.key].name+' · 3 tháng</b><p>Đối thủ '+realm(lands[f.key].l)+'. Cần 70% máu. Thắng trận được 2 cảm ngộ và chiến lợi phẩm. Có thể trọng thương.</p>':
+    '<label>Thời hạn · <b>'+f.m+' tháng</b><input type="range" min="6" max="120" value="'+f.m+'" onchange="manual(()=>life40.config(\'months\',+this.value));draw()"></label>'+
+    '<p>Tu vi +'+f.xp.toFixed(1)+' · Đan độc −'+f.tox.toFixed(1)+'<br>Hồi đầy máu · Cảm ngộ +'+f.gain+'</p>')+
+   'Thọ còn lại sau kỳ này · '+(Number.isFinite(f.left)?Math.max(0,Math.floor(f.left))+' tháng':'Vô hạn')+
+   '<p>Cảm ngộ '+p.wis+'/60 · +'+bonus()+' điểm % phá đại cảnh giới khi đủ điều kiện, vẫn áp dụng trần.</p>'+
+   (f.missed.length?'<p class="warn40">Sẽ bỏ lỡ · '+f.missed.join(', ')+'</p>':'')+
+   (f.danger?'<p class="warn40">'+f.danger+'</p>':'')+btn(f.g===3?'Xuất hành':'Bế quan '+f.m+' tháng','life40.perform()',!!f.danger,'g')+'</section>'+
+   '<h3>Auto theo mục tiêu</h3><small>Mỗi 4 giây một kỳ như dự báo, tối đa 10 kỳ. Dừng khi đạt mục tiêu, gặp phản đòn, đòn nguy hiểm, biến cố, máu dưới 50%, sắp tới thiên kiếp hoặc còn tối đa 4 năm thọ. Nút Auto thường vẫn theo chính tuyến.</small><p>'+
+   btn('Dừng trước hạn sự kiện · '+(p.guard?'Bật':'Tắt'),"life40.config('guard',"+!p.guard+")")+
+   (auto?btn('Dừng Auto','auto=0;life40.reset()'):btn('Auto · '+goals[f.g],'auto=0;life40.start()',!!why,'g'))+'</p>'+(why?'<small>'+why+'</small>':'')+'</div>'
+ }
+ return {social,train,read,remember,stories,bonus,learn,home,letter,meet,forecast,perform,config,reset,start,tick}
+})()
+
+;
 // Short, synthesized impact sounds. AudioContext is unlocked by a user gesture.
 let audio343,muted343=false,impact343=null
 try{muted343=localStorage.getItem('mute343')==='1'}catch{}
@@ -3744,7 +3951,7 @@ function resolveFate(){
   if(i%3===2){S.tox=Math.min(100,S.tox+30);result='+30 đan độc'}
  }
  const o=S.npc?.[i]
- if(o&&!o.dead){o.bond=Math.max(-3,Math.min(3,(o.bond||0)+(good?1:-1)));note(o,good?'Gặp lại ân nhân':'Tranh cơ duyên với cố nhân')}
+ if(o&&!o.dead){o.bond=Math.max(-3,Math.min(3,(o.bond||0)+(good?1:-1)));life40.remember(S.npc.indexOf(o),good?4:5);note(o,good?'Gặp lại ân nhân':'Tranh cơ duyên với cố nhân')}
  log('Nhân quả · '+NAMES[i]+' · '+tales[i][good?3:4]+' · '+result+'.');return true
 }
 function regionEvent(){
@@ -3937,6 +4144,7 @@ function hunt34(key,h=0){
  log(p.name+' · '+n+' · '+realm(p.l))
 }
 function fieldWin(f){
+ if(!busy&&!S.bot)life40.learn(2)
  const p=lands[f.field],w=wealth34(S),j=p.names.indexOf(f.n),qty=j===4?3:j===3?2:1
  const gold=[15,40,95,160,240,360,530,800][p.g]*qty
  S.stone+=gold;S.ore=(S.ore||0)+qty;S.wins=(S.wins||0)+1
@@ -4000,7 +4208,7 @@ function autoWarning(){
  log('Auto tạm dừng · còn '+Math.max(0,Math.ceil(left*12))+' tháng thọ. '+(left<=risk?'Phá quan thất bại có thể hết thọ. ':'')+'Bật lại để chấp nhận rủi ro.')
  return true
 }
-setInterval(()=>{if(auto&&S&&!busy){if(!autoWarning())step();draw()}},4000)
+setInterval(()=>{if(auto&&S&&!busy){if(!autoWarning())life40.tick();draw()}},4000)
 draw()
 cloud35.start()
 </script></body></html>

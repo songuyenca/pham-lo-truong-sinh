@@ -1,5 +1,5 @@
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';book34=-1;S=DB[name];migrateLeg(S.sky,!!S.enc?.fight?.sky);who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
+function enter(name){if(DB[name].dead)return rebirth(name);auto=0;view='';book34=-1;S=DB[name];if(S.path40)S.path40=life40.read(S.path40,S.m);migrateLeg(S.sky,!!S.enc?.fight?.sky);who='';roll=null;F=S.enc?.fight||null;E=S.enc?.event??null;tab=S.enc?.area||'map';stall='dan';page='home'}
 function login(){const t=$('who').value.trim();if(!t||['__proto__','constructor','prototype'].includes(t)||t.length>20)return alert('Hãy nhập tên nhân vật hợp lệ từ 1 đến 20 ký tự.');if(Object.prototype.hasOwnProperty.call(DB,t))enter(t);else{who=t;originPick36=1;resumeRoll()}}
 function logout(){auto=0;view='';save();if(cloud35.active)cloud35.flush();S=null;who='';roll=null;F=E=null;tab='map'}
 function remove(i){const k=Object.keys(DB)[i];if(cloud35.active)return cloud35.remove(k);if(confirm('Xóa vĩnh viễn nhân vật '+k+'?')){delete DB[k];store()}}

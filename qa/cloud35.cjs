@@ -170,7 +170,7 @@ async function test(){
  await p.click('#young354')
  await p.waitForFunction(()=>document.querySelector('.medal354')?.innerText.includes('26 tuổi 5 tháng'))
  assert.deepEqual(await p.evaluate(()=>watches()),Array(8).fill('young'))
- assert.equal(await p.locator('.medal354').count(),24)
+ assert.equal(await p.locator('.medal354').count(),80)
  await p.evaluate(async()=>{
   const {api,db}=rt,ref=api.ref(db,'youngest/13/'+test35.auth.currentUser.uid)
   await api.set(ref,{name:'Thử',score:290,yearOnly:false})
@@ -181,20 +181,29 @@ async function test(){
   }
  })
  await p.waitForFunction(()=>document.querySelector('.medal354')?.innerText.includes('24 tuổi 2 tháng'))
- for(let i=0;i<3;i++){
+ for(let i=0;i<10;i++){
   const t=await freshPage()
   await login(t,true,'test'+i+email)
   await t.waitForFunction(()=>!!window.rt)
   await t.evaluate(async i=>{
    const {api,db}=rt
-   await api.set(api.ref(db,'youngest/13/'+test35.auth.currentUser.uid),{name:'Test '+i,score:[289,270,320][i],yearOnly:false})
+   await Promise.all(gates354.map(level=>api.set(api.ref(db,'youngest/'+level+'/'+test35.auth.currentUser.uid),
+    {name:'Test '+i,score:([289,270,320][i]??320+Math.floor(i/3)),yearOnly:false})))
   },i)
   await t.close()
  }
  await p.waitForFunction(()=>document.querySelector('.medal354')?.innerText.includes('Test 1'))
- assert.deepEqual(await p.locator('.podium354').first().locator('b').allTextContents(),['Test 1','Test 0','Thử · Bạn'])
+ await p.waitForFunction(()=>document.querySelector('.podium354 b')?.innerText==='Test 1'&&!document.querySelector('.podium354').innerText.includes('Chưa có')&&document.querySelector('.podium354').innerText.includes('Test 8'))
+ const winners=await p.locator('.podium354').first().locator('b').allTextContents()
+ assert.deepEqual(winners.slice(0,3),['Test 1','Test 0','Thử · Bạn'])
+ assert.equal(new Set(winners).size,10)
+ assert(!winners.includes('Test 9'))
+ await p.waitForFunction(()=>[...document.querySelectorAll('.medal354 b')].every(b=>!['Chưa có','Đang tải…'].includes(b.innerText)))
+ for(const box of await p.locator('.podium354').all())assert.equal(new Set(await box.locator('b').allTextContents()).size,10)
  await p.screenshot({path:'/tmp/medals.png'})
- console.log('Youngest 3 of 4 accounts, live gate, best-only rules passed')
+ await p.click('[aria-label="Đóng bảng"]')
+ await p.waitForFunction(()=>watches().length===0)
+ console.log('Youngest 10 of 11 accounts, live gate, best-only rules passed')
  console.log('Offline retry, logout, isolated accounts and cross-user denial passed')
  // Existing account, two new names, independent windows and server enforcement.
  await p.close()
@@ -238,6 +247,11 @@ async function test(){
  assert.deepEqual(await p.evaluate(()=>[DB['Mộc'].l,DB['Mộc'].m,DB['Mộc'].seed38]),old)
  assert.deepEqual(await p.evaluate(()=>[DB['Mới'].seed38,DB['Thêm'].seed38,DB['Thêm'].origin36]),[saved[1],seed,2])
  console.log('v39.2: five rolls each, concurrent last roll, reload, three distinct saves passed')
+ await p.evaluate(()=>{enter('Mới');draw();life40.meet(0,4);life40.config('goal',2);life40.config('months',12);life40.perform();draw()})
+ await sync(p)
+ await p.reload();await p.waitForSelector('#who')
+ assert.deepEqual(await p.evaluate(()=>[DB['Mới'].path40.wis,DB['Mới'].npc[0].bond,DB['Mới'].path40.months]),[4,1,12])
+ console.log('v40: relations and insight persisted on Firestore emulator')
  }catch(e){if(p)console.log((await p.locator('body').innerText()).slice(0,400));throw e}
  finally{await browser.close()}
 }

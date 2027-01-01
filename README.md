@@ -1,5 +1,15 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v39.2
+Phàm Lộ Trường Sinh · v40
+
+## v40 · Nhân mạch, tu luyện và Top 10
+
+- Nhân mạch kết nối 12 đối thủ quen thuộc với thư từ, giao tình, tranh khoáng và nhân quả. Về thăm nhà để nhận đan qua thư. Kết giao, bái sư, thu đồ, kết đạo lữ hoặc hóa giải oán thù. Tiên Lộ giữ 24 dấu mốc gần nhất của phần này.
+- Tu luyện · Auto mở từ thanh công cụ hoặc Động phủ. Chọn 6–120 tháng tích tu vi, điều tức hoặc cảm ngộ. Xem trước mức tăng, giải độc, thọ còn lại và các kỳ đại thế bị lỡ. Lịch luyện theo vùng phù hợp mất 3 tháng mỗi trận. Mỗi 10 cảm ngộ thêm 1 điểm phần trăm phá đại cảnh giới, tối đa 6 và vẫn giữ điều kiện cùng trần cũ.
+- Auto theo mục tiêu chạy tối đa 10 kỳ, dừng trước nguy hiểm hoặc khi đạt mục tiêu. Mặc định bảo vệ hạn sự kiện. Lệnh chỉ có hiệu lực trong phiên chơi. Auto chính tuyến vẫn dùng nút cũ.
+- Thiên Đạo Bảng → Kỷ lục hiển thị 10 tài khoản trẻ nhất ở mỗi mốc trong 8 mốc. Khi mở tab, đọc tối đa 4 trang mỗi mốc, theo tuổi rồi mã tài khoản. Đóng bảng hoặc ẩn trang sẽ ngừng lắng nghe. Giữ nguyên Firebase Rules.
+- Đã cập nhật Hướng dẫn và Sổ tay. Dữ liệu mới nằm trong path40 của từng nhân vật. Bản cũ chưa có trường này dùng mặc định, giữ giao tình và tiến độ. Nên tải lại trên mọi thiết bị trước khi chơi.
+
+Kiểm thử bằng python check.py, qa/upgrade40.cjs với HTML v39.2 và v40 (76 bản lưu, 33 bậc), qa/mobile40.cjs trên Chromium (320–430 px) và qa/cloud35.cjs trên Firebase giả lập. Tiến độ 5/10 nhóm nâng cấp. Phần kế tiếp khi được yêu cầu là Thần thức và tình báo.
 
 ## v39.2 · Mỗi nhân vật mới có 5 lượt trắc
 

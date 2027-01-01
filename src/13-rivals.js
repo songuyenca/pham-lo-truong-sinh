@@ -48,6 +48,7 @@ function parley(i,kind){
   note(o,won?'Thua bạn ở mạch khoáng':'Đoạt mạch khoáng trước bạn')
   log((won?'Bạn':o.name)+' đoạt 3 linh khoáng và 1 nội đan. Giao tình −1.')
  }
+ life40.remember(i,kind==='share'?0:1)
  S.visitAt=S.m+60
 }
 const duelOdds=o=>Math.max(10,Math.min(90,50+(S.l-o.l)*7+Math.min(8,S.i.phu)-Math.min(8,o.i.phu)))
