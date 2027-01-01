@@ -29,6 +29,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    await p.evaluate(()=>document.querySelector('#book37').close())
    await tap('Tu luyện · Auto');await tap('Lịch luyện');await fits()
    await tap('Xuất hành');assert(await p.evaluate(()=>!!F.field))
+   await p.evaluate(()=>{S.hp=1;F.a=9999;F.trick=0;F.hp=9999;F.turn=0;fight('a');draw()})
+   await fits();await tap('Dưỡng thương · 6 tháng');assert(await p.evaluate(()=>!wound42.active()&&S.hp===hpMax()))
    console.log(width,'passed')
   }
   assert.deepEqual(errors,[])

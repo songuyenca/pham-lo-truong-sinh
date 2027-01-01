@@ -91,15 +91,18 @@ function fight(k){
  if(F.boss&&!F.shifted&&F.hp<=F.max*.55){F.shifted=F.turn;sign+='Trùm vào giai đoạn 2, công +15%! '}
  log(sign+'Gây '+d+' • nhận '+hit+(heal?' • hồi '+heal:'')+' máu.')
  if(S.hp<=0){
+  if(wound42.escape())return
   if(!F.sky)life37.note('f'+S.l)
   if(F.field){
    F=null;S.hp=1;S.stone-=Math.ceil(S.stone*.08);if(!busy)auto=0
-   log('Săn thất bại · mất 8% thạch và 6 tháng. Hãy dưỡng thương.');return time(6)
+   if(busy||S.bot)return time(6)
+   wound42.hit(6,false);return log('Săn thất bại · mất 8% thạch. Cần dưỡng thương 6 tháng.')
   }
   const loss=Math.ceil(S.stone*(F.elite?.15:.5))
   if(F.sky){S.stone-=Math.ceil(S.stone*.1);F=null;return injured(false)}
   S.hp=1;S.stone-=loss;F=null;if(!busy)auto=0
-  log('Trọng thương! Mất '+loss+' linh thạch. Dưỡng thương 2 năm.');time(24)
+  if(busy||S.bot)return time(24)
+  wound42.hit(24,true);log('Trọng thương! Mất '+loss+' linh thạch. Dưỡng thương 2 năm.')
  }
 }
 

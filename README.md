@@ -1,5 +1,11 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v41
+Phàm Lộ Trường Sinh · v42
+
+## v42 · Trọng thương và Nguyên Anh thoát thân
+
+Bại trận khiến Auto dừng. Dưỡng thương miễn phí bằng thời gian, mỗi lần tối đa 12 tháng. Khi tổn thương căn cơ, tu vi tích từ bế quan giảm 20% trong 12 tháng sau khi lành. Có thể chờ hoặc tĩnh dưỡng. Từ Nguyên Anh, khi nhận đòn chí mạng trong chiến đấu, tự thoát thân nếu đã hồi chiêu 10 năm. Giữ linh thạch, mất 10% tu vi hiện có và cần 6 tháng tái tạo. Không cứu được khi bại thiên kiếp hay cạn thọ.
+
+Kiểm tra bằng python check.py và qa/wound42.cjs. Tiến độ 7/10 nhóm nâng cấp. Giữ dữ liệu nhân vật cũ và Firebase Rules.
 
 ## v41 · Thần thức và tình báo
 

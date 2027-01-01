@@ -1,5 +1,5 @@
 /* TU LUYỆN, DƯỢC VIÊN, ĐAN */
-const sitGain40=()=>50*originEffect36('sit')*(1+destiny38.bonus('sit')/100)*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)
+const sitGain40=()=>50*(wound42.scar()?.8:1)*originEffect36('sit')*(1+destiny38.bonus('sit')/100)*ROOT[S.r][2]*(P().sp||1)*(S.l<13?1:S.l<16?3:S.l<19?7:14)
 function sit(){S.c.sit++;S.training=(S.training||0)+6*boost();S.x=Math.min(need(),S.x+sitGain40()*boost());S.tox=Math.max(0,S.tox-5);S.hp=hpMax();log(S.x>=need()?'Tu vi đã đầy. Bế quan giúp hồi sức, giải độc và tích lục dịch.':'Bế quan, tu vi tăng.');time(6*boost())}
 const MAJ={12:['tc',35],15:['ht',30],18:['ka',25],21:['htd',20]};
 const unready=()=>S.l>=22&&!skyGate()?'Theo chính tuyến tại Bản đồ':S.l===24&&missingRoots().length?'Chưa hợp nhất ngũ hành':S.l<22&&!MAJ[S.l]?'':S.hp<hpMax()*.9?'Máu phải từ 90%':S.tox>30?'Đan độc phải từ 30 trở xuống':'';

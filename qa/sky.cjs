@@ -25,6 +25,11 @@ for(const seed of [1,2,3,4,5,6]){
    run('S=unpackGame(JSON.stringify(S))[0];S.npc=[];F=S.enc?.fight||null;draw()')
    yes('!F||F.field||F.sky&&F.boss&&F.n===skyRow()[6]')
   }
+  // v42: the player must act before Auto can be resumed.
+  if(run('wound42.active()||F&&wound42.warning()')){
+   yes('!auto')
+   run("if(wound42.active())wound42.rest();else fight(guardMove(intent())&&!F.blocked?'g':F.focus>=3?'s':'a');draw()")
+  }
   if(!run('auto')&&run('S.l<TOP'))run('setAuto()')
  }
  console.log(seed,i,run('[S.l,S.sky.i,S.sky.storms,S.log[0]]'),battles.size)

@@ -38,6 +38,7 @@ const life40=(()=>{
  }
  function risk(m){
   if(S.l>=TOP)return 'Đã phi thăng.'
+  if(wound42.active())return 'Cần dưỡng thương.'
   if(fieldBlocked()||S.mind||S.dead)return 'Hãy giải quyết biến cố hoặc thương thế trước khi đi.'
   if(m>=(life()-16)*12-S.m)return 'Không đủ thọ nguyên.'
   if(S.sky&&S.m+m>=S.sky.next)return 'Thiên kiếp sắp tới. Hãy chọn kỳ ngắn hơn.'

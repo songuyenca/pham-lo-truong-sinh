@@ -95,6 +95,7 @@ function injured(storm){
   s.miss=0;s.scars=Math.min(3,s.scars+1);s.retry=1
   if(s.rescue){s.rescue=0;s.hurt=0;S.hp=hpMax();return log('Đan cứu mạng giữ nguyên thần. Thử lại kiếp này, không mất chặng.')}
  }else s.learn=Math.min(5,s.learn+1)
+ if(!busy&&!S.bot)S.root42=S.m+36
  log((storm?'Bại kiếp · '+s.scars+'/3 vết thương nguyên thần.':'Bại trận · mất 10% linh thạch, ghi nhớ thế địch.')+' Mất 35% tu vi. Vận công hai lần để hồi phục.')
 }
 function resolveWave(w){

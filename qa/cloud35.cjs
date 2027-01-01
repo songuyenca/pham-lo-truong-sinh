@@ -252,6 +252,11 @@ async function test(){
  await p.reload();await p.waitForSelector('#who')
  assert.deepEqual(await p.evaluate(()=>[DB['Mới'].path40.wis,DB['Mới'].npc[0].bond,DB['Mới'].path40.months]),[4,1,12])
  console.log('v40: relations and insight persisted on Firestore emulator')
+ await p.evaluate(()=>{enter('Mới');sense41.select(3);S.hp=1;tab='son';F={n:'Sói yêu',a:5000,hp:9999,max:9999};fight('a');draw()})
+ await sync(p)
+ await p.reload();await p.waitForSelector('#who')
+ assert.deepEqual(await p.evaluate(()=>[DB['Mới'].art41,DB['Mới'].trauma42,DB['Mới'].root42-DB['Mới'].m]),[3,24,36])
+ console.log('v42: technique, wounds and root recovery persisted')
  }catch(e){if(p)console.log((await p.locator('body').innerText()).slice(0,400));throw e}
  finally{await browser.close()}
 }

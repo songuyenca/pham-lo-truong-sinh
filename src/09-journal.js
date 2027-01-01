@@ -42,6 +42,7 @@ function objective(){
 }
 function setAuto(){
  if(F?.elite||S.mind)return
+ if(!auto&&wound42.warning())return log(wound42.warning())
  life40.reset();auto=!auto;view=''
  if(auto&&S.l>=TOP&&!S.b&&S.q>=Q.length)quest()
 }
