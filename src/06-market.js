@@ -15,7 +15,7 @@ function pruneMarket(o){
 }
 const per=()=>S.m/6|0;
 const rnd=key=>{let h=2166136261;for(const c of S.name+per()+key)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return ((h^h>>>13)>>>0)/4294967296};
-const price=k=>IT[k][1]*(.85+rnd(k)*.35)*originEffect36('buy')|0, sellp=k=>IT[k][1]*(.4+rnd('s'+k)*.2)*(way(2)&&['tk','hl','dt','tl','tc','ht','ka','htd'].includes(k)?1.2:1)*originEffect36('sell')|0;
+const price=k=>IT[k][1]*(.85+rnd(k)*.35)*originEffect36('buy')*(k==='phu'?1-.02*craft44.rank(3):1)|0, sellp=k=>IT[k][1]*(.4+rnd('s'+k)*.2)*(way(2)&&['tk','hl','dt','tl','tc','ht','ka','htd'].includes(k)?1.2:1)*originEffect36('sell')*(1+.02*craft44.rank(5))|0;
 const pick=(a,c,key)=>[...a].sort((x,y)=>rnd(key+x)-rnd(key+y)).slice(0,c);
 // quầy: [tên, hàng luôn có, hàng luân phiên, số món luân phiên]
 const STALL={dan:['Đan Dược Các',['tk','dt'],['hl','tl','tc','ht'],2],phu:['Phù Khí Phường',['phu','sword'],['khien','canh','si'],1],thao:['Linh Thảo Trai',[],['Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả','core','tho'],2]};

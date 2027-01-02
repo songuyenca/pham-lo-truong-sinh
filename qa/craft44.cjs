@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),{run}=require('./engine.cjs')(process.argv[2])
+run("S=fresh('Mây',0,0,EL.slice());draw();S.hp=hpMax();S.stone=500;S.i.tk=2;S.ore=6;S.c.core=2")
+for(let i=0;i<8;i++)for(let j=0;j<2;j++){
+ run("S.hp=hpMax();S.lu=2;S.plot[0]={n:'Linh thảo',age:101};craft44.accept("+i+");S=unpackGame(JSON.stringify(S))[0];craft44.deliver();craft44.deliver()")
+ assert.equal(run('S.craft44.xp['+i+']'),10*(j+1))
+ run('time(6)')
+}
+assert(run('S.ore===0&&S.c.core===0&&S.i.tk===0&&S.craft44.rep===80&&craft44.rank(7)===1'))
+run('craft44.accept(0);craft44.deliver()')
+assert(run('!!S.craft44.order'))
+run("life40.config('months',24);life40.start()")
+assert(run("!auto&&life40.forecast().missed.includes('Hạn đơn Bách nghệ')"))
+run('time(24);craft44.check();craft44.check()')
+assert(run('!S.craft44.order&&S.craft44.rep===77'))
+console.log('v44 eight trades, restore, resource costs, deadlines and reputation passed')

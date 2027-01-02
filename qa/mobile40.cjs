@@ -34,6 +34,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
    await tap('Tổ đội');await tap('2v2 · 3 tháng');await fits()
    await tap('Kiếm trận · 3 lực');await tap('Độn thuật')
    assert(await p.evaluate(()=>!S.squad43))
+   await tap('Bách nghệ');await fits();await tap('Nhận đơn · Tán tu');await tap('Giao đơn')
+   assert(await p.evaluate(()=>S.craft44.rep===5))
    console.log(width,'passed')
   }
   assert.deepEqual(errors,[])

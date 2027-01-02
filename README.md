@@ -1,5 +1,11 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v43
+Phàm Lộ Trường Sinh · v44
+
+## v44 · Bách nghệ · đơn hàng tu tiên
+
+Mỗi phiên chợ 6 tháng nhận một đơn từ khách quen, giao trong 24 tháng. Tám nghề có nguyên liệu, thời gian và lợi ích riêng. Mỗi lần giao tăng 10 điểm nghề, 5 danh tiếng và 1 giao tình. Cứ 20 điểm nghề mở thêm một bậc lợi ích, tối đa 5 bậc. Hủy hoặc quá hạn giảm 3 danh tiếng.
+
+Kiểm tra bằng python check.py và qa/craft44.cjs. Tiến độ 9/10 nhóm nâng cấp. Giữ dữ liệu nhân vật cũ và Firebase Rules.
 
 ## v43 · Tổ đội · Phá trận
 

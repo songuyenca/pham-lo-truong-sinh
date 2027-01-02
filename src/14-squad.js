@@ -41,7 +41,7 @@ const squad43=(()=>{
   const n=b.foe.length,o=S.npc[b.friend],a=b.form===0?1.2:1
   const targets=b.foe.map((_,i)=>aim(b,i))
   const strike=(i,d)=>{if(b.foe[i])b.foe[i]=Math.max(0,b.foe[i]-Math.round(d*a))}
-  const strength=Math.min(1.55,atk()/stagePower(S.l)[0])
+  const strength=(1+.02*craft44.rank(1))*Math.min(1.55,atk()/stagePower(S.l)[0])
   if(k===0)strike(b.target,24*strength)
   if(k===1)b.foe.forEach((_,i)=>strike(i,22*strength))
   if(k===3){strike(b.target,55+S.relic*6);b.cd=4}
@@ -52,7 +52,7 @@ const squad43=(()=>{
    if(!v)return
    const i=b.foe[b.target]?b.target:b.foe.findIndex(Boolean)
    const npc=o&&j===0
-   const amount=npc?17+2*o.bond+Math.max(-5,Math.min(5,o.l-S.l)):16+colony()*3
+   const amount=npc?17+2*o.bond+Math.max(-5,Math.min(5,o.l-S.l)):16+colony()*3+craft44.rank(4)
    if(npc&&b.round%3===2&&S.hp<hpMax()*.55)S.hp=Math.min(hpMax(),S.hp+Math.ceil(.18*hpMax()))
    else strike(i,amount)
   })
@@ -66,7 +66,7 @@ const squad43=(()=>{
   let loss=0
   b.foe.forEach((v,i)=>{
    if(!v)return
-   const j=targets[i],d=(heavy(b,i)?36:17)*(k===2?.2:1)*(b.form===1?.75:1)*(S.art41===3&&b.round<2?.85:1)
+   const j=targets[i],d=(heavy(b,i)?36:17)*(k===2?.2-.02*craft44.rank(2):1)*(b.form===1?.75:1)*(S.art41===3&&b.round<2?.85:1)
    if(j)b.ally[j-1]=Math.max(0,b.ally[j-1]-Math.ceil(d))
    else loss+=Math.ceil(hpMax()*d/100)
   })

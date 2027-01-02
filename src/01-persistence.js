@@ -146,6 +146,7 @@ function unpackGame(raw,bot=false){
   for(const k of gates354){const m=o.ages354?.[k];if(k<=t.l&&Number.isSafeInteger(m)&&m>=192&&m<=192+t.m)(t.ages354??={})[k]=m}
   if(!bot){wound42.read(t,o);squad43.read(t,o.squad43)}
   if(!bot&&[1,2,3].includes(o.art41))t.art41=o.art41
+  if(!bot&&o.craft44)craft44.read(t,o.craft44)
   if(!bot&&o.path40) t.path40=life40.read(o.path40,t.m)
   if(!bot&&o.world39){const w=dynasty39.read(t,o.world39);if(w)t.world39=w}
   if(!bot&&destiny38.valid(o.seed38))t.seed38=o.seed38

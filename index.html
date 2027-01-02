@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 43</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 44</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091e23;color:#f2ecd6;font:15px/1.5 system-ui}main{max-width:820px;margin:auto;padding:12px}
 .card{background:#102b30;border:1px solid #365452;border-radius:14px;padding:14px;margin-top:10px}svg{display:block;width:100%;border-radius:14px}
@@ -284,7 +284,7 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 .path40 .warn40{color:#ffa381}
 .path40 select{display:block;width:100%;max-width:100%;margin:6px 0 14px;padding:10px;font-size:16px;background:#133538;color:#fff;border:1px solid #72ad99;border-radius:8px}
 </style>
-<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.43</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
+<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.44</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
 <div id="bar352"><button onclick="rank352.open(0)">♛　Thiên Đạo Bảng　<span id="place352"></span></button><button onclick="rank352.open(1)" id="count352">● Online</button><button id="road37" hidden onclick="life37.open()" aria-haspopup="dialog"></button></div>
 <dialog id="book37" aria-labelledby="title37"><header><h2 id="title37"></h2><button aria-label="Đóng Tiên Lộ" onclick="this.closest('dialog').close()">✕</button></header><article id="story37" tabindex="0"></article></dialog>
 <dialog id="board352" aria-labelledby="heading352"><div class="spread"><h2 id="heading352">Thiên Đạo Bảng</h2><button aria-label="Đóng bảng" onclick="this.closest('dialog').close()">✕</button></div><div class="tabs352"><button id="all352" onclick="rank352.open(0)">Xếp hạng</button><button id="live352" onclick="rank352.open(1)">Online</button><button id="young354" onclick="rank352.open(2)">Kỷ lục</button></div><small id="hint352"></small><div id="list352"></div><small id="foot352"></small></dialog>
@@ -624,6 +624,7 @@ function unpackGame(raw,bot=false){
   for(const k of gates354){const m=o.ages354?.[k];if(k<=t.l&&Number.isSafeInteger(m)&&m>=192&&m<=192+t.m)(t.ages354??={})[k]=m}
   if(!bot){wound42.read(t,o);squad43.read(t,o.squad43)}
   if(!bot&&[1,2,3].includes(o.art41))t.art41=o.art41
+  if(!bot&&o.craft44)craft44.read(t,o.craft44)
   if(!bot&&o.path40) t.path40=life40.read(o.path40,t.m)
   if(!bot&&o.world39){const w=dynasty39.read(t,o.world39);if(w)t.world39=w}
   if(!bot&&destiny38.valid(o.seed38))t.seed38=o.seed38
@@ -825,7 +826,7 @@ const EV=[
 function go(){if(!PLACE[tab]?.[4]||S.l<PLACE[tab][3]||F||E!=null)return;time(3);if(!S)return;if(resolveFate())return;const p=PLACE[tab],r=R(1);
  if(tab=='cam'&&S.c.main<3&&(r<.35+luck()||(S.dry||0)>=4)){const nm=MAIN[S.c.main++];S.dry=0;S.seed.push(nm);return log('Đào được mầm '+nm+'! Hãy trồng ở dược viên.')}
  if(tab=='cam'&&S.c.main<3)S.dry=(S.dry||0)+1;
- if(r<(way(5)?.30:.20)+originEffect36('event',0)+destiny38.bonus('event')/100){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
+ if(r<(way(5)?.30:.20)+originEffect36('event',0)+(destiny38.bonus('event')+craft44.rank(7))/100){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
  if(r<.4+luck()){const g=15+I(20);S.stone+=g;return log('Hái được linh vật, bán '+g+' linh thạch.')}
  const k=.8+R(.4);const enemy=[p[4],...SPECIES[tab]][I(3)];log('Chạm trán '+enemy+' tại '+p[0]+'.');F={n:enemy,hp:p[5]*k|0,max:p[5]*k|0,a:p[6]*k|0};trainEnemy(tab,k)}
 // Original optional campaign. Four chapters per cycle, preserving all main-story rewards.
@@ -914,7 +915,7 @@ function up(extra=0){if(S.l>=22)return skyBreak();if(S.l>=TOP||S.x<need())return
  if(R(100)<c){S.l++;reached354();S.awake=OPEN[S.l]&&!busy?1:0;S.x=0;S.fail=0;S.hp=hpMax();E=null;log('⚡ Đột phá! Ngươi đã là '+realm()+' · Công +'+(atk()-a)+' · Máu +'+(hpMax()-h));if(!busy)document.body.insertAdjacentHTML('beforeend','<div class="flash" style="position:fixed;inset:0;background:radial-gradient(circle,#ffeabb63,transparent);pointer-events:none" onanimationend="this.remove()"></div>')}
  else{life37.note('b'+S.l);S.x*=m?.4:.8;S.hp=hpMax()*.3|0;if(m){if(c>1)S.fail=Math.min(8,(S.fail||0)+1);S.tox=Math.min(100,S.tox+25);log(c>1?'Phá quan thất bại. Tích lũy thêm 7 điểm phần trăm khi dùng đan, tối đa 8 lần.':'Không có đan, cơ hội chỉ 1%. Không tích lũy trợ lực.')}else log('Đột phá thất bại, kinh mạch tổn thương.');time(12*penalty())}}
 function plant(j,nm){if(j<0||j>=3||S.plot[j]||(nm&&!S.seed.includes(nm)))return;if(nm){S.seed.splice(S.seed.indexOf(nm),1)}else{if(S.stone<5)return;S.stone-=5}S.plot[j]={n:nm||'Linh thảo',age:1};log('Đã gieo '+S.plot[j].n+' ở ô '+(j+1)+'.')}
-function drop(j){if(!S.plot[j]||S.lu<1)return;S.lu--;S.plot[j].age+=100;S.c.drop++;log('Lục dịch • '+S.plot[j].n+' đạt '+Math.floor(S.plot[j].age)+' năm.')}
+function drop(j){if(!S.plot[j]||S.lu<1)return;S.lu--;S.plot[j].age+=100+4*craft44.rank(6);S.c.drop++;log('Lục dịch • '+S.plot[j].n+' đạt '+Math.floor(S.plot[j].age)+' năm.')}
 const MAIN=['Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả'],ripe=(nm,a)=>S.plot.findIndex(p=>p&&p.n==nm&&p.age>=a);
 const REC={tk:['Tụ Khí Đan',()=>ripe('Linh thảo',100)>=0,()=>S.plot[ripe('Linh thảo',100)]=null,.9],
 tc:['Trúc Cơ Đan',()=>MAIN.every(m=>ripe(m,300)>=0),()=>MAIN.forEach(m=>{S.plot[ripe(m,300)]=null;S.seed.push(m)}),.5],
@@ -924,7 +925,7 @@ htd:['Hóa Thần Đan',()=>enough34()&&ripe('Cửu Khúc Linh Sâm',1500)>=0,()
 function brewRate(k,mode=0){
  const exp=S.master?.[k]||0,pity=Math.min(4,S.pity?.[k]||0)
  if(pity===4)return 1
- return Math.min(.97,REC[k][3]+originEffect36('brew',0)+destiny38.bonus('brew')/100+(P().br||0)+Math.min(.15,exp*.025)+(way(2)?.10:0)+(stance()===3?.08:0)+pity*.10+(S.kiln?.05:0)+[0,.12,-.15][mode])
+ return Math.min(.97,REC[k][3]+craft44.rank(0)*.01+originEffect36('brew',0)+destiny38.bonus('brew')/100+(P().br||0)+Math.min(.15,exp*.025)+(way(2)?.10:0)+(stance()===3?.08:0)+pity*.10+(S.kiln?.05:0)+[0,.12,-.15][mode])
 }
 const fuel=k=>({tk:15,tc:90,ht:160,ka:380,htd:550})[k]
 function kiln(){
@@ -1112,7 +1113,7 @@ function pruneMarket(o){
 }
 const per=()=>S.m/6|0;
 const rnd=key=>{let h=2166136261;for(const c of S.name+per()+key)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return ((h^h>>>13)>>>0)/4294967296};
-const price=k=>IT[k][1]*(.85+rnd(k)*.35)*originEffect36('buy')|0, sellp=k=>IT[k][1]*(.4+rnd('s'+k)*.2)*(way(2)&&['tk','hl','dt','tl','tc','ht','ka','htd'].includes(k)?1.2:1)*originEffect36('sell')|0;
+const price=k=>IT[k][1]*(.85+rnd(k)*.35)*originEffect36('buy')*(k==='phu'?1-.02*craft44.rank(3):1)|0, sellp=k=>IT[k][1]*(.4+rnd('s'+k)*.2)*(way(2)&&['tk','hl','dt','tl','tc','ht','ka','htd'].includes(k)?1.2:1)*originEffect36('sell')*(1+.02*craft44.rank(5))|0;
 const pick=(a,c,key)=>[...a].sort((x,y)=>rnd(key+x)-rnd(key+y)).slice(0,c);
 // quầy: [tên, hàng luôn có, hàng luân phiên, số món luân phiên]
 const STALL={dan:['Đan Dược Các',['tk','dt'],['hl','tl','tc','ht'],2],phu:['Phù Khí Phường',['phu','sword'],['khien','canh','si'],1],thao:['Linh Thảo Trai',[],['Ngọc Tủy Chi','Tử Hầu Hoa','Thiên Linh Quả','core','tho'],2]};
@@ -1633,7 +1634,7 @@ function draw(){
  for(const k of expanded)openPanels.add(k)
  if(S){
   S.p??=I(PER.length);S.i.htd??=0;S.g??='nam';S.hp=Math.min(S.hp,hpMax());S.inv??={};pruneMarket(S);S.firstPill??=S.c.brew>0
-  startFight();rivals();gift343();idle();chronicle()
+  startFight();rivals();gift343();craft44.check();idle();chronicle()
  }
  life37.sync();rank352.activity()
  scene();animate351();const a=$('app'),side=$('side')
@@ -1656,10 +1657,10 @@ function draw(){
  else if(S.mind)content=mindUI()
  else if(F)content=fightUI()
  else if(E!=null)content='<section class="paper"><small>CƠ DUYÊN · '+here+'</small><h3>'+EV[E][0]+'</h3>'+EV[E][1].map((c,j)=>btn(c[0],'choose('+j+')',j===0&&[!S.i.tk,false,S.lu<1,S.stone<30||S.favor,false][E])).join('')+'</section>'
- else if(view)content='<section class="paper">'+btn('Đóng ×',"view=''",0,'sub close')+({atlas:atlas34,party43:squad43.panel,sense41:sense41.panel,social40:life40.social,train40:life40.train,world39:dynasty39.panel,way:wayPanel,help:()=>GUIDE,now:handbook,top:board,journal:journalUI,trail:trailUI,bag:bag}[view]||levelHelp)()+'</section>'
+ else if(view)content='<section class="paper">'+btn('Đóng ×',"view=''",0,'sub close')+({atlas:atlas34,craft44:craft44.panel,party43:squad43.panel,sense41:sense41.panel,social40:life40.social,train40:life40.train,world39:dynasty39.panel,way:wayPanel,help:()=>GUIDE,now:handbook,top:board,journal:journalUI,trail:trailUI,bag:bag}[view]||levelHelp)()+'</section>'
  else content='<section class="paper">'+(tab==='map'?(S.sky?'':'<small>NHÂN GIỚI · '+Math.min(Q.length,S.q+1)+' / '+Q.length+'</small>')+journey()+recommend34()+'<hr><h3>Đường cũ · Nhân Giới</h3>'+['son','cam','hai','hu'].map(k=>btn(PLACE[k][0]+(S.l<PLACE[k][3]?' · '+realm(PLACE[k][3]):''),"home('"+k+"')",S.l<PLACE[k][3])).join('')+'<hr>'+btn('Tàn đồ · '+TRAIL[part()][1]+' →',toggle('trail'),0,'selected'):(tab==='dong'?house():tab==='cho'?market():expedition()))+'</section>'
  side.innerHTML='<div class="sideinfo"><span>'+here+'</span><span>'+PATHS[stance()][0]+'　·　'+marks()+' ấn</span></div><div class="desklog">'+historyUI()+'</div>'
- const tools=(lock?switchAuto:'')+(lock?'':btn(S.way?WAYS[S.way][0]:'Chọn đạo',toggle('way'))+btn('Chỉ dẫn · Sổ tay',toggle('now'))+btn('Đạo ký '+Object.keys(S.earned).length+'/'+JOURNAL.length,toggle('journal'))+btn('Tổ đội',toggle('party43'))+btn('Thần thức',toggle('sense41'))+btn('Nhân mạch',toggle('social40'))+btn('Tu luyện · Auto',toggle('train40'))+btn('Thiên Hạ Đại Thế',toggle('world39'))+btn('Tu Tiên Bảng',toggle('top'))+btn('Hướng dẫn',toggle('help')))
+ const tools=(lock?switchAuto:'')+(lock?'':btn(S.way?WAYS[S.way][0]:'Chọn đạo',toggle('way'))+btn('Chỉ dẫn · Sổ tay',toggle('now'))+btn('Đạo ký '+Object.keys(S.earned).length+'/'+JOURNAL.length,toggle('journal'))+btn('Bách nghệ',toggle('craft44'))+btn('Tổ đội',toggle('party43'))+btn('Thần thức',toggle('sense41'))+btn('Nhân mạch',toggle('social40'))+btn('Tu luyện · Auto',toggle('train40'))+btn('Thiên Hạ Đại Thế',toggle('world39'))+btn('Tu Tiên Bảng',toggle('top'))+btn('Hướng dẫn',toggle('help')))
  a.innerHTML=mainNav+hud()+'<div class="notice" role="status">'+(lock?'':switchAuto)+esc(S.log[0]||'')+'</div>'+(!lock&&!view&&tab==='map'&&S.l<TOP?'<button class="news39" onclick="view=\'world39\';draw()"><b>Thiên Hạ Đại Thế</b> · '+dynasty39.hint()+' ›</button>':'')+(auto?'<div class="running">'+(lock?btn('Dừng Auto','auto=0',0,'g'):'')+' Mỗi 4 giây một thao tác. Xem bảng vẫn chạy. Hành động thủ công sẽ dừng Auto.</div>':'')+(lock?'':ascension()+objective())+(hurt||S.squad43?'':letter343())+(lock?'':wound42.status())+content+(lock?'':firstTip())+'<div class="tools">'+tools+'</div><div class="automation"><label><input type="checkbox" onchange="S.pauseMajor=this.checked;save()" '+(S.pauseMajor?'checked':'')+'> Auto dừng trước khi phá đại cảnh giới</label></div><details class="moblog" data-panel="story343"><summary>Nhật ký hành trình</summary>'+historyUI()+'</details>'+cloud35.controls()+'<footer>'+btn('Xuất bản lưu','backupGame()')+btn(cloud35.active?'Đổi nhân vật':'Đăng xuất','logout()')+(cloud35.active?'<button onclick="cloud35.leave()">Đăng xuất tài khoản</button>':'')+'</footer>'
  for(const [j,el] of [...(a.querySelectorAll?.('details')||[])].entries())if(openPanels.has(keyFor(el,j)))el.open=true
  if(globalThis.matchMedia?.('(max-width:800px)').matches){
@@ -1945,7 +1946,7 @@ function mindUI(){
 for(const [k,v] of Object.entries({rend:'break',mirror:'normal',drain:'venom',charge:'open',crush:'heavy'}))EXTRA['move-'+k]=EXTRA['move-'+v]
 
 ;
-// v43. Authentication belongs to Firebase. Guest saves stay in pltsv29.
+// v44. Authentication belongs to Firebase. Guest saves stay in pltsv29.
 // v35.4 stored one JSON string. Encode each top-level field independently
 // so Firestore can patch a single field even if it contains nested arrays.
 const cloud35=(()=>{
@@ -2315,14 +2316,14 @@ const cloud35=(()=>{
  }
  function screen(){
   const note='<p role="status" id="cloudNote">'+esc(message)+'</p>'
-  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=43">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
+  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=44">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
   if(mode==='failed'||mode==='loading')return '<section class="card access35"><h2>'+(mode==='failed'?'Chưa tải được tài khoản':user?'Đang tải nhân vật…':'Đang kết nối Firebase…')+'</h2>'+note+'<button onclick="cloud35.start()">Thử lại</button>'+(user?'<button onclick="cloud35.leave()">Đăng xuất</button>':'')+'<button onclick="cloud35.guest()">Chơi trên máy</button></section>'
   if(mode==='account'){
    if(account.working)return '<div class="card">Đang cập nhật nhân vật…</div>'
    return '<section class="card access35"><small>TÀI KHOẢN · FIREBASE</small><h2>'+esc(user.email||user.displayName||'Đạo hữu')+'</h2>'+controls()+'<button onclick="cloud35.reload()">Tải lại từ máy chủ</button><button onclick="cloud35.leave()">Đăng xuất tài khoản</button>'+(Object.keys(guestDB).length?'<p>Có '+Object.keys(guestDB).length+' nhân vật lưu riêng trên trình duyệt này.</p><button class="g" onclick="cloud35.migrate()">Sao chép nhân vật lên Firebase</button>':'')+'</section>'+loginView()
   }
   return `<section class="card access35">
-   <small>PHÀM LỘ TRƯỜNG SINH　·　V43</small>
+   <small>PHÀM LỘ TRƯỜNG SINH　·　V44</small>
    <h2>Đăng nhập</h2>
    <p>Tiếp tục tu luyện trên điện thoại và máy tính.</p>
    <button class="google35" onclick="cloud35.sign('google')">Đăng nhập bằng Google</button>
@@ -2366,7 +2367,7 @@ function guardStorm(){
 }
 function handbook(){
  const s=S.sky,r=skyRow(),m=MAJ[S.l]
- const info='<h2>Sổ tay tu luyện</h2><p>Kết giao trong Nhân mạch để mở 3v3. Chưa có Phệ Kim Trùng, linh hồ sẽ hỗ trợ.</p><p>Auto dừng khi trọng thương hoặc máu còn tối đa 25% và đòn tới có thể chí mạng. Tự xử lý rồi bật lại. Dưỡng thương tốn thời gian, không mất linh thạch.</p><p>Thần thức tăng theo tu vi, thời gian tĩnh tu và cảm ngộ. Chọn công pháp trước trận, chú ý cảnh báo vượt cấp, thiếu máu hoặc đan độc cao.</p><p>Thăm nhà để nhận đan, kết giao để luận đạo. Mỗi 10 cảm ngộ tăng 1 điểm % phá đại cảnh giới khi đủ điều kiện. Xem hạn biến cố trước khi chọn kỳ tu luyện.</p>'+btn('Nhân mạch',toggle('social40'))+btn('Tu luyện · Auto',toggle('train40'))+'<div class="news39"><b>Thiên Hạ Đại Thế</b> · '+dynasty39.hint()+'<br><small>Thời gian bế quan, lịch luyện và Auto đều tính vào hạn. Chọn một bên hoặc để các tu sĩ tự tranh cơ duyên.</small><br>'+btn('Xem đại thế',toggle('world39'))+'</div><b>'+realm()+'</b> · '+(s?'Phần II '+Math.min(42,s.i+1)+'/42 · '+skyStatus():'Nhân Giới '+Math.min(13,S.q+1)+'/13 · '+(Q[S.q]?.[0]||'Đã hoàn thành'))+'<p>'+(Q[S.q]?.[1]||'')+'</p>'
+ const info='<h2>Sổ tay tu luyện</h2><p>Mở Bách nghệ. Chưa có vốn có thể tuần sơn. Kiểm tra hạn giao trước khi bế quan dài ngày.</p><p>Kết giao trong Nhân mạch để mở 3v3. Chưa có Phệ Kim Trùng, linh hồ sẽ hỗ trợ.</p><p>Auto dừng khi trọng thương hoặc máu còn tối đa 25% và đòn tới có thể chí mạng. Tự xử lý rồi bật lại. Dưỡng thương tốn thời gian, không mất linh thạch.</p><p>Thần thức tăng theo tu vi, thời gian tĩnh tu và cảm ngộ. Chọn công pháp trước trận, chú ý cảnh báo vượt cấp, thiếu máu hoặc đan độc cao.</p><p>Thăm nhà để nhận đan, kết giao để luận đạo. Mỗi 10 cảm ngộ tăng 1 điểm % phá đại cảnh giới khi đủ điều kiện. Xem hạn biến cố trước khi chọn kỳ tu luyện.</p>'+btn('Nhân mạch',toggle('social40'))+btn('Tu luyện · Auto',toggle('train40'))+'<div class="news39"><b>Thiên Hạ Đại Thế</b> · '+dynasty39.hint()+'<br><small>Thời gian bế quan, lịch luyện và Auto đều tính vào hạn. Chọn một bên hoặc để các tu sĩ tự tranh cơ duyên.</small><br>'+btn('Xem đại thế',toggle('world39'))+'</div><b>'+realm()+'</b> · '+(s?'Phần II '+Math.min(42,s.i+1)+'/42 · '+skyStatus():'Nhân Giới '+Math.min(13,S.q+1)+'/13 · '+(Q[S.q]?.[0]||'Đã hoàn thành'))+'<p>'+(Q[S.q]?.[1]||'')+'</p>'
  if(!s)return info+levelHelp()+(m?rateText():'')+fateLedger()
  if(!r)return info+epilogue(s)+fateLedger()
  const next=SKY.slice(s.i).find(x=>x[5]==='gate'),[x,y,z]=kitNeeds()
@@ -2387,6 +2388,96 @@ function fatePay(i){
 function fateLedger(){
  return '<details data-panel="karma"><summary>Nhân quả · '+(S.fates||[]).filter(Boolean).length+'/12</summary>'+ (S.fates||[]).map((x,i)=>!x?'':'<p>'+NAMES[i]+' · '+PLACE[zones[Math.floor(i/3)]][0]+' · '+(Math.abs(x)===1?'Chờ gặp lại':x===2?'Đã báo ân':S.paid&1<<i?'Đã trả nợ':'Đã báo oán '+btn('Hòa giải · 100 thạch','fatePay('+i+')',S.stone<100))+'</p>').join('')+'</details>'
 }
+
+;
+// One posting per profession per market cycle. Expiration is settled by the next game draw.
+const craft44=(()=>{
+ const jobs=[
+  ['Luyện đan','Giao Tụ Khí Đan','1 Tụ Khí Đan',65,1,'Tỷ lệ thành đan +1 điểm %'],
+  ['Luyện khí','Rèn kiếm phôi','2 linh khoáng',44,2,'Công tổ đội +2%'],
+  ['Trận pháp','Bày Tụ Linh Trận','1 khoáng, 1 lục dịch',48,3,'Hộ đội giảm thêm 2 điểm %'],
+  ['Chế phù','Vẽ Hộ Thân Phù','1 lục dịch, 8 thạch',29,1,'Mua phù rẻ hơn 2%'],
+  ['Ngự thú','Thuần dưỡng linh thú','1 nội đan',230,3,'Linh thú đánh thêm 1 điểm'],
+  ['Thương nhân','Áp tải linh thạch','50 thạch tiền vốn',80,3,'Bán hàng được thêm 2%'],
+  ['Dược sư','Sắc thuốc','1 linh thảo thường từ 100 năm',52,2,'Lục dịch tăng thêm 4 năm'],
+  ['Tán tu','Tuần sơn','Ít nhất 70% máu, tốn 10% máu tối đa',20,3,'Cơ duyên +1 điểm %']
+ ]
+ const num=(v,m)=>Number.isSafeInteger(v)&&v>=0&&v<=m?v:0
+ function read(t,o){
+  const c={rep:num(o.rep,100),xp:jobs.map((_,j)=>num(o.xp?.[j],100)),taken:num(o.taken,t.m+6)}
+  const a=o.order
+  if(a&&Number.isInteger(a.i)&&jobs[a.i]&&Number.isInteger(a.j)&&NAMES[a.j]&&Number.isSafeInteger(a.end)&&a.end<=t.m+24&&a.end>=24)
+   c.order={i:a.i,j:a.j,end:a.end}
+  t.craft44=c
+ }
+ const rank=i=>Math.floor((S.craft44?.xp?.[i]||0)/20)
+ const locked=()=>!S||S.dead||S.bot||busy||fieldBlocked()||S.squad43||S.mind||wound42.active()||S.l>=TOP
+ const herb=()=>S.plot.findIndex(p=>p?.n==='Linh thảo'&&p.age>=100)
+ const enough=i=>[S.i.tk>0,S.ore>=2,S.ore>=1&&S.lu>=1,S.lu>=1&&S.stone>=8,S.c.core>=1,S.stone>=50,herb()>=0,S.hp>=hpMax()*.7][i]
+ function customer(i){
+  const live=S.npc.map((o,j)=>o.dead?-1:j).filter(j=>j>=0)
+  return live.length?live[(per()+i)%live.length]:-1
+ }
+ const fee=(i,j)=>Math.floor(jobs[i][3]*(1+rank(i)*.1+(S.craft44?.rep||0)/500+Math.max(0,S.npc[j]?.bond||0)*.04))
+ function accept(i){
+  if(locked()||!Number.isInteger(i)||!jobs[i]||S.craft44?.order||S.m<S.craft44?.taken)return
+  const j=customer(i)
+  if(j<0)return
+  if(!S.craft44)read(S,{})
+  S.craft44.taken=(per()+1)*6
+  S.craft44.order={i,j,end:S.m+24}
+  log('Đã nhận đơn · '+jobs[i][1]+'. Hạn 24 tháng.')
+ }
+ function cancel(expired=false){
+  const c=S.craft44
+  if(!c?.order)return
+  const dead=S.npc[c.order.j]?.dead
+  if(!dead)c.rep=Math.max(0,c.rep-3)
+  delete c.order
+  log(dead?'Khách đã mất, khép đơn và giữ danh tiếng.':(expired?'Đơn quá hạn':'Hủy đơn')+' · danh tiếng −3.')
+ }
+ function check(){
+  const a=S.craft44?.order
+  if(a&&(S.m>=a.end||S.npc[a.j]?.dead))cancel(true)
+ }
+ function issue(a){
+  const d=jobs[a.i][4]
+  return locked()?'Chưa thể giao.':!enough(a.i)?'Thiếu điều kiện.':S.m+d>a.end?'Không kịp hạn.':16+(S.m+d)/12>=life()||S.sky&&S.m+d>=S.sky.next?'Không đủ thời gian an toàn.':''
+ }
+ function deliver(){
+  if(locked())return
+  check()
+  const c=S.craft44,a=c?.order
+  if(!a||issue(a))return
+  const {i,j}=a,o=S.npc[j],pay=fee(i,j)
+  switch(i){
+   case 0:S.i.tk--;break
+   case 1:S.ore-=2;break
+   case 2:S.ore--;S.lu--;break
+   case 3:S.lu--;S.stone-=8;break
+   case 4:S.c.core--;break
+   case 5:S.stone-=50;break
+   case 6:S.plot[herb()]=null;break
+   case 7:S.hp-=Math.ceil(hpMax()*.1);break
+  }
+  delete c.order
+  S.stone+=pay;c.rep=Math.min(100,c.rep+5);c.xp[i]=Math.min(100,c.xp[i]+10)
+  o.bond=Math.min(3,(o.bond||0)+1);note(o,jobs[i][1]+' · đã nhận hàng')
+  time(jobs[i][4])
+  log(o.name+' trả '+pay+' thạch · giao tình +1, danh tiếng +5, '+jobs[i][0]+' +10.')
+ }
+ function panel(){
+  const c=S.craft44,a=c?.order
+  const card=(i,j)=>{
+   const [name,task,mat,,d,buff]=jobs[i]
+   return '<section><b>'+name+' · '+(c?.xp[i]||0)+'/100</b><p>'+esc(NAMES[j])+' · '+task+' ('+d+' tháng)<br>'+mat+' → '+fee(i,j)+' thạch</p><small>Mỗi 20 điểm · '+buff+'</small><br>'+
+    (a?'<p>Còn '+(a.end-S.m)+' tháng. '+issue(a)+'</p>'+btn('Giao đơn','craft44.deliver()',!!issue(a),'g')+btn('Hủy đơn −3 danh tiếng','craft44.cancel()'):btn('Nhận đơn · '+name,'craft44.accept('+i+')',locked()||S.m<c?.taken))+'</section>'
+  }
+  return '<div class="path40"><h2>Bách nghệ · Danh tiếng '+(c?.rep||0)+'/100</h2><small>Mỗi phiên chợ nhận một đơn, hạn 24 tháng. Khi giao sẽ tiêu hao nguyên liệu. Tiền công tăng theo tay nghề, danh tiếng và giao tình. Hủy hoặc quá hạn mất 3 danh tiếng.</small>'+
+   (a?card(a.i,a.j):customer(0)<0?'<p>Không còn khách quen trong kiếp này.</p>':(S.m<c?.taken?'<p>Phiên mới sau '+(c.taken-S.m)+' tháng.</p>':'')+jobs.map((_,i)=>card(i,customer(i))).join(''))+'</div>'
+ }
+ return {read,rank,panel,accept,deliver,check,cancel}
+})()
 
 ;
 // Time is measured in character months. Only choices and standing need a save.
@@ -2894,7 +2985,9 @@ function levelHelp(){if(S.l>=22)return '<h3>'+realm()+'</h3>'+skyStatus()+'<p>V�
   if(S.l==21)s=t(enough34(),`Săn tại vùng Nguyên Anh trong Sơn hà (${S.c.core+(S.stock34?.cores[3]||0)}/8).`)+t(has('Cửu Khúc Linh Sâm',1500),'Thúc Linh Sâm đủ 1500 năm.');
   h+=(pill?'':s)+t(pill,`Luyện ${REC[m[0]][0]} ở Lò đan.`)+t(S.hp>=hpMax()*.9,'Máu từ 90% (bế quan để hồi).')+t(S.tox<=30,`Đan độc từ 30 trở xuống (đang ${S.tox}).`)}
  return h+`<p>${S.l<TOP&&S.x>=need()&&!unready()?'👉':'Sau đó'} bấm <b>Đột phá</b> ở Động phủ. Tỉ lệ hiện tại: ${chance()}%.</p>`}
-const GUIDE=`<h3>Tổ đội · Phá trận · v43</h3>
+const GUIDE=`<h3>Bách nghệ · đơn hàng tu tiên · v44</h3>
+<p>Mỗi phiên chợ 6 tháng nhận một đơn từ khách quen, giao trong 24 tháng. Tám nghề có nguyên liệu, thời gian và lợi ích riêng. Mỗi lần giao tăng 10 điểm nghề, 5 danh tiếng và 1 giao tình. Cứ 20 điểm nghề mở thêm một bậc lợi ích, tối đa 5 bậc. Hủy hoặc quá hạn giảm 3 danh tiếng.</p>
+<h3>Tổ đội · Phá trận · v43</h3>
 <p>Mở Tổ đội, chọn đồng hành và trận pháp. Đánh 2v2 cùng bạn hoặc linh thú, 3v3 với cả hai. Chọn mục tiêu, canh trọng kích để hộ đội, tích linh lực cho Kiếm trận hoặc pháp bảo đã rèn. Đốt 15% máu tối đa đổi 5 lực. Độn thuật rút đội. Trận lưu qua tải lại và do bạn chỉ huy.</p>
 <h3>Trọng thương và Nguyên Anh thoát thân · v42</h3>
 <p>Bại trận khiến Auto dừng. Dưỡng thương miễn phí bằng thời gian, mỗi lần tối đa 12 tháng. Khi tổn thương căn cơ, tu vi tích từ bế quan giảm 20% trong 12 tháng sau khi lành. Có thể chờ hoặc tĩnh dưỡng. Từ Nguyên Anh, khi nhận đòn chí mạng trong chiến đấu, tự thoát thân nếu đã hồi chiêu 10 năm. Giữ linh thạch, mất 10% tu vi hiện có và cần 6 tháng tái tạo. Không cứu được khi bại thiên kiếp hay cạn thọ.</p>
@@ -3819,6 +3912,7 @@ const life40=(()=>{
    const e=dynasty39.event(w,id)
    if(!e.row&&e.end>S.m&&e.end<=end)missed.push(e.title)
   }
+  if(S.craft44?.order?.end<=end)missed.push('Hạn đơn Bách nghệ')
   const xp=Math.max(0,Math.min(need()-S.x,sitGain40()*[1,.4,.25,0][g]*m/6))
   const tox=Math.min(S.tox,[5,15,3,0][g]*m/6)
   const gain=Math.min(60-p.wis,g===2?Math.floor(m/3):0)
@@ -3993,7 +4087,7 @@ const squad43=(()=>{
   const n=b.foe.length,o=S.npc[b.friend],a=b.form===0?1.2:1
   const targets=b.foe.map((_,i)=>aim(b,i))
   const strike=(i,d)=>{if(b.foe[i])b.foe[i]=Math.max(0,b.foe[i]-Math.round(d*a))}
-  const strength=Math.min(1.55,atk()/stagePower(S.l)[0])
+  const strength=(1+.02*craft44.rank(1))*Math.min(1.55,atk()/stagePower(S.l)[0])
   if(k===0)strike(b.target,24*strength)
   if(k===1)b.foe.forEach((_,i)=>strike(i,22*strength))
   if(k===3){strike(b.target,55+S.relic*6);b.cd=4}
@@ -4004,7 +4098,7 @@ const squad43=(()=>{
    if(!v)return
    const i=b.foe[b.target]?b.target:b.foe.findIndex(Boolean)
    const npc=o&&j===0
-   const amount=npc?17+2*o.bond+Math.max(-5,Math.min(5,o.l-S.l)):16+colony()*3
+   const amount=npc?17+2*o.bond+Math.max(-5,Math.min(5,o.l-S.l)):16+colony()*3+craft44.rank(4)
    if(npc&&b.round%3===2&&S.hp<hpMax()*.55)S.hp=Math.min(hpMax(),S.hp+Math.ceil(.18*hpMax()))
    else strike(i,amount)
   })
@@ -4018,7 +4112,7 @@ const squad43=(()=>{
   let loss=0
   b.foe.forEach((v,i)=>{
    if(!v)return
-   const j=targets[i],d=(heavy(b,i)?36:17)*(k===2?.2:1)*(b.form===1?.75:1)*(S.art41===3&&b.round<2?.85:1)
+   const j=targets[i],d=(heavy(b,i)?36:17)*(k===2?.2-.02*craft44.rank(2):1)*(b.form===1?.75:1)*(S.art41===3&&b.round<2?.85:1)
    if(j)b.ally[j-1]=Math.max(0,b.ally[j-1]-Math.ceil(d))
    else loss+=Math.ceil(hpMax()*d/100)
   })

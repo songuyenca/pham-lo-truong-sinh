@@ -102,6 +102,7 @@ const life40=(()=>{
    const e=dynasty39.event(w,id)
    if(!e.row&&e.end>S.m&&e.end<=end)missed.push(e.title)
   }
+  if(S.craft44?.order?.end<=end)missed.push('Hạn đơn Bách nghệ')
   const xp=Math.max(0,Math.min(need()-S.x,sitGain40()*[1,.4,.25,0][g]*m/6))
   const tox=Math.min(S.tox,[5,15,3,0][g]*m/6)
   const gain=Math.min(60-p.wis,g===2?Math.floor(m/3):0)

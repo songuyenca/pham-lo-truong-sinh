@@ -5,7 +5,7 @@ const EV=[
 function go(){if(!PLACE[tab]?.[4]||S.l<PLACE[tab][3]||F||E!=null)return;time(3);if(!S)return;if(resolveFate())return;const p=PLACE[tab],r=R(1);
  if(tab=='cam'&&S.c.main<3&&(r<.35+luck()||(S.dry||0)>=4)){const nm=MAIN[S.c.main++];S.dry=0;S.seed.push(nm);return log('Đào được mầm '+nm+'! Hãy trồng ở dược viên.')}
  if(tab=='cam'&&S.c.main<3)S.dry=(S.dry||0)+1;
- if(r<(way(5)?.30:.20)+originEffect36('event',0)+destiny38.bonus('event')/100){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
+ if(r<(way(5)?.30:.20)+originEffect36('event',0)+(destiny38.bonus('event')+craft44.rank(7))/100){E=regionEvent();log('Gặp cơ duyên tại '+p[0]+'.');return}
  if(r<.4+luck()){const g=15+I(20);S.stone+=g;return log('Hái được linh vật, bán '+g+' linh thạch.')}
  const k=.8+R(.4);const enemy=[p[4],...SPECIES[tab]][I(3)];log('Chạm trán '+enemy+' tại '+p[0]+'.');F={n:enemy,hp:p[5]*k|0,max:p[5]*k|0,a:p[6]*k|0};trainEnemy(tab,k)}
 // Original optional campaign. Four chapters per cycle, preserving all main-story rewards.

@@ -24,6 +24,9 @@ for(let n=0;n<3000;n++){
  if(old.run('S.l===TOP'))break
  if(old.run('S.q===13&&!S.sky&&!F&&E==null'))old.run('skyStart();draw()')
  if(old.run('S.sky&&!F&&crossroads()&&!skyDue()'))old.run('destiny(1);draw()')
+ if(old.run("typeof wound42!=='undefined'&&!auto&&!!wound42.warning()")){
+  old.run("if(wound42.active())wound42.rest();else fight(guardMove(intent())&&!F.blocked?'g':F.focus>=3?'s':'a');draw()")
+ }
  if(old.run('!auto'))old.run('setAuto()')
  old.timers[4000]()
 }
