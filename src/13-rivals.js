@@ -8,7 +8,7 @@ function rivals(){S.npc??=NAMES.map((n,i)=>{const g=gen(),o=Object.assign(fresh(
  const hours=Math.min(12,Math.max(0,Math.floor((stamp-base)/3600000)))
  S.rivalTime=hours===12||base>stamp?stamp:base+hours*3600000
  S.rivalMonths=(S.rivalMonths||0)+hours*6
- const now=S.m+S.rivalMonths;for(const o of S.npc){for(let i=0;i<40&&!o.dead&&o.m<now;i++){const l=o.l;asBot(o,step);recordRival(o,l)};o.log.length=0}}
+ const now=S.m+S.rivalMonths;for(const o of S.npc){for(let i=0;i<40&&!o.dead&&o.m<now+(o.offset45||0);i++){const l=o.l;asBot(o,step);recordRival(o,l)};o.log.length=0}}
 const sects=['Hoàng Phong Cốc','Yểm Nguyệt Tông','Linh Thú Sơn','Cự Kiếm Môn','Thanh Hư Môn','Tán tu']
 function note(o,event){
  o.events??=[]
@@ -54,6 +54,7 @@ function parley(i,kind){
 const duelOdds=o=>Math.max(10,Math.min(90,50+(sense41.hidden()?6:0)+(S.l-o.l)*7+Math.min(8,S.i.phu)-Math.min(8,o.i.phu)))
 function readRival(o,i){
  const a=unpackGame(JSON.stringify({...o,name:NAMES[i],npc:null,enc:{fight:o.F,event:o.E,area:o.area}}),true)[0]
+ if(Number.isFinite(o.offset45)&&o.offset45>0&&o.offset45<=a.m)a.offset45=o.offset45
  a.bot=1;a.F=a.enc?.fight||null;a.E=a.enc?.event??null;a.area=keys34.includes(o.area)?o.area:'dong';delete a.enc
  a.bond=Number.isInteger(o.bond)&&Math.abs(o.bond)<=3?o.bond:0
  a.sect=sects.includes(o.sect)?o.sect:null

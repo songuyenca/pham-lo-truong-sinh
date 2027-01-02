@@ -1,5 +1,13 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v44
+Phàm Lộ Trường Sinh · v45
+
+## v45 · Luân hồi truyền thừa · Quy Ẩn
+
+Chuyển sinh khi hết thọ hoặc tự nguyện sau Phi Thăng. Sau chuyển sinh, mở Luân hồi chọn di vật và gặp lại người còn sống khi đủ 17 tuổi. Giữ 20 bản tổng kết gần nhất, 1/5 cảm ngộ và 1/5 điểm nghề giỏi nhất, giữ nguyên truyền thừa cũ. Tài khoản ngoại tuyến hơn 7 ngày chuyển toàn bộ nhân vật sang Quy Ẩn và trở lại khi đăng nhập. Kỷ lục vẫn giữ nguyên. Tài khoản chưa có mốc được 7 ngày kể từ khi ra v45.
+
+Khi còn bất kỳ phiên đăng nhập nào, tài khoản vẫn hoạt động. Trong online/{uid}, lastSeen lưu thời điểm rời máy chủ và lobby-* đánh dấu kết nối tài khoản. Cả hai loại bản ghi đều bị loại khỏi danh sách Online. Không có lịch sử ngoại tuyến trước v45 nên dùng mốc chuyển tiếp ngày 02/01/2027. Cần tải lại mọi tab cũ. Không cần chạy tác vụ dọn dữ liệu, không xóa hồ sơ và không sửa kỷ lục.
+
+Kiểm tra bằng python check.py và qa/past45.cjs. Tiến độ 10/10 nhóm nâng cấp. Giữ dữ liệu nhân vật cũ và Firebase Rules.
 
 ## v44 · Bách nghệ · đơn hàng tu tiên
 

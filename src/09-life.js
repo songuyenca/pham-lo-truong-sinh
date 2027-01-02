@@ -154,7 +154,7 @@ const life37=(()=>{
   }
   const missing=Array.from({length:s.l},(_,i)=>i+1).some(i=>!a['l'+i])
   const ending=s.dead?'Thọ nguyên đã tận. Đạo đồ của '+name+' dừng lại ở '+realm(s.l)+'.':s.l===32?'Đường cũ khép lại giữa biển mây.':'Nay '+name+' đã tu đến '+realm(s.l)+'. Trang kế tiếp vẫn còn để ngỏ.'
-  return (missing?'<small>Bản lưu cũ thiếu một số năm đột phá. Chỉ những mốc còn ghi nhận được mới có trong truyện.</small>':'')+
+  return past45.recap(s)+(missing?'<small>Bản lưu cũ thiếu một số năm đột phá. Chỉ những mốc còn ghi nhận được mới có trong truyện.</small>':'')+
    [...groups].map(([year,events])=>'<section><b>'+year+' tuổi</b>'+events.map(r=>'<p'+(r.major?' class="gate37"':'')+'>'+esc(r.text)+'</p>').join('')+'</section>').join('')+
    '<footer>'+age(s.m)+' tuổi · '+esc(ending)+'</footer>'
  }

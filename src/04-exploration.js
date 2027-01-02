@@ -63,11 +63,12 @@ function seaLoot(){
 }
 function rebirth(name){
  const old=DB[name]
+ if(!old||!old.dead&&old.l!==TOP)return
  if(!confirm('Chuyển sinh sẽ thay thế kiếp cũ. Giữ truyền thừa từ Trúc Cơ, các ấn Tàn đồ và cộng 50 linh thạch mỗi kiếp, tối đa 250. Nên xuất bản lưu trước.'))return
  const g=destiny38.rollNew();S=fresh(name,g.r,I(PER.length),g.e);S.seed38=g.seed38
  birth36(old.origin36)
  S.legacy=[...new Set([...(old.legacy||[]),...(old.way&&old.l>=13?[old.way]:[])])];S.g=old.g||'nam';S.rebirth=(old.rebirth||0)+1;S.marks=old.marks||0;S.stone+=Math.min(250,50*S.rebirth);S.hp=hpMax()
- auto=0;F=E=null;tab='map';view='';page='home';log('Kiếp thứ '+(S.rebirth+1)+'. Bình cũ vẫn còn trên tay.')
+ auto=0;F=E=null;tab='map';view='past45';page='home';past45.inherit(old);log('Kiếp thứ '+(S.rebirth+1)+'. Bình cũ vẫn còn trên tay.')
 }
 
 function choose(j){const result=EV[E][1][j][1]();life37.choice(E,j,result);log(result);E=null}

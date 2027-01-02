@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),{run}=require('./engine.cjs')(process.argv[2])
+run(`S=fresh('Mây',0,0,EL.slice());S.l=13;S.way=1;S.m=120;S.hp=hpMax();draw()
+S.npc[0].bond=2;S.npc[1].bond=-2;S.npc[2].dead=1;S.npc[2].bond=3
+S.npc[0].dead=S.npc[1].dead=0
+const oldAge=S.npc[0].m;life40.learn(30);craft44.read(S,{xp:[40,80]});S.dead=1;save()
+rebirth('Mây');draw();const ore45=S.ore||0;past45.claim(2);save();S=unpackGame(JSON.stringify(S))[0];past45.claim(2)`)
+assert(run('S.rebirth===1&&S.way!==1&&S.legacy.includes(1)&&S.ore===ore45+3&&S.path40.wis===6&&S.craft44.xp[1]===16'))
+assert(run('S.npc[0].offset45===oldAge&&!S.past45.leads.includes(2)&&S.past45.leads.includes(1)'))
+run('past45.find(0,true);time(12);past45.find(0,true);past45.find(0,true);past45.find(1,false)')
+assert(run('S.path40.wis===11&&S.ore===ore45+5&&S.npc[1].bond===-3&&life37.render(S).includes("Kiếp 1")'))
+run('const ts45=2000000000000,week=604800000,off45={lastSeen:{time:ts45}}')
+assert(run('!rank352.dormant(off45,ts45+week)&&rank352.dormant(off45,ts45+week+1)&&!rank352.dormant({...off45,other:{}},ts45+2*week)'))
+assert(run('rank352.dormant(null,ts45)&&!rank352.dormant(null,Date.UTC(2027,0,3))'))
+console.log('v45 records, inheritance, live ties, karma, duplicate claims and seven-day boundary passed')
+run("S.l=TOP;save();const old45=S;confirm=()=>false;rebirth(S.name)")
+assert(run('S===old45&&S.l===TOP'))
+run('confirm=()=>true;rebirth(S.name)')
+assert(run('S.l===0&&S.rebirth===2&&S.past45.lives.length===2'))

@@ -282,3 +282,4 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 .path40 button{max-width:100%;margin:3px 3px 3px 0;white-space:normal;min-height:44px}
 .path40 .warn40{color:#ffa381}
 .path40 select{display:block;width:100%;max-width:100%;margin:6px 0 14px;padding:10px;font-size:16px;background:#133538;color:#fff;border:1px solid #72ad99;border-radius:8px}
+.tabs352{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:380px){.tabs352{grid-template-columns:repeat(2,minmax(0,1fr))}}

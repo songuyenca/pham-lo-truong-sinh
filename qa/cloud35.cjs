@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict')
 const html=fs.readFileSync('index.html','utf8').replace('app.initializeApp(cfg)',"app.initializeApp({projectId:'demo-plts',apiKey:'test-only',appId:'test-app'})")
  .replace('const db=api.getDatabase(app,url)',"const db=api.getDatabase(app,'https://demo-plts-default-rtdb.firebaseio.com');api.connectDatabaseEmulator(db,'127.0.0.1',9000);window.rt={api,db}")
- .replace('return {start,stop,work,activity','window.watches=()=>[...state.listeners.keys(),...(state.readers||[]).map(()=>"young")];return {start,stop,work,activity')
+ .replace('return {start,stop,work,activity','window.shift45=d=>{state.offset=d*86400000;render()};window.watches=()=>[...state.listeners.keys(),...(state.readers||[]).map(()=>"young")];return {start,stop,work,activity')
  .replace('fs=api.getFirestore(project)',"fs=api.getFirestore(project);api.connectAuthEmulator(auth,'http://127.0.0.1:9098',{disableWarnings:true});api.connectFirestoreEmulator(fs,'127.0.0.1',8087);window.test35={api,auth,fs}")
 assert(html.includes('connectAuthEmulator'))
 const email='dao'+Date.now()+'@example.test'
@@ -154,10 +154,27 @@ async function test(){
   }
   return 'denied'
  },uid),'denied')
+ await p.evaluate(()=>shift45(8))
+ assert.equal(await p.locator('#list352 summary').count(),4)
+ await p.evaluate(()=>shift45(0))
  await q.close()
  await p.waitForFunction(()=>document.querySelector('#count352').textContent.endsWith('1'))
  assert.equal(await p.locator('#list352 summary').count(),4)
  console.log('Two accounts, rank order, invalid writes, session disconnect passed')
+ await p.waitForFunction(async uid=>{const {api,db}=rt;return (await api.get(api.ref(db,'online/'+uid+'/lastSeen/time'))).val()>0},uid)
+ await p.evaluate(()=>shift45(8))
+ await p.waitForFunction(()=>document.querySelectorAll('#list352 summary').length===1)
+ await p.click('#retired45')
+ assert.equal(await p.locator('#list352 summary').count(),3)
+ assert.equal(await p.locator('#list352 summary strong').first().textContent(),'—')
+ const back=await freshPage()
+ await login(back)
+ await p.waitForFunction(()=>document.querySelectorAll('#list352 summary').length===0)
+ await p.click('#all352')
+ assert.equal(await p.locator('#list352 summary').count(),4)
+ await p.evaluate(()=>shift45(0))
+ await back.close()
+ console.log('v45: account with three characters retired and returned on login')
  // A real successful gate, then a better result and an attempted regression.
  await p.evaluate(()=>{
   S.l=12;S.x=need();S.m=125;S.hp=hpMax();S.q=6;S.i.tc=1;S.tox=0
@@ -257,6 +274,11 @@ async function test(){
  await p.reload();await p.waitForSelector('#who')
  assert.deepEqual(await p.evaluate(()=>[DB['Mới'].art41,DB['Mới'].trauma42,DB['Mới'].root42-DB['Mới'].m]),[3,24,36])
  console.log('v42: technique, wounds and root recovery persisted')
+ await p.evaluate(()=>{enter('Mới');wound42.rest();wound42.rest();S.dead=1;save();rebirth('Mới');draw();past45.claim(0);craft44.accept(7);squad43.start(2,12,1);draw()})
+ await sync(p)
+ await p.reload();await p.waitForSelector('#who')
+ assert.deepEqual(await p.evaluate(()=>{const o=DB['Mới'];return [o.past45.lives[0][7],o.craft44.order.i,o.squad43.foe.length]}),[1,7,2])
+ console.log('v43–45: reincarnation, pending contract and team persisted')
  }catch(e){if(p)console.log((await p.locator('body').innerText()).slice(0,400));throw e}
  finally{await browser.close()}
 }
