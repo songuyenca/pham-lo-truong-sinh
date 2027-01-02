@@ -1,5 +1,11 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v46
+Phàm Lộ Trường Sinh · v47
+
+## v47 · Đồ giám đồng hành
+
+Ảnh 17–36 gồm ba công pháp Thần thức, ba trạng thái thương tích và thoát thân, cảnh thư nhà, cảnh dưỡng thương cùng 12 đạo hữu trong Nhân mạch, Bách nghệ và tổ đội. Xem trước ở #dong-hanh. Giới hạn HTML offline tăng lên 20 MB. Bản web tải ảnh riêng theo màn hình.
+
+Chạy python check.py và python build.py để kiểm tra. Giữ nguyên bản lưu, Firebase và tiến độ gameplay 10/10.
 
 ## v46 · Đồ giám Linh Giới
 

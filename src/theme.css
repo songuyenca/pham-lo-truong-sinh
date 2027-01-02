@@ -289,3 +289,8 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 }
 @keyframes drift46{from{transform:translateY(36px);opacity:.4}to{transform:translateY(-36px)}}
 @keyframes bolt46{from{opacity:.2}to{opacity:.92}}
+.friend47,.icon47{vertical-align:middle;object-fit:contain;margin-right:6px}
+.friend47{background:radial-gradient(ellipse,#72948088,transparent 72%);border-radius:12px}
+.icon47{width:42px;height:42px}
+.banner47{display:block;width:100%;height:clamp(104px,33vw,180px);object-fit:cover;object-position:center 64%;border-radius:10px;margin:0 0 12px}
+.path40 summary .friend47{margin-left:-6px}

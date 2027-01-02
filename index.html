@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 46</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091e23"><meta name="apple-mobile-web-app-title" content="Phàm Lộ"><title>Phàm Lộ Trường Sinh · Linh Giới | 47</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091e23;color:#f2ecd6;font:15px/1.5 system-ui}main{max-width:820px;margin:auto;padding:12px}
 .card{background:#102b30;border:1px solid #365452;border-radius:14px;padding:14px;margin-top:10px}svg{display:block;width:100%;border-radius:14px}
@@ -290,8 +290,13 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 }
 @keyframes drift46{from{transform:translateY(36px);opacity:.4}to{transform:translateY(-36px)}}
 @keyframes bolt46{from{opacity:.2}to{opacity:.92}}
+.friend47,.icon47{vertical-align:middle;object-fit:contain;margin-right:6px}
+.friend47{background:radial-gradient(ellipse,#72948088,transparent 72%);border-radius:12px}
+.icon47{width:42px;height:42px}
+.banner47{display:block;width:100%;height:clamp(104px,33vw,180px);object-fit:cover;object-position:center 64%;border-radius:10px;margin:0 0 12px}
+.path40 summary .friend47{margin-left:-6px}
 </style>
-<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.46</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
+<body><header><div class="mast"><span class="seal">山</span><div><b>Phàm Lộ Trường Sinh</b><small>LINH GIỚI　 /　 V.47</small></div><button id="audio343" onclick="soundToggle343()" aria-label="Âm thanh">Âm thanh</button><div id="sync">Lưu cục bộ</div></div></header>
 <div id="bar352"><button onclick="rank352.open(0)">♛　Thiên Đạo Bảng　<span id="place352"></span></button><button onclick="rank352.open(1)" id="count352">● Online</button><button id="road37" hidden onclick="life37.open()" aria-haspopup="dialog"></button></div>
 <dialog id="book37" aria-labelledby="title37"><header><h2 id="title37"></h2><button aria-label="Đóng Tiên Lộ" onclick="this.closest('dialog').close()">✕</button></header><article id="story37" tabindex="0"></article></dialog>
 <dialog id="board352" aria-labelledby="heading352"><div class="spread"><h2 id="heading352">Thiên Đạo Bảng</h2><button aria-label="Đóng bảng" onclick="this.closest('dialog').close()">✕</button></div><div class="tabs352"><button id="all352" onclick="rank352.open(0)">Xếp hạng</button><button id="live352" onclick="rank352.open(1)">Online</button><button id="young354" onclick="rank352.open(2)">Kỷ lục</button><button id="retired45" onclick="rank352.open(3)">Quy Ẩn</button></div><small id="hint352"></small><div id="list352"></div><small id="foot352"></small></dialog>
@@ -457,7 +462,7 @@ const EL=[['Kim','#f6e7a1'],['Mộc','#8fe09a'],['Thủy','#8cc8ff'],['Hỏa','#
 const ROOT=[['Ngụy linh căn (ngũ hệ)',34,1,.25,5],['Ngụy linh căn (tứ hệ)',32,1.3,.18,4],['Chân linh căn (tam hệ)',20,1.7,.1,3],['Chân linh căn (song hệ)',10,2.3,.05,2],['Dị linh căn',3,3,0,1],['Thiên linh căn',1,3.8,0,1]];
 const PLACE={dong:['Động phủ','#98c3b9','#f5e5be'],cho:['Phường thị','#c9834f','#f7e0b0'],son:['Rừng Thái Nam','#7fb58f','#e8efc0',0,'Sói yêu',50,8],cam:['Huyết Sắc Cấm Địa','#7a3440','#e8a070',7,'Ngô công độc',160,26],hai:['Loạn Tinh Hải','#24527a','#9fd0d8',13,'Yêu thú biển',330,52],hu:['Hư Thiên Điện','#1d1c44','#8a6fb0',16,'Khôi lỗi thủ điện',600,85]};
 let S=null,roll=null,n=0,F=null,E=null,tab='map',who='',DB={};
-const EXTRA={"artifact-bottle": "art/extra/artifact-bottle.webp", "artifact-cauldron": "art/extra/artifact-cauldron.webp", "artifact-heaven-sword": "art/extra/artifact-heaven-sword.webp", "artifact-mountain": "art/extra/artifact-mountain.webp", "artifact-ruler": "art/extra/artifact-ruler.webp", "artifact-wings": "art/extra/artifact-wings.webp", "boss-anh-toc": "art/extra/boss-anh-toc.webp", "boss-bang-sat": "art/extra/boss-bang-sat.webp", "boss-co-thu": "art/extra/boss-co-thu.webp", "boss-ma-kim": "art/extra/boss-ma-kim.webp", "boss-ma-luong": "art/extra/boss-ma-luong.webp", "boss-ma-ton": "art/extra/boss-ma-ton.webp", "boss-minh-loi": "art/extra/boss-minh-loi.webp", "boss-minh-trung-mau": "art/extra/boss-minh-trung-mau.webp", "boss-nguyen-sat": "art/extra/boss-nguyen-sat.webp", "boss-phan-than": "art/extra/boss-phan-than.webp", "boss-tam-ma": "art/extra/boss-tam-ma.webp", "boss-tu-la-thu": "art/extra/boss-tu-la-thu.webp", "elite-cam": "art/extra/elite-cam.webp", "elite-hai": "art/extra/elite-hai.webp", "elite-hu": "art/extra/elite-hu.webp", "elite-son": "art/extra/elite-son.webp", "lure": "art/extra/lure.webp", "map-12": "art/extra/map-12.webp", "map-13": "art/extra/map-13.webp", "map-18": "art/extra/map-18.webp", "map-19": "art/extra/map-19.webp", "map-26": "art/extra/map-26.webp", "map-30": "art/extra/map-30.webp", "mind-desire": "art/extra/mind-desire.webp", "mind-illusion": "art/extra/mind-illusion.webp", "mind-realm": "art/extra/mind-realm.webp", "mind-wrath": "art/extra/mind-wrath.webp", "mob-13-01": "art/extra/mob-13-01.webp", "mob-cam-01": "art/extra/mob-cam-01.webp", "mob-cam-02": "art/extra/mob-cam-02.webp", "mob-hai-01": "art/extra/mob-hai-01.webp", "mob-hai-02": "art/extra/mob-hai-02.webp", "mob-hu-01": "art/extra/mob-hu-01.webp", "mob-hu-02": "art/extra/mob-hu-02.webp", "mob-son-01": "art/extra/mob-son-01.webp", "mob-son-02": "art/extra/mob-son-02.webp", "move-charge": "art/extra/move-charge.webp", "move-crush": "art/extra/move-crush.webp", "move-drain": "art/extra/move-drain.webp", "move-heavy": "art/extra/move-heavy.webp", "move-mirror": "art/extra/move-mirror.webp", "move-normal": "art/extra/move-normal.webp", "move-open": "art/extra/move-open.webp", "move-rend": "art/extra/move-rend.webp", "move-venom": "art/extra/move-venom.webp", "nam-dt": "art/extra/nam-dt.webp", "nam-hop-01": "art/extra/nam-hop-01.webp", "nam-hop-02": "art/extra/nam-hop-02.webp", "nam-hop-03": "art/extra/nam-hop-03.webp", "nam-lh-01": "art/extra/nam-lh-01.webp", "nam-lh-02": "art/extra/nam-lh-02.webp", "nam-lh-03": "art/extra/nam-lh-03.webp", "nam-pt": "art/extra/nam-pt.webp", "nu-dt": "art/extra/nu-dt.webp", "nu-hop-01": "art/extra/nu-hop-01.webp", "nu-hop-02": "art/extra/nu-hop-02.webp", "nu-hop-03": "art/extra/nu-hop-03.webp", "nu-lh-01": "art/extra/nu-lh-01.webp", "nu-lh-02": "art/extra/nu-lh-02.webp", "nu-lh-03": "art/extra/nu-lh-03.webp", "nu-pt": "art/extra/nu-pt.webp", "path-alchemy": "art/extra/path-alchemy.webp", "path-body": "art/extra/path-body.webp", "path-formation": "art/extra/path-formation.webp", "path-sword": "art/extra/path-sword.webp", "path-wanderer": "art/extra/path-wanderer.webp", "pet-beetle-02": "art/extra/pet-beetle-02.webp", "pet-beetle-03": "art/extra/pet-beetle-03.webp", "pet-fox": "art/extra/pet-fox.webp", "pet-frost": "art/extra/pet-frost.webp", "pet-hun": "art/extra/pet-hun.webp", "pet-leopard": "art/extra/pet-leopard.webp", "pill-04": "art/extra/pill-04.webp", "pill-05": "art/extra/pill-05.webp", "pill-06": "art/extra/pill-06.webp", "pill-ht": "art/extra/pill-ht.webp", "pill-htd": "art/extra/pill-htd.webp", "pill-ka": "art/extra/pill-ka.webp", "pill-tc": "art/extra/pill-tc.webp", "seal-cam": "art/extra/seal-cam.webp", "seal-hai": "art/extra/seal-hai.webp", "seal-hu": "art/extra/seal-hu.webp", "seal-son": "art/extra/seal-son.webp", "skill-bang": "art/extra/skill-bang.webp", "skill-hoa": "art/extra/skill-hoa.webp", "skill-kim": "art/extra/skill-kim.webp", "skill-loi": "art/extra/skill-loi.webp", "skill-moc": "art/extra/skill-moc.webp", "skill-phong": "art/extra/skill-phong.webp", "skill-tho": "art/extra/skill-tho.webp", "skill-thuy": "art/extra/skill-thuy.webp", "swarm": "art/extra/swarm.webp", "tribulation-01": "art/extra/tribulation-01.webp", "tribulation-02": "art/extra/tribulation-02.webp", "tribulation-03": "art/extra/tribulation-03.webp", "world-linh": "art/extra/world-linh.webp", "world-ma": "art/extra/world-ma.webp"}
+const EXTRA={"art-ho-than": "art/extra/art-ho-than.webp", "art-liem-tuc": "art/extra/art-liem-tuc.webp", "art-minh-tam": "art/extra/art-minh-tam.webp", "artifact-bottle": "art/extra/artifact-bottle.webp", "artifact-cauldron": "art/extra/artifact-cauldron.webp", "artifact-heaven-sword": "art/extra/artifact-heaven-sword.webp", "artifact-mountain": "art/extra/artifact-mountain.webp", "artifact-ruler": "art/extra/artifact-ruler.webp", "artifact-wings": "art/extra/artifact-wings.webp", "boss-anh-toc": "art/extra/boss-anh-toc.webp", "boss-bang-sat": "art/extra/boss-bang-sat.webp", "boss-co-thu": "art/extra/boss-co-thu.webp", "boss-ma-kim": "art/extra/boss-ma-kim.webp", "boss-ma-luong": "art/extra/boss-ma-luong.webp", "boss-ma-ton": "art/extra/boss-ma-ton.webp", "boss-minh-loi": "art/extra/boss-minh-loi.webp", "boss-minh-trung-mau": "art/extra/boss-minh-trung-mau.webp", "boss-nguyen-sat": "art/extra/boss-nguyen-sat.webp", "boss-phan-than": "art/extra/boss-phan-than.webp", "boss-tam-ma": "art/extra/boss-tam-ma.webp", "boss-tu-la-thu": "art/extra/boss-tu-la-thu.webp", "elite-cam": "art/extra/elite-cam.webp", "elite-hai": "art/extra/elite-hai.webp", "elite-hu": "art/extra/elite-hu.webp", "elite-son": "art/extra/elite-son.webp", "lure": "art/extra/lure.webp", "map-12": "art/extra/map-12.webp", "map-13": "art/extra/map-13.webp", "map-18": "art/extra/map-18.webp", "map-19": "art/extra/map-19.webp", "map-26": "art/extra/map-26.webp", "map-30": "art/extra/map-30.webp", "mind-desire": "art/extra/mind-desire.webp", "mind-illusion": "art/extra/mind-illusion.webp", "mind-realm": "art/extra/mind-realm.webp", "mind-wrath": "art/extra/mind-wrath.webp", "mob-13-01": "art/extra/mob-13-01.webp", "mob-cam-01": "art/extra/mob-cam-01.webp", "mob-cam-02": "art/extra/mob-cam-02.webp", "mob-hai-01": "art/extra/mob-hai-01.webp", "mob-hai-02": "art/extra/mob-hai-02.webp", "mob-hu-01": "art/extra/mob-hu-01.webp", "mob-hu-02": "art/extra/mob-hu-02.webp", "mob-son-01": "art/extra/mob-son-01.webp", "mob-son-02": "art/extra/mob-son-02.webp", "move-charge": "art/extra/move-charge.webp", "move-crush": "art/extra/move-crush.webp", "move-drain": "art/extra/move-drain.webp", "move-heavy": "art/extra/move-heavy.webp", "move-mirror": "art/extra/move-mirror.webp", "move-normal": "art/extra/move-normal.webp", "move-open": "art/extra/move-open.webp", "move-rend": "art/extra/move-rend.webp", "move-venom": "art/extra/move-venom.webp", "nam-dt": "art/extra/nam-dt.webp", "nam-hop-01": "art/extra/nam-hop-01.webp", "nam-hop-02": "art/extra/nam-hop-02.webp", "nam-hop-03": "art/extra/nam-hop-03.webp", "nam-lh-01": "art/extra/nam-lh-01.webp", "nam-lh-02": "art/extra/nam-lh-02.webp", "nam-lh-03": "art/extra/nam-lh-03.webp", "nam-pt": "art/extra/nam-pt.webp", "npc-01": "art/extra/npc-01.webp", "npc-02": "art/extra/npc-02.webp", "npc-03": "art/extra/npc-03.webp", "npc-04": "art/extra/npc-04.webp", "npc-05": "art/extra/npc-05.webp", "npc-06": "art/extra/npc-06.webp", "npc-07": "art/extra/npc-07.webp", "npc-08": "art/extra/npc-08.webp", "npc-09": "art/extra/npc-09.webp", "npc-10": "art/extra/npc-10.webp", "npc-11": "art/extra/npc-11.webp", "npc-12": "art/extra/npc-12.webp", "nu-dt": "art/extra/nu-dt.webp", "nu-hop-01": "art/extra/nu-hop-01.webp", "nu-hop-02": "art/extra/nu-hop-02.webp", "nu-hop-03": "art/extra/nu-hop-03.webp", "nu-lh-01": "art/extra/nu-lh-01.webp", "nu-lh-02": "art/extra/nu-lh-02.webp", "nu-lh-03": "art/extra/nu-lh-03.webp", "nu-pt": "art/extra/nu-pt.webp", "path-alchemy": "art/extra/path-alchemy.webp", "path-body": "art/extra/path-body.webp", "path-formation": "art/extra/path-formation.webp", "path-sword": "art/extra/path-sword.webp", "path-wanderer": "art/extra/path-wanderer.webp", "pet-beetle-02": "art/extra/pet-beetle-02.webp", "pet-beetle-03": "art/extra/pet-beetle-03.webp", "pet-fox": "art/extra/pet-fox.webp", "pet-frost": "art/extra/pet-frost.webp", "pet-hun": "art/extra/pet-hun.webp", "pet-leopard": "art/extra/pet-leopard.webp", "pill-04": "art/extra/pill-04.webp", "pill-05": "art/extra/pill-05.webp", "pill-06": "art/extra/pill-06.webp", "pill-ht": "art/extra/pill-ht.webp", "pill-htd": "art/extra/pill-htd.webp", "pill-ka": "art/extra/pill-ka.webp", "pill-tc": "art/extra/pill-tc.webp", "scene-duong-thuong": "art/extra/scene-duong-thuong.webp", "scene-thu-nha": "art/extra/scene-thu-nha.webp", "seal-cam": "art/extra/seal-cam.webp", "seal-hai": "art/extra/seal-hai.webp", "seal-hu": "art/extra/seal-hu.webp", "seal-son": "art/extra/seal-son.webp", "skill-bang": "art/extra/skill-bang.webp", "skill-hoa": "art/extra/skill-hoa.webp", "skill-kim": "art/extra/skill-kim.webp", "skill-loi": "art/extra/skill-loi.webp", "skill-moc": "art/extra/skill-moc.webp", "skill-phong": "art/extra/skill-phong.webp", "skill-tho": "art/extra/skill-tho.webp", "skill-thuy": "art/extra/skill-thuy.webp", "state-can-co": "art/extra/state-can-co.webp", "state-nguyen-anh": "art/extra/state-nguyen-anh.webp", "state-trong-thuong": "art/extra/state-trong-thuong.webp", "swarm": "art/extra/swarm.webp", "tribulation-01": "art/extra/tribulation-01.webp", "tribulation-02": "art/extra/tribulation-02.webp", "tribulation-03": "art/extra/tribulation-03.webp", "world-linh": "art/extra/world-linh.webp", "world-ma": "art/extra/world-ma.webp"}
 function art(id,alt,cls='extra'){
  return EXTRA[id]?'<img class="'+cls+'" alt="'+alt+'" src="'+EXTRA[id]+'">':''
 }
@@ -1270,7 +1275,7 @@ function btn(t,f,off,c){
  return `<button class="${c||''}" ${off?'disabled':''} onclick="idle();${command};${/reroll|begin/.test(f)?'':'draw()'}">${t}</button>`
 }
 const SC={set h(v){if(v!==this.v){this.v=v;$('scene').innerHTML=v}}};
-function scene(){if(S?.squad43){SC.h=squad43.scene();return}const frame46=art46.scene();if(frame46){SC.h=frame46;return}if(special351())return;if(showPreview()){SC.h=auraScene(auraLevels[previewStage],previewSex,[],auraNames[previewStage]);return}if(S&&!F&&tab=='map'){SC.h=worldMap();return}if(!S){SC.h='<div class="title"><img src="'+(roll?HALLIMG:TITLEIMG)+'" alt="">'+(roll?'':'<h1>Phàm Lộ Trường Sinh</h1>')+'</div>';return}const p=PLACE[S?tab:'dong'],e=S?S.e:roll?roll.e:[];
+function scene(){if(S?.squad43){SC.h=squad43.scene();return}if(art47.preview()){SC.h=art47.scene();return}const frame46=art46.scene();if(frame46){SC.h=frame46;return}if(special351())return;if(showPreview()){SC.h=auraScene(auraLevels[previewStage],previewSex,[],auraNames[previewStage]);return}if(S&&!F&&tab=='map'){SC.h=worldMap();return}if(!S){SC.h='<div class="title"><img src="'+(roll?HALLIMG:TITLEIMG)+'" alt="">'+(roll?'':'<h1>Phàm Lộ Trường Sinh</h1>')+'</div>';return}const p=PLACE[S?tab:'dong'],e=S?S.e:roll?roll.e:[];
  const hill=(y,c,s)=>{let d='M0 260';for(let x=0;x<=800;x+=20)d+=`L${x} ${y+Math.sin(x*.017+s)*30+Math.sin(x*.07+s)*9}`;return `<path fill="${c}" d="${d}V260Z"/>`};
  if(S&&!F&&tab=='cho'){const pins={dan:['Đan Dược Các',175,470],thao:['Linh Thảo Trai',420,465],dau:['Đấu giá hội',545,215],tan:['Quầy tán tu',595,590],phu:['Phù Khí Phường',1165,385],ban:['Thu mua',1150,600]};
  SC.h=`<svg viewBox="0 0 1344 756"><image href="${CHOIMG}" width="1344" height="756"/>`+Object.entries(pins).map(([k,[t,x,y]])=>`<g style="cursor:pointer" onclick="view='';stall='${k}';draw()"><rect x="${x-135}" y="${y-34}" width="270" height="58" rx="29" fill="${k==stall?'#f3d198':'#0b2227'}" fill-opacity=".92" stroke="#f3d198" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="30" font-weight="600" fill="${k==stall?'#162c2d':'#f2ecd6'}">${t}</text></g>`).join('')+'</svg>';return}
@@ -1649,7 +1654,7 @@ function draw(){
  scene();animate351();const a=$('app'),side=$('side')
  $('layout').className=!S?'guest':F?'combat':''
  if(!S){side.innerHTML='';view=view==='help'?'help':''}
- if(!S){if(!who){a.innerHTML=art46.preview()?art46.menu():demo351()?menu351():showPreview()?preview342():cloud35.screen();return}resumeRoll()
+ if(!S){if(!who){a.innerHTML=art47.preview()?art47.menu():art46.preview()?art46.menu():demo351()?menu351():showPreview()?preview342():cloud35.screen();return}resumeRoll()
  const r=roll&&ROOT[roll.r]
  a.innerHTML=`<div class="card" style="text-align:center"><h2>Trắc linh căn</h2>${sexPick()}<small>Nhân vật: <b>${esc(who)}</b></small><br>${r?roll.e.map(x=>`<span class="orb" style="background:${x[1]}">${x[0]}</span>`).join('')+`<h3>${r[0]}</h3><div>Tốc độ tu luyện ×${r[2]} · Cơ duyên +${r[3]*100|0}%</div>`:'<p>Đặt tay lên đá trắc linh.</p>'}<small>Đã trắc ${n}/5 lần · Còn ${5-n} lượt riêng cho nhân vật này. ${n?'Hồi đủ lúc '+new Date(allowance.end).toLocaleString('vi-VN')+'.':'Hồi đủ sau 24 giờ từ lượt đầu.'} Nhập đạo sẽ giữ kết quả trắc gần nhất.</small><div>${btn(r?'Trắc lại':'Trắc linh căn','reroll()',n>=5)}</div>${r?destiny38.panel(roll,true)+originPicker36():''}${r?btn('Nhập đạo','begin()',0,'g'):''}</div><div class="card"><small>${ROOT.map(x=>x[0]+': '+x[1]+'%').join(' · ')}<br>Linh căn kém tu chậm nhưng cơ duyên dày hơn.</small></div>`+btn('← Quay lại đăng nhập',"who='';roll=null");return}
  const hurt=wound42.active()&&!F&&E==null&&!S.mind
@@ -1938,6 +1943,24 @@ const art46=(()=>{
 })()
 
 ;
+// Keep images out of saves. NPC indices follow the original NAMES roster.
+const art47=(()=>{
+ const id=i=>'npc-'+String(i+1).padStart(2,'0')
+ const src=i=>EXTRA[id(i)]
+ const portrait=i=>src(i)?'<img class="friend47" loading="lazy" width="68" height="68" alt="" src="'+src(i)+'">':''
+ const icon=k=>art(k,'','icon47')
+ const preview=()=>!S&&!who&&typeof location!=='undefined'&&location.hash==='#dong-hanh'
+ let chosen=0
+ function scene(){
+  return '<svg viewBox="0 0 1344 756" role="img" aria-label="'+NAMES[chosen]+'"><image href="'+PIC.son+'" width="1344" height="756"/><ellipse cx="672" cy="696" rx="180" ry="26" fill="#091e2377"/>'+actor351(src(chosen),672,715,674)+'</svg>'
+ }
+ function menu(){
+  return '<section class="card"><small>ĐỒ GIÁM · ĐỒNG HÀNH</small><h2>'+NAMES[chosen]+'</h2><p>Gặp gỡ trong Nhân mạch, nhận đơn tại Bách nghệ. Khi giao tình dương, bạn có thể mời họ cùng phá trận.</p><div class="choices351">'+NAMES.map((n,i)=>'<button class="'+(chosen===i?'g':'')+'" onclick="art47.pick('+i+')">'+n+'</button>').join('')+'</div><hr><button onclick="location.hash=\'\'">Về màn hình đầu</button></section>'
+ }
+ return {src,portrait,icon,preview,scene,menu,pick(i){chosen=i;draw()}}
+})()
+
+;
 // Fixed encounter strength at area unlock. Both exploration and ordinary field hunts use it.
 const tactics=[
  ['rend','heavy','open','normal'],
@@ -2005,7 +2028,7 @@ function mindUI(){
 for(const [k,v] of Object.entries({rend:'break',mirror:'normal',drain:'venom',charge:'open',crush:'heavy'}))EXTRA['move-'+k]=EXTRA['move-'+v]
 
 ;
-// v46. Authentication belongs to Firebase. Guest saves stay in pltsv29.
+// v47. Authentication belongs to Firebase. Guest saves stay in pltsv29.
 // v35.4 stored one JSON string. Encode each top-level field independently
 // so Firestore can patch a single field even if it contains nested arrays.
 const cloud35=(()=>{
@@ -2375,14 +2398,14 @@ const cloud35=(()=>{
  }
  function screen(){
   const note='<p role="status" id="cloudNote">'+esc(message)+'</p>'
-  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=46">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
+  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=47">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
   if(mode==='failed'||mode==='loading')return '<section class="card access35"><h2>'+(mode==='failed'?'Chưa tải được tài khoản':user?'Đang tải nhân vật…':'Đang kết nối Firebase…')+'</h2>'+note+'<button onclick="cloud35.start()">Thử lại</button>'+(user?'<button onclick="cloud35.leave()">Đăng xuất</button>':'')+'<button onclick="cloud35.guest()">Chơi trên máy</button></section>'
   if(mode==='account'){
    if(account.working)return '<div class="card">Đang cập nhật nhân vật…</div>'
    return '<section class="card access35"><small>TÀI KHOẢN · FIREBASE</small><h2>'+esc(user.email||user.displayName||'Đạo hữu')+'</h2>'+controls()+'<button onclick="cloud35.reload()">Tải lại từ máy chủ</button><button onclick="cloud35.leave()">Đăng xuất tài khoản</button>'+(Object.keys(guestDB).length?'<p>Có '+Object.keys(guestDB).length+' nhân vật lưu riêng trên trình duyệt này.</p><button class="g" onclick="cloud35.migrate()">Sao chép nhân vật lên Firebase</button>':'')+'</section>'+loginView()
   }
   return `<section class="card access35">
-   <small>PHÀM LỘ TRƯỜNG SINH　·　V46</small>
+   <small>PHÀM LỘ TRƯỜNG SINH　·　V47</small>
    <h2>Đăng nhập</h2>
    <p>Tiếp tục tu luyện trên điện thoại và máy tính.</p>
    <button class="google35" onclick="cloud35.sign('google')">Đăng nhập bằng Google</button>
@@ -2393,7 +2416,7 @@ const cloud35=(()=>{
    <div class="actions"><button class="g" type="submit">Đăng nhập</button><button type="button" onclick="cloud35.sign('new')">Đăng ký</button></div>
    <button class="sub" type="button" onclick="cloud35.sign('reset')">Quên mật khẩu?</button></form>
    ${note}
-   <hr><button onclick="cloud35.guest()">Chơi trên máy</button><button onclick="location.hash='linh-canh'">Xem 9 cảnh giới</button><button onclick="location.hash='#than-thong'">Xem thần thông</button><button onclick="location.hash='#do-giam'">Đồ giám 12 trùm</button>
+   <hr><button onclick="cloud35.guest()">Chơi trên máy</button><button onclick="location.hash='linh-canh'">Xem 9 cảnh giới</button><button onclick="location.hash='#than-thong'">Xem thần thông</button><button onclick="location.hash='#do-giam'">Đồ giám 12 trùm</button><button onclick="location.hash='#dong-hanh'">Đồ giám đồng hành</button>
    <p><small>Nhân vật cũ vẫn ở trên máy. Đăng nhập rồi chọn sao chép để đồng bộ.</small></p>
   </section>`
  }
@@ -2529,7 +2552,7 @@ const craft44=(()=>{
   const c=S.craft44,a=c?.order
   const card=(i,j)=>{
    const [name,task,mat,,d,buff]=jobs[i]
-   return '<section><b>'+name+' · '+(c?.xp[i]||0)+'/100</b><p>'+esc(NAMES[j])+' · '+task+' ('+d+' tháng)<br>'+mat+' → '+fee(i,j)+' thạch</p><small>Mỗi 20 điểm · '+buff+'</small><br>'+
+   return '<section>'+art47.portrait(j)+'<b>'+name+' · '+(c?.xp[i]||0)+'/100</b><p>'+esc(NAMES[j])+' · '+task+' ('+d+' tháng)<br>'+mat+' → '+fee(i,j)+' thạch</p><small>Mỗi 20 điểm · '+buff+'</small><br>'+
     (a?'<p>Còn '+(a.end-S.m)+' tháng. '+issue(a)+'</p>'+btn('Giao đơn','craft44.deliver()',!!issue(a),'g')+btn('Hủy đơn −3 danh tiếng','craft44.cancel()'):btn('Nhận đơn · '+name,'craft44.accept('+i+')',locked()||S.m<c?.taken))+'</section>'
   }
   return '<div class="path40"><h2>Bách nghệ · Danh tiếng '+(c?.rep||0)+'/100</h2><small>Mỗi phiên chợ nhận một đơn, hạn 24 tháng. Khi giao sẽ tiêu hao nguyên liệu. Tiền công tăng theo tay nghề, danh tiếng và giao tình. Hủy hoặc quá hạn mất 3 danh tiếng.</small>'+
@@ -3044,7 +3067,9 @@ function levelHelp(){if(S.l>=22)return '<h3>'+realm()+'</h3>'+skyStatus()+'<p>V�
   if(S.l==21)s=t(enough34(),`Săn tại vùng Nguyên Anh trong Sơn hà (${S.c.core+(S.stock34?.cores[3]||0)}/8).`)+t(has('Cửu Khúc Linh Sâm',1500),'Thúc Linh Sâm đủ 1500 năm.');
   h+=(pill?'':s)+t(pill,`Luyện ${REC[m[0]][0]} ở Lò đan.`)+t(S.hp>=hpMax()*.9,'Máu từ 90% (bế quan để hồi).')+t(S.tox<=30,`Đan độc từ 30 trở xuống (đang ${S.tox}).`)}
  return h+`<p>${S.l<TOP&&S.x>=need()&&!unready()?'👉':'Sau đó'} bấm <b>Đột phá</b> ở Động phủ. Tỉ lệ hiện tại: ${chance()}%.</p>`}
-const GUIDE=`<h3>Đồ giám Linh Giới · v46</h3>
+const GUIDE=`<h3>Đồng hành · v47</h3>
+<p>Mở Đồ giám đồng hành ở màn hình đầu để xem 12 đạo hữu. Tìm họ trong Nhân mạch và Bách nghệ. Giao tình dương cho phép mời cùng phá trận. Thần thức và Trọng thương có biểu tượng riêng cho từng công pháp và trạng thái.</p>
+<h3>Đồ giám Linh Giới · v46</h3>
 <p>Ở màn hình đăng nhập, mở Đồ giám 12 trùm để xem hình và cách ứng phó. Khi trùm chuyển sang giai đoạn 2, hào quang chuyển đỏ và sức công tăng 15%.</p>
 <h3>Luân hồi truyền thừa · Quy Ẩn · v45</h3>
 <p>Chuyển sinh khi hết thọ hoặc tự nguyện sau Phi Thăng. Sau chuyển sinh, mở Luân hồi chọn di vật và gặp lại người còn sống khi đủ 17 tuổi. Giữ 20 bản tổng kết gần nhất, 1/5 cảm ngộ và 1/5 điểm nghề giỏi nhất, giữ nguyên truyền thừa cũ. Tài khoản ngoại tuyến hơn 7 ngày chuyển toàn bộ nhân vật sang Quy Ẩn và trở lại khi đăng nhập. Kỷ lục vẫn giữ nguyên. Tài khoản chưa có mốc được 7 ngày kể từ khi ra v45.</p>
@@ -3641,7 +3666,7 @@ const sense41=(()=>{
  }
  function panel(){
   return '<div class="path40"><h2>Thần thức · '+power()+'</h2><small>Tu vi, cảm ngộ và mỗi 5 năm tĩnh tu giúp dò sâu hơn. Tĩnh tu cộng tối đa 10 điểm. Chọn một công pháp trước trận.</small>'+
-   arts.map((a,i)=>'<section>'+btn(mode()===i+1?'Thu công · '+a:a,'sense41.select('+(mode()===i+1?0:i+1)+')',false,mode()===i+1?'g':'')+'<p>'+desc[i]+'</p></section>').join('')+
+   arts.map((a,i)=>'<section>'+art47.icon(['art-minh-tam','art-liem-tuc','art-ho-than'][i])+btn(mode()===i+1?'Thu công · '+a:a,'sense41.select('+(mode()===i+1?0:i+1)+')',false,mode()===i+1?'g':'')+'<p>'+desc[i]+'</p></section>').join('')+
    '<h3>Tình báo · tranh khoáng</h3>'+S.npc.map((_,i)=>scout(i)).join('')+'</div>'
  }
  return {panel,select,hidden,defense,preview,warn,power}
@@ -4047,12 +4072,12 @@ const life40=(()=>{
  function social(){
   const p=data(),left=p.meet-S.m
   const family=S.origin36===6?'Nghĩa thân ở Miếu Sơn Thần':'Gia đình · '+(origins36[S.origin36]?.[1]||'Cố hương')
-  return '<div class="path40"><h2>Nhân mạch</h2><section><b>'+family+' · '+p.kin+'/3</b><p>Mỗi lần về quê tăng một bậc thân tình. Sau một năm, thư nhà gửi số Tụ Khí Đan bằng bậc thân tình.</p>'+
+  return '<div class="path40"><h2>Nhân mạch</h2><section>'+art('scene-thu-nha','','banner47')+'<b>'+family+' · '+p.kin+'/3</b><p>Mỗi lần về quê tăng một bậc thân tình. Sau một năm, thư nhà gửi số Tụ Khí Đan bằng bậc thân tình.</p>'+
    (p.letter?btn(p.letter>S.m?'Thư về sau '+Math.ceil(p.letter-S.m)+' tháng':'Mở thư nhà · +'+p.kin+' đan','life40.letter()',p.letter>S.m):btn('Thăm nhà · 3 tháng, 10 thạch','life40.home()',S.stone<10||risk(3)))+'</section>'+
    '<p>'+roles.map((r,j)=>r+' · '+(NAMES[p.ties[j]]||'—')).join('<br>')+'</p><small>Giao tình ≥ 1 để bái người cao hơn hoặc nhận đồ đệ thấp hơn. Đạt 3 để kết duyên. Mỗi người một vai. Bất hòa cần làm lành trước khi luận đạo. '+(left>0?'Hẹn lại sau '+Math.ceil(left)+' tháng.':'Mỗi năm gặp một lần.')+'</small>'+
    S.npc.map((o,i)=>{
     const j=p.ties.indexOf(i),b=o.bond||0,act=(t,k,off)=>btn(t,'life40.meet('+i+','+k+')',off)
-    return '<details data-panel="tie40-'+i+'"><summary>'+o.name+' · '+(o.dead?'Đã khuất':j>=0?roles[j]:b<0?'Oán':b>=2?'Tri kỷ':b?'Bạn':'Sơ giao')+' ('+b+')</summary><p>'+realm(o.l)+' · '+p.past.filter(x=>x[1]===i).slice(-3).map(x=>memories[x[2]]).join(' · ')+'</p>'+
+    return '<details data-panel="tie40-'+i+'"><summary>'+art47.portrait(i)+o.name+' · '+(o.dead?'Đã khuất':j>=0?roles[j]:b<0?'Oán':b>=2?'Tri kỷ':b?'Bạn':'Sơ giao')+' ('+b+')</summary><p>'+realm(o.l)+' · '+p.past.filter(x=>x[1]===i).slice(-3).map(x=>memories[x[2]]).join(' · ')+'</p>'+
      (o.dead?'':act((b<0?'Hòa giải':b===0?'Kết giao':'Luận đạo +'+([5,4,3][j]??2)+' cảm ngộ')+' · 3 tháng',4,left>0||risk(3))+
      (j<0?roles.map((_,k)=>can(p,o,k)?act(memories[k],k,left>0):'').join(''):j===2?' Song tu hồi máu và giải độc.':j===1?' Đệ tử cũng tăng tu vi.':'')+
      btn('Tặng 30 thạch',"parley("+i+",'share')",S.stone<30||S.m<S.visitAt)+btn('Tranh khoáng',"parley("+i+",'duel')",S.m<S.visitAt))+
@@ -4296,7 +4321,7 @@ const squad43=(()=>{
  }
  function scene(){
   const b=S.squad43,p=lands[pick34(S)],o=S.npc[b.friend],spirit=EXTRA[colony()?'swarm':'pet-fox']
-  const allies=[hero()[0],o?hero(o.g||'nam',undefined,o.l)[0]:spirit,spirit]
+  const allies=[hero()[0],o?art47.src(b.friend)||hero(o.g||'nam',undefined,o.l)[0]:spirit,spirit]
   const unit=(src,x,y,hp,marked)=>'<g opacity="'+(hp?1:.25)+'">'+
    '<ellipse cx="'+x+'" cy="'+y+'" rx="102" ry="23" fill="#011b26aa" stroke="'+(marked?'#ffda72':'#83ffe2')+'" stroke-width="'+(marked?9:3)+'"/>'+
    actor351(src,x,y,265)+'<rect x="'+(x-75)+'" y="'+(y+22)+'" width="150" height="13" fill="#142329"/><rect x="'+(x-75)+'" y="'+(y+22)+'" width="'+1.5*hp+'" height="13" fill="'+(x<672?'#89eaba':'#ff9479')+'"/></g>'
@@ -4443,15 +4468,17 @@ const wound42=(()=>{
  const fatal=m=>16+(S.m+m)/12>=life()
  function panel(){
   const left=S.trauma42||S.sky.hurt*12,m=Math.min(left,12)
-  return '<section class="paper path40"><h2>Trọng thương</h2><p>Còn '+left+' tháng dưỡng thương. Auto đã dừng. Điều trị không tốn linh thạch.</p>'+
-   (scar()?'<p>Căn cơ bị tổn thương. Sau khi lành, có thể tĩnh dưỡng hoặc chờ tự hồi phục.</p>':'')+
+  return '<section class="paper path40"><h2>'+art47.icon('state-trong-thuong')+'Trọng thương</h2>'+art('scene-duong-thuong','','banner47')+
+   (S.soul42>S.m?'<p>'+art47.icon('state-nguyen-anh')+'Nguyên Anh đang hồi phục · còn '+Math.ceil(S.soul42-S.m)+' tháng mới có thể thoát thân lần nữa.</p>':'')+
+   '<p>Còn '+left+' tháng dưỡng thương. Auto đã dừng. Điều trị không tốn linh thạch.</p>'+
+   (scar()?'<p>'+art47.icon('state-can-co')+'Căn cơ bị tổn thương. Sau khi lành, có thể tĩnh dưỡng hoặc chờ tự hồi phục.</p>':'')+
    (fatal(m)?'<p class="warn40">Thọ nguyên sẽ cạn trong lần dưỡng thương này.</p>':'')+
    btn('Dưỡng thương · '+m+' tháng',(fatal(m)?"if(confirm('Thọ nguyên sẽ cạn. Tiếp tục?'))":'')+'wound42.rest()',false,'g')+'</section>'
  }
  function status(){
   if(!scar())return ''
   const m=S.root42-S.m
-  return '<div class="news39">Căn cơ tổn thương · tu vi từ bế quan giảm 20%, tự lành sau '+Math.ceil(m)+' tháng. '+
+  return '<div class="news39">'+art47.icon('state-can-co')+'Căn cơ tổn thương · tu vi từ bế quan giảm 20%, tự lành sau '+Math.ceil(m)+' tháng. '+
    btn('Tĩnh dưỡng · '+Math.ceil(m)+' tháng','wound42.mend()',fatal(m)||skyDue()||S.sky&&S.root42>=S.sky.next)+'</div>'
  }
  function warning(){

@@ -1,4 +1,4 @@
-// v46. Authentication belongs to Firebase. Guest saves stay in pltsv29.
+// v47. Authentication belongs to Firebase. Guest saves stay in pltsv29.
 // v35.4 stored one JSON string. Encode each top-level field independently
 // so Firestore can patch a single field even if it contains nested arrays.
 const cloud35=(()=>{
@@ -368,14 +368,14 @@ const cloud35=(()=>{
  }
  function screen(){
   const note='<p role="status" id="cloudNote">'+esc(message)+'</p>'
-  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=46">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
+  if(mode==='guest')return (hosted?'<button class="g" onclick="cloud35.start()">Đăng nhập để đồng bộ</button>':'<div class="card"><b>Bản offline · lưu trên máy</b><br><a href="https://songuyenca.github.io/pham-lo-truong-sinh/?v=47">Mở bản online để đăng nhập</a>. Dùng Xuất bản lưu để chuyển nhân vật.</div>')+loginView()
   if(mode==='failed'||mode==='loading')return '<section class="card access35"><h2>'+(mode==='failed'?'Chưa tải được tài khoản':user?'Đang tải nhân vật…':'Đang kết nối Firebase…')+'</h2>'+note+'<button onclick="cloud35.start()">Thử lại</button>'+(user?'<button onclick="cloud35.leave()">Đăng xuất</button>':'')+'<button onclick="cloud35.guest()">Chơi trên máy</button></section>'
   if(mode==='account'){
    if(account.working)return '<div class="card">Đang cập nhật nhân vật…</div>'
    return '<section class="card access35"><small>TÀI KHOẢN · FIREBASE</small><h2>'+esc(user.email||user.displayName||'Đạo hữu')+'</h2>'+controls()+'<button onclick="cloud35.reload()">Tải lại từ máy chủ</button><button onclick="cloud35.leave()">Đăng xuất tài khoản</button>'+(Object.keys(guestDB).length?'<p>Có '+Object.keys(guestDB).length+' nhân vật lưu riêng trên trình duyệt này.</p><button class="g" onclick="cloud35.migrate()">Sao chép nhân vật lên Firebase</button>':'')+'</section>'+loginView()
   }
   return `<section class="card access35">
-   <small>PHÀM LỘ TRƯỜNG SINH　·　V46</small>
+   <small>PHÀM LỘ TRƯỜNG SINH　·　V47</small>
    <h2>Đăng nhập</h2>
    <p>Tiếp tục tu luyện trên điện thoại và máy tính.</p>
    <button class="google35" onclick="cloud35.sign('google')">Đăng nhập bằng Google</button>
@@ -386,7 +386,7 @@ const cloud35=(()=>{
    <div class="actions"><button class="g" type="submit">Đăng nhập</button><button type="button" onclick="cloud35.sign('new')">Đăng ký</button></div>
    <button class="sub" type="button" onclick="cloud35.sign('reset')">Quên mật khẩu?</button></form>
    ${note}
-   <hr><button onclick="cloud35.guest()">Chơi trên máy</button><button onclick="location.hash='linh-canh'">Xem 9 cảnh giới</button><button onclick="location.hash='#than-thong'">Xem thần thông</button><button onclick="location.hash='#do-giam'">Đồ giám 12 trùm</button>
+   <hr><button onclick="cloud35.guest()">Chơi trên máy</button><button onclick="location.hash='linh-canh'">Xem 9 cảnh giới</button><button onclick="location.hash='#than-thong'">Xem thần thông</button><button onclick="location.hash='#do-giam'">Đồ giám 12 trùm</button><button onclick="location.hash='#dong-hanh'">Đồ giám đồng hành</button>
    <p><small>Nhân vật cũ vẫn ở trên máy. Đăng nhập rồi chọn sao chép để đồng bộ.</small></p>
   </section>`
  }

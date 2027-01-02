@@ -31,7 +31,7 @@ const sense41=(()=>{
  }
  function panel(){
   return '<div class="path40"><h2>Thần thức · '+power()+'</h2><small>Tu vi, cảm ngộ và mỗi 5 năm tĩnh tu giúp dò sâu hơn. Tĩnh tu cộng tối đa 10 điểm. Chọn một công pháp trước trận.</small>'+
-   arts.map((a,i)=>'<section>'+btn(mode()===i+1?'Thu công · '+a:a,'sense41.select('+(mode()===i+1?0:i+1)+')',false,mode()===i+1?'g':'')+'<p>'+desc[i]+'</p></section>').join('')+
+   arts.map((a,i)=>'<section>'+art47.icon(['art-minh-tam','art-liem-tuc','art-ho-than'][i])+btn(mode()===i+1?'Thu công · '+a:a,'sense41.select('+(mode()===i+1?0:i+1)+')',false,mode()===i+1?'g':'')+'<p>'+desc[i]+'</p></section>').join('')+
    '<h3>Tình báo · tranh khoáng</h3>'+S.npc.map((_,i)=>scout(i)).join('')+'</div>'
  }
  return {panel,select,hidden,defense,preview,warn,power}

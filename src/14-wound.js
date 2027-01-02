@@ -42,15 +42,17 @@ const wound42=(()=>{
  const fatal=m=>16+(S.m+m)/12>=life()
  function panel(){
   const left=S.trauma42||S.sky.hurt*12,m=Math.min(left,12)
-  return '<section class="paper path40"><h2>Trọng thương</h2><p>Còn '+left+' tháng dưỡng thương. Auto đã dừng. Điều trị không tốn linh thạch.</p>'+
-   (scar()?'<p>Căn cơ bị tổn thương. Sau khi lành, có thể tĩnh dưỡng hoặc chờ tự hồi phục.</p>':'')+
+  return '<section class="paper path40"><h2>'+art47.icon('state-trong-thuong')+'Trọng thương</h2>'+art('scene-duong-thuong','','banner47')+
+   (S.soul42>S.m?'<p>'+art47.icon('state-nguyen-anh')+'Nguyên Anh đang hồi phục · còn '+Math.ceil(S.soul42-S.m)+' tháng mới có thể thoát thân lần nữa.</p>':'')+
+   '<p>Còn '+left+' tháng dưỡng thương. Auto đã dừng. Điều trị không tốn linh thạch.</p>'+
+   (scar()?'<p>'+art47.icon('state-can-co')+'Căn cơ bị tổn thương. Sau khi lành, có thể tĩnh dưỡng hoặc chờ tự hồi phục.</p>':'')+
    (fatal(m)?'<p class="warn40">Thọ nguyên sẽ cạn trong lần dưỡng thương này.</p>':'')+
    btn('Dưỡng thương · '+m+' tháng',(fatal(m)?"if(confirm('Thọ nguyên sẽ cạn. Tiếp tục?'))":'')+'wound42.rest()',false,'g')+'</section>'
  }
  function status(){
   if(!scar())return ''
   const m=S.root42-S.m
-  return '<div class="news39">Căn cơ tổn thương · tu vi từ bế quan giảm 20%, tự lành sau '+Math.ceil(m)+' tháng. '+
+  return '<div class="news39">'+art47.icon('state-can-co')+'Căn cơ tổn thương · tu vi từ bế quan giảm 20%, tự lành sau '+Math.ceil(m)+' tháng. '+
    btn('Tĩnh dưỡng · '+Math.ceil(m)+' tháng','wound42.mend()',fatal(m)||skyDue()||S.sky&&S.root42>=S.sky.next)+'</div>'
  }
  function warning(){

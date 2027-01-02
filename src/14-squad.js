@@ -96,7 +96,7 @@ const squad43=(()=>{
  }
  function scene(){
   const b=S.squad43,p=lands[pick34(S)],o=S.npc[b.friend],spirit=EXTRA[colony()?'swarm':'pet-fox']
-  const allies=[hero()[0],o?hero(o.g||'nam',undefined,o.l)[0]:spirit,spirit]
+  const allies=[hero()[0],o?art47.src(b.friend)||hero(o.g||'nam',undefined,o.l)[0]:spirit,spirit]
   const unit=(src,x,y,hp,marked)=>'<g opacity="'+(hp?1:.25)+'">'+
    '<ellipse cx="'+x+'" cy="'+y+'" rx="102" ry="23" fill="#011b26aa" stroke="'+(marked?'#ffda72':'#83ffe2')+'" stroke-width="'+(marked?9:3)+'"/>'+
    actor351(src,x,y,265)+'<rect x="'+(x-75)+'" y="'+(y+22)+'" width="150" height="13" fill="#142329"/><rect x="'+(x-75)+'" y="'+(y+22)+'" width="'+1.5*hp+'" height="13" fill="'+(x<672?'#89eaba':'#ff9479')+'"/></g>'

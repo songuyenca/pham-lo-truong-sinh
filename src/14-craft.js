@@ -78,7 +78,7 @@ const craft44=(()=>{
   const c=S.craft44,a=c?.order
   const card=(i,j)=>{
    const [name,task,mat,,d,buff]=jobs[i]
-   return '<section><b>'+name+' · '+(c?.xp[i]||0)+'/100</b><p>'+esc(NAMES[j])+' · '+task+' ('+d+' tháng)<br>'+mat+' → '+fee(i,j)+' thạch</p><small>Mỗi 20 điểm · '+buff+'</small><br>'+
+   return '<section>'+art47.portrait(j)+'<b>'+name+' · '+(c?.xp[i]||0)+'/100</b><p>'+esc(NAMES[j])+' · '+task+' ('+d+' tháng)<br>'+mat+' → '+fee(i,j)+' thạch</p><small>Mỗi 20 điểm · '+buff+'</small><br>'+
     (a?'<p>Còn '+(a.end-S.m)+' tháng. '+issue(a)+'</p>'+btn('Giao đơn','craft44.deliver()',!!issue(a),'g')+btn('Hủy đơn −3 danh tiếng','craft44.cancel()'):btn('Nhận đơn · '+name,'craft44.accept('+i+')',locked()||S.m<c?.taken))+'</section>'
   }
   return '<div class="path40"><h2>Bách nghệ · Danh tiếng '+(c?.rep||0)+'/100</h2><small>Mỗi phiên chợ nhận một đơn, hạn 24 tháng. Khi giao sẽ tiêu hao nguyên liệu. Tiền công tăng theo tay nghề, danh tiếng và giao tình. Hủy hoặc quá hạn mất 3 danh tiếng.</small>'+

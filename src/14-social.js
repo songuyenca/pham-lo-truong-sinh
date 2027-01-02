@@ -83,12 +83,12 @@ const life40=(()=>{
  function social(){
   const p=data(),left=p.meet-S.m
   const family=S.origin36===6?'Nghĩa thân ở Miếu Sơn Thần':'Gia đình · '+(origins36[S.origin36]?.[1]||'Cố hương')
-  return '<div class="path40"><h2>Nhân mạch</h2><section><b>'+family+' · '+p.kin+'/3</b><p>Mỗi lần về quê tăng một bậc thân tình. Sau một năm, thư nhà gửi số Tụ Khí Đan bằng bậc thân tình.</p>'+
+  return '<div class="path40"><h2>Nhân mạch</h2><section>'+art('scene-thu-nha','','banner47')+'<b>'+family+' · '+p.kin+'/3</b><p>Mỗi lần về quê tăng một bậc thân tình. Sau một năm, thư nhà gửi số Tụ Khí Đan bằng bậc thân tình.</p>'+
    (p.letter?btn(p.letter>S.m?'Thư về sau '+Math.ceil(p.letter-S.m)+' tháng':'Mở thư nhà · +'+p.kin+' đan','life40.letter()',p.letter>S.m):btn('Thăm nhà · 3 tháng, 10 thạch','life40.home()',S.stone<10||risk(3)))+'</section>'+
    '<p>'+roles.map((r,j)=>r+' · '+(NAMES[p.ties[j]]||'—')).join('<br>')+'</p><small>Giao tình ≥ 1 để bái người cao hơn hoặc nhận đồ đệ thấp hơn. Đạt 3 để kết duyên. Mỗi người một vai. Bất hòa cần làm lành trước khi luận đạo. '+(left>0?'Hẹn lại sau '+Math.ceil(left)+' tháng.':'Mỗi năm gặp một lần.')+'</small>'+
    S.npc.map((o,i)=>{
     const j=p.ties.indexOf(i),b=o.bond||0,act=(t,k,off)=>btn(t,'life40.meet('+i+','+k+')',off)
-    return '<details data-panel="tie40-'+i+'"><summary>'+o.name+' · '+(o.dead?'Đã khuất':j>=0?roles[j]:b<0?'Oán':b>=2?'Tri kỷ':b?'Bạn':'Sơ giao')+' ('+b+')</summary><p>'+realm(o.l)+' · '+p.past.filter(x=>x[1]===i).slice(-3).map(x=>memories[x[2]]).join(' · ')+'</p>'+
+    return '<details data-panel="tie40-'+i+'"><summary>'+art47.portrait(i)+o.name+' · '+(o.dead?'Đã khuất':j>=0?roles[j]:b<0?'Oán':b>=2?'Tri kỷ':b?'Bạn':'Sơ giao')+' ('+b+')</summary><p>'+realm(o.l)+' · '+p.past.filter(x=>x[1]===i).slice(-3).map(x=>memories[x[2]]).join(' · ')+'</p>'+
      (o.dead?'':act((b<0?'Hòa giải':b===0?'Kết giao':'Luận đạo +'+([5,4,3][j]??2)+' cảm ngộ')+' · 3 tháng',4,left>0||risk(3))+
      (j<0?roles.map((_,k)=>can(p,o,k)?act(memories[k],k,left>0):'').join(''):j===2?' Song tu hồi máu và giải độc.':j===1?' Đệ tử cũng tăng tu vi.':'')+
      btn('Tặng 30 thạch',"parley("+i+",'share')",S.stone<30||S.m<S.visitAt)+btn('Tranh khoáng',"parley("+i+",'duel')",S.m<S.visitAt))+
