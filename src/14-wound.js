@@ -14,8 +14,8 @@ const wound42=(()=>{
   S.trauma42=months
   if(deep)S.root42=S.m+months+12
  }
- function escape(){
-  if(!ready()||!F)return false
+ function escape(team=false){
+  if(!ready()||!F&&!team)return false
   life37.note('f'+S.l)
   S.soul42=S.m+120;S.hp=1;S.x=Math.floor(S.x*.9)
   F=null;hit(6,true)

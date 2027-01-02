@@ -1,5 +1,11 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v42
+Phàm Lộ Trường Sinh · v43
+
+## v43 · Tổ đội · Phá trận
+
+Mở Tổ đội, chọn đồng hành và trận pháp. Đánh 2v2 cùng bạn hoặc linh thú, 3v3 với cả hai. Chọn mục tiêu, canh trọng kích để hộ đội, tích linh lực cho Kiếm trận hoặc pháp bảo đã rèn. Đốt 15% máu tối đa đổi 5 lực. Độn thuật rút đội. Trận lưu qua tải lại và do bạn chỉ huy.
+
+Kiểm tra bằng python check.py và qa/squad43.cjs. Tiến độ 8/10 nhóm nâng cấp. Giữ dữ liệu nhân vật cũ và Firebase Rules.
 
 ## v42 · Trọng thương và Nguyên Anh thoát thân
 

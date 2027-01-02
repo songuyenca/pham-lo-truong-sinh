@@ -41,7 +41,7 @@ function objective(){
  return '<div class="ribbon"><b>'+ (S.q+1)+' · '+q[0]+'</b>　'+(ready?(q[4]?btn('Về bản đồ quyết chiến',"home()"):btn('Lĩnh thưởng','claim()',false,'g')):'<small>'+advice()+'</small>')+'</div>'
 }
 function setAuto(){
- if(F?.elite||S.mind)return
+ if(S.squad43||F?.elite||S.mind)return
  if(!auto&&wound42.warning())return log(wound42.warning())
  life40.reset();auto=!auto;view=''
  if(auto&&S.l>=TOP&&!S.b&&S.q>=Q.length)quest()

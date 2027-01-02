@@ -8,7 +8,9 @@ function levelHelp(){if(S.l>=22)return '<h3>'+realm()+'</h3>'+skyStatus()+'<p>V�
   if(S.l==21)s=t(enough34(),`Săn tại vùng Nguyên Anh trong Sơn hà (${S.c.core+(S.stock34?.cores[3]||0)}/8).`)+t(has('Cửu Khúc Linh Sâm',1500),'Thúc Linh Sâm đủ 1500 năm.');
   h+=(pill?'':s)+t(pill,`Luyện ${REC[m[0]][0]} ở Lò đan.`)+t(S.hp>=hpMax()*.9,'Máu từ 90% (bế quan để hồi).')+t(S.tox<=30,`Đan độc từ 30 trở xuống (đang ${S.tox}).`)}
  return h+`<p>${S.l<TOP&&S.x>=need()&&!unready()?'👉':'Sau đó'} bấm <b>Đột phá</b> ở Động phủ. Tỉ lệ hiện tại: ${chance()}%.</p>`}
-const GUIDE=`<h3>Trọng thương và Nguyên Anh thoát thân · v42</h3>
+const GUIDE=`<h3>Tổ đội · Phá trận · v43</h3>
+<p>Mở Tổ đội, chọn đồng hành và trận pháp. Đánh 2v2 cùng bạn hoặc linh thú, 3v3 với cả hai. Chọn mục tiêu, canh trọng kích để hộ đội, tích linh lực cho Kiếm trận hoặc pháp bảo đã rèn. Đốt 15% máu tối đa đổi 5 lực. Độn thuật rút đội. Trận lưu qua tải lại và do bạn chỉ huy.</p>
+<h3>Trọng thương và Nguyên Anh thoát thân · v42</h3>
 <p>Bại trận khiến Auto dừng. Dưỡng thương miễn phí bằng thời gian, mỗi lần tối đa 12 tháng. Khi tổn thương căn cơ, tu vi tích từ bế quan giảm 20% trong 12 tháng sau khi lành. Có thể chờ hoặc tĩnh dưỡng. Từ Nguyên Anh, khi nhận đòn chí mạng trong chiến đấu, tự thoát thân nếu đã hồi chiêu 10 năm. Giữ linh thạch, mất 10% tu vi hiện có và cần 6 tháng tái tạo. Không cứu được khi bại thiên kiếp hay cạn thọ.</p>
 <h3>Thần thức và tình báo · v41</h3>
 <p>Mở Thần thức để dò tu sĩ, xem xác suất tranh khoáng và chọn một công pháp trước trận. Minh Tâm dự đoán thế đánh, Liễm Tức giấu tu vi trước đối thủ máy và Hộ Thần giảm sát thương hai lượt đầu. Thông tin công khai trên Thiên Đạo Bảng giữ nguyên.</p>

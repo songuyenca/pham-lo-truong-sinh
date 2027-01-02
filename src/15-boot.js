@@ -1,5 +1,6 @@
 // At Hóa Thần a spirit retreat can advance three years at once.
 function autoWarning(){
+ if(S.squad43){auto=0;return true}
  const danger=wound42.warning()
  if(danger){auto=0;life40.reset();log('Auto dừng · '+danger);return true}
  const cap=life(),left=cap-16-S.m/12

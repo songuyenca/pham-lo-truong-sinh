@@ -29,7 +29,7 @@ function repeatBtn(group){
  const list=recentList(group)
  return btn('Làm lại chuỗi vừa rồi · '+list.length,"repeat343('"+group+"')",!list.length||unsafe343(),'sub')
 }
-const unsafe343=()=>!S||wound42.active()||S.dead||F||E!=null||S.mind||S.hp<hpMax()*.7||S.tox>30||S.sky?.hurt||skyDue()||life()-16-S.m/12<=1||(!view&&invitation()&&!(invitation().type===2&&S.got[per()+'lot']))
+const unsafe343=()=>!S||S.squad43||wound42.active()||S.dead||F||E!=null||S.mind||S.hp<hpMax()*.7||S.tox>30||S.sky?.hurt||skyDue()||life()-16-S.m/12<=1||(!view&&invitation()&&!(invitation().type===2&&S.got[per()+'lot']))
 function repeat343(group){
  const list=recentList(group)
  if(!list.length||unsafe343())return

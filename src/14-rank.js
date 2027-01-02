@@ -217,7 +217,7 @@ const rank352=(()=>{
   if(!a?.armed||!a.connected||a.error)return
   const task=a.task&&Date.now()-a.task.time<15000?a.task.group:''
   const playing=S&&!S.bot&&!S.dead
-  const data=playing?{name:S.name,level:S.l,mode:document.hidden?'away':auto?'auto':'active',activity:F?1:S.mind?2:skyDue()||S.sky?.ready&&skyRow()?.[5]==='trial'?3:tab==='dong'&&task==='farm'?4:tab==='dong'&&task==='oven'?5:tab==='cho'?6:tab==='dong'?8:tab==='map'?0:7}:null
+  const data=playing?{name:S.name,level:S.l,mode:document.hidden?'away':auto?'auto':'active',activity:F||S.squad43?1:S.mind?2:skyDue()||S.sky?.ready&&skyRow()?.[5]==='trial'?3:tab==='dong'&&task==='farm'?4:tab==='dong'&&task==='oven'?5:tab==='cho'?6:tab==='dong'?8:tab==='map'?0:7}:null
   const changes=data?diff(a.last,data):null
   clearTimeout(a.delay)
   if(!data&&!a.last||data&&!Object.keys(changes).length)return
