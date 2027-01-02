@@ -205,6 +205,8 @@ function skyLoad(t,o,check){
 }
 // Original combat emblems. The outer ring corresponds to the current story encounter.
 for(const [idx,r] of SKY.entries())if(r[5]==='battle'){
+ const sprite=art46.sprite(r[6])
+ if(sprite){MOB[r[6]]=[sprite,576,576];continue}
  const c=['#f6cb76','#aeefce','#ccacff','#8eeaff','#ff946d'][idx%5]
  const rays=Array.from({length:6+idx%7},(_,j)=>'<path transform="rotate('+360*j/(6+idx%7)+')" d="M0 -160L17 -100L0 -72L-17 -100Z" fill="#173448" stroke="'+c+'" stroke-width="3"/>').join('')
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 -180 360 360"><circle r="130" fill="#091923" fill-opacity=".85" stroke="'+c+'" stroke-width="3"/>'+rays+'<circle r="77" fill="#0a222c" stroke="'+c+'" stroke-width="5"/><path d="M-61 0Q0 -73 61 0Q0 73 -61 0Z" fill="'+c+'"/><path d="M0 -36Q-25 0 0 36Q25 0 0 -36" fill="#091222"/></svg>'

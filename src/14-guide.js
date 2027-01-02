@@ -8,7 +8,9 @@ function levelHelp(){if(S.l>=22)return '<h3>'+realm()+'</h3>'+skyStatus()+'<p>V�
   if(S.l==21)s=t(enough34(),`Săn tại vùng Nguyên Anh trong Sơn hà (${S.c.core+(S.stock34?.cores[3]||0)}/8).`)+t(has('Cửu Khúc Linh Sâm',1500),'Thúc Linh Sâm đủ 1500 năm.');
   h+=(pill?'':s)+t(pill,`Luyện ${REC[m[0]][0]} ở Lò đan.`)+t(S.hp>=hpMax()*.9,'Máu từ 90% (bế quan để hồi).')+t(S.tox<=30,`Đan độc từ 30 trở xuống (đang ${S.tox}).`)}
  return h+`<p>${S.l<TOP&&S.x>=need()&&!unready()?'👉':'Sau đó'} bấm <b>Đột phá</b> ở Động phủ. Tỉ lệ hiện tại: ${chance()}%.</p>`}
-const GUIDE=`<h3>Luân hồi truyền thừa · Quy Ẩn · v45</h3>
+const GUIDE=`<h3>Đồ giám Linh Giới · v46</h3>
+<p>Ở màn hình đăng nhập, mở Đồ giám 12 trùm để xem hình và cách ứng phó. Khi trùm chuyển sang giai đoạn 2, hào quang chuyển đỏ và sức công tăng 15%.</p>
+<h3>Luân hồi truyền thừa · Quy Ẩn · v45</h3>
 <p>Chuyển sinh khi hết thọ hoặc tự nguyện sau Phi Thăng. Sau chuyển sinh, mở Luân hồi chọn di vật và gặp lại người còn sống khi đủ 17 tuổi. Giữ 20 bản tổng kết gần nhất, 1/5 cảm ngộ và 1/5 điểm nghề giỏi nhất, giữ nguyên truyền thừa cũ. Tài khoản ngoại tuyến hơn 7 ngày chuyển toàn bộ nhân vật sang Quy Ẩn và trở lại khi đăng nhập. Kỷ lục vẫn giữ nguyên. Tài khoản chưa có mốc được 7 ngày kể từ khi ra v45.</p>
 <h3>Bách nghệ · đơn hàng tu tiên · v44</h3>
 <p>Mỗi phiên chợ 6 tháng nhận một đơn từ khách quen, giao trong 24 tháng. Tám nghề có nguyên liệu, thời gian và lợi ích riêng. Mỗi lần giao tăng 10 điểm nghề, 5 danh tiếng và 1 giao tình. Cứ 20 điểm nghề mở thêm một bậc lợi ích, tối đa 5 bậc. Hủy hoặc quá hạn giảm 3 danh tiếng.</p>

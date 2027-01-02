@@ -283,3 +283,9 @@ details[data-panel]{padding:8px 0;border-top:1px solid #97d5bc35}details[data-pa
 .path40 .warn40{color:#ffa381}
 .path40 select{display:block;width:100%;max-width:100%;margin:6px 0 14px;padding:10px;font-size:16px;background:#133538;color:#fff;border:1px solid #72ad99;border-radius:8px}
 .tabs352{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:380px){.tabs352{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){
+ .dust46{animation:drift46 4s ease-in-out infinite alternate}
+ .bolt46{animation:bolt46 2.8s ease-in-out infinite alternate}
+}
+@keyframes drift46{from{transform:translateY(36px);opacity:.4}to{transform:translateY(-36px)}}
+@keyframes bolt46{from{opacity:.2}to{opacity:.92}}

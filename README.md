@@ -1,5 +1,11 @@
 # pham-lo-truong-sinh
-Phàm Lộ Trường Sinh · v45
+Phàm Lộ Trường Sinh · v46
+
+## v46 · Đồ giám Linh Giới
+
+Đợt ảnh 01–16 gồm 12 trùm cốt truyện từ Ảnh tộc đến Mã Lương và bốn cảnh Ma Kim Sơn Mạch, Quảng Hàn Giới, Phong Ấn Chi Địa, Long Đảo. Mở #do-giam từ màn hình đăng nhập để xem từng trùm, hai giai đoạn và gợi ý chiến đấu. Cảnh minh họa không thay đổi địa điểm trong bản lưu.
+
+Chạy python check.py cùng qa/art46.cjs. Tiến độ nâng cấp gameplay giữ ở 10/10. Không đổi dữ liệu Firebase.
 
 ## v45 · Luân hồi truyền thừa · Quy Ẩn
 
